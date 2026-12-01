@@ -7,7 +7,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "A detector sees then only the \"stable\" decay products. Which mother decayed follows from an analysis, for example from the measured distribution of invariant masses. The whole process is a scattering reaction overall described through the scattering matrix $S$. The decay is only one part of its $T$ matrix. An **amplitude analysis** then looks for the model that appropriately explains the measured distribution of decay products."
+  "text": "A detector sees then only the \"stable\" decay products. Which mother decayed follows from an analysis, for example from the measured distribution of invariant masses. The whole process is a scattering reaction overall described through the scattering matrix $S$. The decay is only one part of its $T$-matrix. An **amplitude analysis** then looks for the model that appropriately explains the measured distribution of decay products."
  },
  {
   "type": "h",
@@ -121,7 +121,7 @@ export default [
    },
    {
     "type": "p",
-    "text": "Energy and momentum conservation limit the allowed region to a bounded area in phase-space. If the matrix elements were constant, the events would fill this area evenly. However, a resonance in a pair of particles appears as a line at $m_{ij}^2=m_R^2$ with an increased density of events in this plot, showcasing a certain possible resonance within the kinematics. Deviations from an even distribution show the dynamics of the decay. The shape of the bands is the subject of [[24]]."
+    "text": "Energy and momentum conservation limit the allowed region to a bounded area in phase-space. If the matrix elements were constant, the events would fill this area evenly. However, a resonance in a pair of particles appears as a line at $m_{ij}^2=m_R^2$ with an increased density of events in this plot, showcasing a certain possible resonance within the kinematics. Deviations from an even distribution show the dynamics of the decay. The shape of the bands is the subject of [[16]]."
    },
    {
     "type": "fig",
@@ -146,7 +146,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "where $X$ stands for all further particles that do not matter to the analysis. Also, some of the beam particles will not take part in the reaction and fly on and appear in the final state as well. In scattering theory the transition from the initial to the final state is described by the $S$ matrix. We only quote the result,"
+  "text": "where $X$ stands for all further particles that do not matter to the analysis. Also, some of the beam particles will not take part in the reaction and fly on and appear in the final state as well. In scattering theory the transition from the initial to the final state is described by the $S$-matrix. We only quote the result,"
  },
  {
   "type": "eq",
@@ -154,11 +154,11 @@ export default [
  },
  {
   "type": "p",
-  "text": "where $\\one$ describes initial particles that did not partake in any scattering that chaged its configurations and are found in the final state again and $T$ describes the actual inelastic scattering reaction that is able to produce a final state different to the incoming particle state. The $\\delta$-function ensures energy conservation. The decay that we are interested in is a part of $T$. [[13]] explains the $S$ and $T$ matrices and [[3]] shows how the parts of $T$ are drawn."
+  "text": "where $\\one$ describes initial particles that did not partake in any scattering that changed their configuration and are found in the final state again, and $T$ describes everything that changes the state of the particles: elastic scattering with a changed direction as well as inelastic scattering, which can produce a final state different from the incoming particle state. The $\\delta$-function ensures energy conservation. The decay that we are interested in is a part of $T$. To look at the decay alone is an assumption. It works if the amplitude splits into a production part and a decay part, which [[24]] explains. [[12]] explains the $S$-matrix and the $T$-matrix and [[3]] shows how the parts of $T$ are drawn."
  },
  {
   "type": "fold",
-  "title": "From the S Matrix to the Matrix Element",
+  "title": "From the $S$-Matrix to the Matrix Element",
   "blocks": [
    {
     "type": "p",
@@ -170,7 +170,7 @@ export default [
    },
    {
     "type": "p",
-    "text": "Four-momentum conservation stands in the $\\delta$-function. The matrix element $\\mathcal M$ is the object that all later questions work with. Some texts, for example the Review of Particle Physics [[Ref 11]], use the opposite sign. [[15]] explains how Eq. (2.5) follows from Eq. (2.4) and fixes the sign convention."
+    "text": "Four-momentum conservation stands in the $\\delta$-function. The matrix element $\\mathcal M$ is the object that all later questions work with. Some texts, for example the Review of Particle Physics [[Ref 11]], use the opposite sign. [[12]] explains how Eq. (2.5) follows from Eq. (2.4)."
    }
   ]
  },
@@ -181,7 +181,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The distributions of the invariant masses and of the angles of the decay products are compared with a model, the amplitude described in [[1]]. The parameters of the model are fitted to the data. The masses, widths, spins and parities of the resonances are read off from the fitted model. [[30]] shows how all parts of the model form the full amplitude and [[31]] shows how it becomes an intensity and a fit."
+  "text": "The distributions of the invariant masses and of the angles of the decay products are compared with a model, the amplitude described in [[1]]. The parameters of the model are fitted to the data. The masses, widths, spins and parities of the resonances are read off from the fitted model. [[23]] shows how all parts of the model form the full amplitude and [[25]] shows how it becomes an intensity and a fit."
  },
  {
   "type": "h",
@@ -200,20 +200,24 @@ export default [
     "text": "The variables of an event."
    },
    {
-    "n": 13,
-    "text": "Where Eq. (2.4) comes from."
+    "n": 12,
+    "text": "Where Eq. (2.4) and Eq. (2.5) come from."
    },
    {
-    "n": 24,
-    "text": "The shape of the resonance bands."
+    "n": 16,
+    "text": "* The shape of the resonance bands."
    },
    {
-    "n": 30,
+    "n": 23,
     "text": "The model that is compared with the data."
    },
    {
-    "n": 31,
-    "text": "From the model to the measured distribution."
+    "n": 24,
+    "text": "When production and decay can be treated separately."
+   },
+   {
+    "n": 25,
+    "text": "* From the model to the measured distribution."
    }
   ]
  },

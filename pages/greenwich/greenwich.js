@@ -262,11 +262,11 @@ export function buildGreenwichPanel(payload) {
   const wrap = a => { while (a > Math.PI) a -= 2*Math.PI; while (a <= -Math.PI) a += 2*Math.PI; return a; };
   const azimuth = (v, rot) => wrap(Math.atan2(v.preliminary[1], v.preliminary[0])-rot);
   function updateReadout() {                                         // no numbers: the picture speaks for itself; only an undefined angle is reported
-    readout.replaceChildren(...(defined ? [] : [h('div', { class: 'selection-box' }, mt('The transverse momentum of the first reference daughter vanishes: the Greenwich $x$ axis is not defined for this event, and the preliminary $x$ axis is retained.'))]));
+    readout.replaceChildren(...(defined ? [] : [h('div', { class: 'selection-box' }, mt('The transverse momentum of the first reference daughter vanishes: the Greenwich $x$ axis is not defined for this event and the preliminary $x$ axis is retained.'))]));
   }
   function updateCaption() {
     caption.replaceChildren(...(cam.name === 'top'
-      ? [h('b', {}, mt('Top view: projection onto the $xy$ plane. ')), ...mt('The view runs along the $z$ axis, so each arrow appears as its transverse momentum ($p_x$, $p_y$); the azimuth is the angle from the $x$ axis to this projection. The $z$ components are not visible.')]
+      ? [h('b', {}, mt('Top view: projection onto the $xy$ plane. ')), ...mt('The view runs along the $z$ axis, so each arrow appears as its transverse momentum ($p_x$, $p_y$). The azimuth is the angle from the $x$ axis to this projection. The $z$ components are not visible.')]
       : mt('Oblique view of the sphere of directions in the rest frame of $0_{@{p}}$ (north pole: $+z$). Drag to rotate the view, or choose the top view.')));
     for (const b of viewButtons) b.setAttribute('aria-pressed', String(b.dataset.view === cam.name));
   }
@@ -319,43 +319,44 @@ export function buildGreenwichPanel(payload) {
   const prerequisite = h('p', { class: 'small prerequisite-note' }, ['Prerequisite: the Euler rotations, explained on the page ', h('button', { type: 'button', class: 'link-button', text: 'Amplitude construction', onclick: () => state.showEuler() }), '.']);
   const heading3 = (...nodes) => h('h3', {}, nodes);
   const textBlocks = [
-    heading3('The problem: the axes of the rest frame'),
-    h('p', {}, mt('The rest frame of the particle $0_{@{p}}$ is chosen such that its $z$ axis coincides with the direction of motion of $0_{@{p}}$ in the laboratory frame. This choice, however, says nothing about the orientation of the $x$ and $y$ axes of this rest frame; it only fixes the $xy$ plane. Without a further choice, the azimuth $φ$ has no zero.')),
-    heading3('An analogy: the zero meridian on Earth'),
+    heading3('The Problem: The Axes of the Rest Frame'),
+    h('p', {}, mt('The rest frame of the particle $0_{@{p}}$ is chosen such that its $z$ axis coincides with the direction of motion of $0_{@{p}}$ in the laboratory frame. This choice, however, says nothing about the orientation of the $x$ and $y$ axes of this rest frame. It only fixes the $xy$ plane. Without a further choice, the azimuth $φ$ has no zero.')),
+    heading3('An Analogy: The Zero Meridian on Earth'),
     h('p', {}, mt('A similar problem of an unambiguous choice of axes exists on a larger scale in the navigation on Earth: The $z$ axis of the Earth coordinate system is given by the rotation axis of the Earth, which roughly coincides with the axis through the poles of the Earth’s magnetic field.')),
     h('p', {}, mt('To determine an azimuth, however, an unambiguous choice of the $x$ axis is missing. In the reference frame of the Earth this axis can be chosen arbitrarily, because the Earth (to first approximation a sphere) has no further distinguished point that could dictate a choice.')),
     h('p', {}, mt('The International Meridian Conference of 1884 in Washington therefore decided that the zero meridian should pass through the observatory in Greenwich, London.')),
-    heading3('The same problem for the particle ', sym('0_{@{p}}')),
+    heading3('The Same Problem for the Particle ', sym('0_{@{p}}')),
     h('p', {}, mt('If we freeze the rest frame of the particle $0_{@{p}}$ in time, it likewise has no distinguished axes from which a zero meridian for the measurement of the azimuth $φ$ could be chosen.')),
     h('p', {}, mt('The situation is different if we look at the same system after the decay: now many axes, that is, momentum directions, are available for such a choice. Like the International Meridian Conference, which also had to decide between competing proposals, we fix the zero meridian arbitrarily.')),
     h('div', { class: 'greenwich-rule' }, [
-      heading3('The Greenwich choice'),
+      heading3('The Greenwich Choice'),
       h('p', {}, [h('b', { text: 'The reference topology fixes the Greenwich choice. ' }),
         ...mt('We take the reference particle of the reference decay, here the first daughter '), bx(nm(first)), ...mt(' of the reference topology '), bx(up(I)),
         ...mt(', as the specification of the zero meridian: its momentum is to have only a $z$ and a '), h('b', { text: 'positive' }),
         ...mt(' $x$ component. The $y$ axis follows from the choice of a right-handed coordinate system.')]),
       h('p', {}, mt('It does not matter whether this reference particle is stable or a resonance that decays further. Every further decay chain then takes this “Greenwich choice” as the starting point of its decay parametrisation.')),
       h('p', {}, [...mt('The Greenwich angle $χ$ is the azimuth of '), bx(`p_{${escapeText(bare(first))}}`),
-        ...mt(' before this choice; the step $R_z(−χ)$ of the root transformation changes to axes that are turned by $χ$ about $z$ (a coordinate system is parametrised with the negative angle). In the figure the momenta stay, and the axes and the globe turn.')]),
-      heading3('Different reference topologies'),
+        ...mt(' before this choice. The step $R_z(−χ)$ of the root transformation changes to axes that are turned by $χ$ about $z$ (a coordinate system is parametrised with the negative angle). In the figure the momenta stay and the axes and the globe turn.')]),
+      heading3('Different Reference Topologies'),
       h('p', {}, mt('The choice belongs to the reference topology. A different reference topology for the same event has, in general, another first daughter and therefore another Greenwich angle.')),
-      h('p', {}, mt('The two sets of root axes differ only by a rotation about $z$ by the difference of the two angles: the $z$ axis, the handedness and the physical event do not change, and in the convention used here (third Euler angle zero) the frames further down the decay chain, whose angles are measured in their parent frames, remain the same. Only the azimuths measured in the root frame shift, and the phase convention of the spin states of particle $0$ changes.')),
+      h('p', {}, mt('The two sets of root axes differ only by a rotation about $z$ by the difference of the two angles: the $z$ axis, the handedness and the physical event do not change and in the convention used here (third Euler angle zero) the frames further down the decay chain, whose angles are measured in their parent frames, remain the same. Only the azimuths measured in the root frame shift and the phase convention of the spin states of particle $0$ changes.')),
       h('p', {}, mt('Amplitudes that are added coherently must therefore all be built with the same reference topology, that is, with the same root axes.')),
       h('p', {}, data.same_topology ? mt('In this event the decay topology is the reference topology, so its first daughter lies in the $xz$ plane.')
         : [...mt('The decay topology '), bx(up(data.decay_label)), ...mt(' does not choose its own $x$ axis: its first daughter '), bx(nm(data.decay_first_label)), ...mt(' generally has a nonzero azimuth in these axes. '),
-           ...(payload.alignment ? ['The page ', link('next', 'Next step'), ' shows how its helicity frames are compared with those of the reference topology.'] : [])])])];
+           ...(payload.alignment ? ['The page ', link('next', 'Next Step'), ' shows how its helicity frames are compared with those of the reference topology.'] : [])])])];
   const controls = h('div', { class: 'transport-controls greenwich-controls' }, [
-    h('button', { type: 'button', class: 'primary-small', disabled: !defined, title: defined ? 'Turn the axes and the globe by χ; each click starts again from the beginning' : 'The Greenwich angle is not defined for this event',
+    h('button', { type: 'button', class: 'primary-small', disabled: !defined, title: defined ? 'Turn the axes and the globe by χ. Each click starts again from the beginning' : 'The Greenwich angle is not defined for this event',
                   text: 'Start animation', onclick: start })]);
 
+  const figure = h('div', { class: 'next-fig-main greenwich-figure' }, [svg, h('div', { class: 'toolbar-buttons' }, viewButtons), caption]);
   const root = h('div', { class: 'page-body greenwich-box' }, [
-    h('h2', {}, ['Greenwich convention: the reference topology ', h('span', { class: 'sym' }, I), ' fixes the root axes']),
+    h('h2', {}, ['The Reference Topology ', h('span', { class: 'sym' }, I), ' Fixes the Root Axes']),
     prerequisite,
     h('div', { class: 'next-grid' }, [
       h('div', { class: 'greenwich-text next-text' }, textBlocks),
       h('div', { class: 'next-figure' }, [
-        h('div', { class: 'next-fig-main greenwich-figure' }, [svg, h('div', { class: 'toolbar-buttons' }, viewButtons), caption]),
+        figure,
         h('div', { class: 'next-fig-side greenwich-side' }, [controls, readout])])])]);
   updateCaption(); draw();
-  return { root, draw, stop };
+  return { root, draw, stop, figure, controls };            // figure and controls are also used on their own, in the FAQ (pages/faq/figures.js)
 }

@@ -1,4 +1,4 @@
-// Figure 4.2 of the FAQ (card 4, Mandelstam variables): the three diagrams of the reaction A + B -> 0 + C with the exchange of one line, in the s-, t- and u-channel.
+// Figure 4.2 of the FAQ (card 4, Mandelstam variables): the three diagrams of the reaction A + B -> 0 + X with the exchange of one line, in the s-, t- and u-channel.
 // Time runs from left to right. The line that carries the four-momentum of the channel is drawn in the accent colour, as a double line in the s-channel (an intermediate state
 // that can be a resonance, as in the sketches of card 3) and as a single line in the t- and u-channel (a virtual exchange). The labels are KaTeX text in boxes that lie over
 // the drawing (figure_kit.js). The figure shows no numerical values.
@@ -26,7 +26,7 @@ function panel(kind, tag, invariant) {
   }
   c.dot(v1, 3.4, INK); c.dot(v2, 3.4, INK);
   c.label(IN_A.x-6, IN_A.y, 'A_\\mathrm p', { align: 'right' }); c.label(IN_B.x-6, IN_B.y, 'B_\\mathrm p', { align: 'right' });
-  c.label(OUT_TOP.x+6, OUT_TOP.y, '0_\\mathrm p', { align: 'left' }); c.label(OUT_BOTTOM.x+6, OUT_BOTTOM.y, 'C_\\mathrm p', { align: 'left' });
+  c.label(OUT_TOP.x+6, OUT_TOP.y, '0_\\mathrm p', { align: 'left' }); c.label(OUT_BOTTOM.x+6, OUT_BOTTOM.y, 'X_\\mathrm p', { align: 'left' });
   c.label(4, 9, tag, { align: 'left', color: INK });
   c.label(W/2, H-10, invariant, { color: ACCENT });
   return c.root;

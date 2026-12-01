@@ -1,4 +1,4 @@
-// FAQ page 26: Which Alternatives to the Breit–Wigner Form Exist?
+// FAQ page 26: Conventions for Reproducing an Amplitude
 // Placeholder, written by llm/faq_map/build_faq_pages.py; do not edit by hand.
 export default [
   { type: 'p', text: 'This page has not been written yet.' },

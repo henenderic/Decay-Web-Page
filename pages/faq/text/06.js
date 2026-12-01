@@ -3,7 +3,7 @@
 export default [
  {
   "type": "p",
-  "text": "The rest-frame of a particle is the frame in which its three-momentum vanishes. It follows from the on-shell four-momentum ([[4]]) by a boost with the velocity $\\vec\\beta=\\vec p/E$. A cascade decay-chain needs one such rest-frame for every particle that decays, because each decay is described in the rest-frame of its mother. The boost alone fixes only the velocity: in general a rest-frame can have any rotation. The convention of this site fixes its orientation: to get from the rest-frame into another frame, one first boosts along $z$ (said to be the direction of the particle at rest in this convention) followed by a rotation of said $z$ axis into the direction of flight in the new frame, $L=R_z(\\varphi)R_y(\\vartheta)B_z(\\eta)$. Two paths through a decay chain that end in the rest-frame of the same particle give $x$ and $y$ axes that are rotated against each other (Wigner rotation). Therefore every rest-frame needs to be named after its vertex and chain of origin, $[v|\\mathrm K]$ in order to keep track of the transformations that lead there."
+  "text": "The rest-frame of a particle is the frame in which its three-momentum vanishes. It follows from the on-shell four-momentum ([[4]]) by a boost with the velocity $\\vec\\beta=\\vec p/E$. A cascade decay-chain needs one such rest-frame for every particle that decays, because each decay is described in the rest-frame of its mother. The boost alone fixes only the velocity: in general a rest-frame can have any rotation. The convention of this site fixes its orientation: to get from the rest-frame into another frame, one first boosts along $z$ (said to be the direction of the particle at rest in this convention) followed by a rotation of said $z$ axis into the direction of flight in the new frame, $L=R_z(\\varphi)R_y(\\vartheta)B_z(\\eta)$. Two paths through a decay chain that end in the rest-frame of the same particle give $x$ and $y$ axes that are rotated against each other (Wigner rotation). Therefore every rest-frame needs to be named after its particle and chain of origin, $[R_A|\\mathrm K]$ in order to keep track of the transformations that lead there."
  },
  {
   "type": "h",
@@ -62,7 +62,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The way ths convention defines it, the map $L$ takes the four-momentum of a particle at rest to its four-momentum in some other frame, while its inverse acting on a state in this other frame gives the components of a four-vector in the rest-frame. This means that $L$ is a full Lorentz transformation including a boost and rotations. The construction of helicity states from a boost and a rotation goes back to Jacob and Wick [[Ref 4]]. For the second decay product of a decay, the rotation $R_y(\\pi)$ has to be inserted between $R_y(\\vartheta)$ and $B_z(\\eta)$, see card ([[18]]) for a further review on this issue."
+  "text": "The way ths convention defines it, the map $L$ takes the four-momentum of a particle at rest to its four-momentum in some other frame, while its inverse acting on a state in this other frame gives the components of a four-vector in the rest-frame. This means that $L$ is a full Lorentz transformation including a boost and rotations. The construction of helicity states from a boost and a rotation goes back to Jacob and Wick [[Ref 4]]. For the second decay product of a decay, the rotation $R_y(\\pi)$ has to be inserted between $R_y(\\vartheta)$ and $B_z(\\eta)$, see card ([[20]]) for a further review on this issue."
  },
  {
   "type": "p",
@@ -85,7 +85,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Both paths end in a rest-frame of the same particle, but the axes of the two frames are rotated against each other. The reason is that two boosts in different directions will not combine into a single boost but into a boost and a rotation, the Wigner rotation [[Ref 3]]. The orientation of a rest-frame therefore depends on the path through which it was reached. How the rotation is computed in detail is explained on card [[29]]. Its action on spin states will however be relevant already on card [[7]]. For background on the little group behind the Wigner rotation see [[Ref 5]]."
+  "text": "Both paths end in a rest-frame of the same particle, but the axes of the two frames are rotated against each other. The reason is that two boosts in different directions will not combine into a single boost but into a boost and a rotation, the Wigner rotation [[Ref 3]]. The orientation of a rest-frame therefore depends on the path through which it was reached. In general, this dependence is the rotation of a closed path: one goes from the rest-frame reached by one path back through the frames of that path to the common starting frame and then forward through the frames of the other path. With $L_\\mathrm{source}$ and $L_\\mathrm{target}$, the transports of the two paths into the common starting frame, this is $W=L_\\mathrm{target}^{-1}L_\\mathrm{source}$. It leads from a rest-frame of a particle to another rest-frame of the same particle and is therefore a pure rotation. Cards [[21]] and [[22]] apply this definition. How the rotation is computed in detail is explained on card [[22]]. Its action on spin states will however be relevant already on card [[7]]. For background on the little group behind the Wigner rotation see [[Ref 5]]."
  },
  {
   "type": "h",
@@ -94,7 +94,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Because the axes of a rest-frame depend on the path, a rest-frame is named after the vertex at which its particle decays and after the chain through which it is reached: $[v|\\mathrm K]$. Here $v$ denotes the vertex name. The chain $\\mathrm K$ is a topology label with its resonances ([[3]] and [[17]]). In the examples in this work, they will be denoted using Roman numerals for the topologies. Let $\\mathrm I$ be the chain with the topology $((12)3)$ (the reference-topology) and $\\mathrm{II}$ is a different chain with the topology $(1(23))$. Then $[(12)|\\mathrm I]$ is the rest-frame of the resonance $(12)_\\mathrm i$ in the reference-chain $\\mathrm I$."
+  "text": "Because the axes of a rest-frame depend on the path, a rest-frame is named $R$ with the particle that is at rest in it as the index and after the chain through which it is reached: $[R_A|\\mathrm K]$. Here $A$ denotes the name of the decaying isobar. The chain $\\mathrm K$ is a topology label with its resonances ([[3]] and [[14]]). In the examples in this work, they will be denoted using Roman numerals for the topologies. Let $\\mathrm I$ be the chain with the topology $((12)3)$ (the reference-topology) and $\\mathrm{II}$ is a different chain with the topology $(1(23))$. Then $[R_{(12)}|\\mathrm I]$ is the rest-frame of the resonance $(12)_\\mathrm i$ in the reference-chain $\\mathrm I$."
  },
  {
   "type": "table",
@@ -105,9 +105,9 @@ export default [
   ],
   "rows": [
    [
-    "$[v\\vert\\mathrm K]$",
-    "the particle that decays at the vertex $v$, in the chain $\\mathrm K$",
-    "A vertex that occurs in two chains can have different axes in them, because the paths to it differ."
+    "$[R_A\\vert\\mathrm K]$",
+    "the isobar $A$ that decays, in the chain $\\mathrm K$",
+    "An isobar that occurs in two chains can have different axes in them, because the paths to it differ."
    ],
    [
     "$[R_0]$",
@@ -128,7 +128,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The chain starts in the rest-frame of the mother, $[R_0]$. There is no earlier decay from which a direction could be taken, so the axes of this frame need a convention of their own. How the production of the mother provides the starting frame is described in [[20]] and why the orientation of this frame has to be prescribed is the subject of [[22]]."
+  "text": "The chain starts in the rest-frame of the mother, $[R_0]$. There is no earlier decay from which a direction could be taken, so the axes of this frame need a convention of their own. How the production of the mother provides the starting frame, and why the orientation of this frame should follow the production, is the subject of [[24]]."
  },
  {
   "type": "h",
@@ -155,28 +155,24 @@ export default [
     "text": "The rest-frame of a pair of particles."
    },
    {
-    "n": 17,
-    "text": "The chain $\\mathrm K$ in the label."
-   },
-   {
-    "n": 18,
-    "text": "The transport of a single vertex."
+    "n": 19,
+    "text": "The rest-frames in which the three matrix elements of a chain are evaluated."
    },
    {
     "n": 20,
-    "text": "The frame in which the mother is produced."
+    "text": "The transport of a single vertex."
    },
    {
-    "n": 22,
-    "text": "The orientation of the first rest-frame."
-   },
-   {
-    "n": 27,
+    "n": 21,
     "text": "The path of frames to every vertex."
    },
    {
-    "n": 29,
+    "n": 22,
     "text": "The Wigner rotation between chains."
+   },
+   {
+    "n": 24,
+    "text": "The frame in which the mother is produced and the orientation of the first rest-frame."
    }
   ]
  },

@@ -16,7 +16,7 @@ export default [
  },
  {
   "type": "eq",
-  "tex": "J_z\\vert\\vec 0,j,m_j\\rangle=m_j\\vert\\vec 0,j,m_j\\rangle\\qquad\\vec J^{\\,2}\\vert\\vec 0,j,m_j\\rangle=j(j+1)\\vert\\vec 0,j,m_j\\rangle\\tag{7.1}"
+  "tex": "J_z\\vert\\vec 0;j,m_j\\rangle=m_j\\vert\\vec 0;j,m_j\\rangle\\qquad\\vec J^{\\,2}\\vert\\vec 0;j,m_j\\rangle=j(j+1)\\vert\\vec 0;j,m_j\\rangle\\tag{7.1}"
  },
  {
   "type": "p",
@@ -42,7 +42,7 @@ export default [
  },
  {
   "type": "eq",
-  "tex": "\\vert\\vec p,j,\\lambda\\rangle^{[F]}=U\\big(R(\\varphi,\\vartheta,0)\\,B_z(\\eta)\\big)\\vert\\vec 0,j,\\lambda\\rangle^{[R]}\\tag{7.2}"
+  "tex": "\\vert\\vec p;j,\\lambda\\rangle^{[F]}=U\\big(R(\\varphi,\\vartheta,0)\\,B_z(\\eta)\\big)\\vert\\vec 0;j,\\lambda\\rangle^{[R]}\\tag{7.2}"
  },
  {
   "type": "p",
@@ -145,11 +145,11 @@ export default [
  },
  {
   "type": "eq",
-  "tex": "\\vert\\vec p,j,\\lambda\\rangle_\\gamma=e^{-i\\lambda\\gamma}\\,\\vert\\vec p,j,\\lambda\\rangle_{\\gamma=0}\\tag{7.8}"
+  "tex": "\\vert\\vec p;j,\\lambda\\rangle_\\gamma=e^{-i\\lambda\\gamma}\\,\\vert\\vec p;j,\\lambda\\rangle_{\\gamma=0}\\tag{7.8}"
  },
  {
   "type": "p",
-  "text": "The angle $\\gamma$ is not a coordinate of the momentum, but a spatial alignment property and it changes the phase of the state and the azimuths in the frames that follow. This guide uses $\\gamma=0$ [[Ref 3]]. A different choice gives states that differ by the phase of Eq. (7.8) and which choice two programs use is part of the conventions collected in card [[32]]."
+  "text": "The angle $\\gamma$ is not a coordinate of the momentum, but a spatial alignment property and it changes the phase of the state and the azimuths in the frames that follow. This guide uses $\\gamma=0$ [[Ref 3]]. A different choice gives states that differ by the phase of Eq. (7.8) and which choice two programs use is part of the conventions collected in card [[26]]."
  },
  {
   "type": "h",
@@ -166,7 +166,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "This follows from $d^j_{m_j'm_j}(\\pi)=(-1)^{j-m_j}\\delta_{m_j',-m_j}$: the rotation $R_y(\\pi)$ turns $J_\\pm$ into $-J_\\mp$ and $\\vert j,j\\rangle$ into $\\vert j,-j\\rangle$ and the lowering operator then fixes the sign of every step. For the spin $\\tfrac12$ it reads $R_y(\\pi)\\vert{+\\tfrac12}\\rangle=\\vert{-\\tfrac12}\\rangle$ and $R_y(\\pi)\\vert{-\\tfrac12}\\rangle=-\\vert{+\\tfrac12}\\rangle$. The state of a particle that flies in the opposite direction is therefore not just the original state times a phase, the momentum has to be turned as well. The phase of Eq. (7.9) is the origin of the factor that belongs to the second particle of a decay, which is explained in [[18]]."
+  "text": "This follows from $d^j_{m_j'm_j}(\\pi)=(-1)^{j-m_j}\\delta_{m_j',-m_j}$: the rotation $R_y(\\pi)$ turns $J_\\pm$ into $-J_\\mp$ and $\\vert j,j\\rangle$ into $\\vert j,-j\\rangle$ and the lowering operator then fixes the sign of every step. For the spin $\\tfrac12$ it reads $R_y(\\pi)\\vert{+\\tfrac12}\\rangle=\\vert{-\\tfrac12}\\rangle$ and $R_y(\\pi)\\vert{-\\tfrac12}\\rangle=-\\vert{+\\tfrac12}\\rangle$. The state of a particle that flies in the opposite direction is therefore not just the original state times a phase, the momentum has to be turned as well. The phase of Eq. (7.9) is the origin of the factor that belongs to the second particle of a decay, which is explained in [[20]]."
  },
  {
   "type": "h",
@@ -199,19 +199,19 @@ export default [
  },
  {
   "type": "p",
-  "text": "where the first two factors form the transport $L$ of Eq. (6.2) from the particles rest-frame to some other frame and the last factor is a rotation of said rest-frame state before the frame-transformation happens. The particles state in some frame $[F]$ is built as $\\vert\\vec p,j,\\lambda\\rangle^{[F]}=U(L(p))\\vert\\vec 0,j,\\lambda\\rangle^{[R]}$ (Eq. (7.2)). Acting with $\\Lambda$ gives $U(\\Lambda)U(L(p))\\vert\\vec 0,j,\\lambda\\rangle^{[R]}=U(\\Lambda L(p))\\vert\\vec 0,j,\\lambda\\rangle^{[R]}$. The product $\\Lambda L(p)$ is again a Lorentz transformation and so has the form (7.12). Its last factor rotates the rest state through the $D$-matrix of Eq. (7.5) and its first two factors build the state with the new momentum $\\vec p\\,'=\\Lambda\\vec p$:"
+  "text": "where the first two factors form the transport $L$ of Eq. (6.2) from the particles rest-frame to some other frame and the last factor is a rotation of said rest-frame state before the frame-transformation happens. The particles state in some frame $[F]$ is built as $\\vert\\vec p;j,\\lambda\\rangle^{[F]}=U(L(p))\\vert\\vec 0;j,\\lambda\\rangle^{[R]}$ (Eq. (7.2)). Acting with $\\Lambda$ gives $U(\\Lambda)U(L(p))\\vert\\vec 0;j,\\lambda\\rangle^{[R]}=U(\\Lambda L(p))\\vert\\vec 0;j,\\lambda\\rangle^{[R]}$. The product $\\Lambda L(p)$ is again a Lorentz transformation and so has the form (7.12). Its last factor rotates the rest state through the $D$-matrix of Eq. (7.5) and its first two factors build the state with the new momentum $\\vec p\\,'=\\Lambda\\vec p$:"
  },
  {
   "type": "eq",
-  "tex": "U(\\Lambda)\\vert\\vec p,j,\\lambda\\rangle^{[F]}=\\sum_{\\lambda'}D^j_{\\lambda'\\lambda}(\\alpha,\\beta,\\gamma)\\,\\vert\\vec p\\,',j,\\lambda'\\rangle^{[F]}\\tag{7.13}"
+  "tex": "U(\\Lambda)\\vert\\vec p;j,\\lambda\\rangle^{[F]}=\\sum_{\\lambda'}D^j_{\\lambda'\\lambda}(\\alpha,\\beta,\\gamma)\\,\\vert\\vec p\\,';j,\\lambda'\\rangle^{[F]}\\tag{7.13}"
  },
  {
   "type": "p",
-  "text": "The helicity is conserved only if $D$ is diagonal, which requires the second angle in the rest-frame rotation to be zero $\\beta=0$. For just a rotation $\\Lambda=R'$ of the state $\\vert\\vec p,j,\\lambda\\rangle^{[F]}$, the product of two rotations $R'R(\\varphi,\\vartheta,0)$ can again be expressed as a Euler-rotation with different angles $\\vartheta'$, $\\varphi'$ and $\\omega$ and can be written as $R(\\varphi',\\vartheta',0)R_z(\\omega)$. Since the $z$-rotation $R_z(\\omega)$ commutes with the $z$-boost $B_z$, the rotation can be written as a transformation to a different frame $[F']$ times a rest-frame rotation about $z$, i.e. $R'L(p)=L(R'p)R_z(\\omega)$, so $\\beta=0$ in Eq. (7.13) and it gives a phase $e^{-i\\lambda\\omega}$ only."
+  "text": "The helicity is conserved only if $D$ is diagonal, which requires the second angle in the rest-frame rotation to be zero $\\beta=0$. For just a rotation $\\Lambda=R'$ of the state $\\vert\\vec p;j,\\lambda\\rangle^{[F]}$, the product of two rotations $R'R(\\varphi,\\vartheta,0)$ can again be expressed as a Euler-rotation with different angles $\\vartheta'$, $\\varphi'$ and $\\omega$ and can be written as $R(\\varphi',\\vartheta',0)R_z(\\omega)$. Since the $z$-rotation $R_z(\\omega)$ commutes with the $z$-boost $B_z$, the rotation can be written as a transformation to a different frame $[F']$ times a rest-frame rotation about $z$, i.e. $R'L(p)=L(R'p)R_z(\\omega)$, so $\\beta=0$ in Eq. (7.13) and it gives a phase $e^{-i\\lambda\\omega}$ only."
  },
  {
   "type": "p",
-  "text": "A boost along the direction of flight changes only the magnitude of the momentum as long as it does not turn the momentum around, this means total rest-frame boosts $\\eta+\\eta'>0$. Then $\\Lambda L(p)=R(\\varphi,\\vartheta,0)B_z(\\eta+\\eta')=L(p')$ and the rotation in (7.12) is trivial. If the boost is strong enough to reverse the momentum, these are boosts with $\\eta+\\eta'<0$, it becomes a boost along $-z$ which equals a half-turn about $y$, a standard boost along $+z$ and a half-turn back, i.e. $B_z(-\\eta)=R_y(\\pi)B_z(\\eta)R_y(-\\pi)$. Hence $\\Lambda L(p)=L(p')R(\\alpha,\\beta,\\gamma)$ with $\\beta=\\pm\\pi$. By Eq. (7.9), the Wigner matrix $D^j_{\\lambda'\\lambda}$ in Eq. (7.13) is non-zero in this case only for $\\lambda'=-\\lambda$. The state keeps its spin but its momentum is reversed, so the helicity changes sign. A boost in any other direction needs a rotation with $\\beta\\neq0,\\pm\\pi$ and mixes the helicities. How $\\alpha$, $\\beta$ and $\\gamma$ follow for a chain of frames is shown in [[29]]."
+  "text": "A boost along the direction of flight changes only the magnitude of the momentum as long as it does not turn the momentum around, this means total rest-frame boosts $\\eta+\\eta'>0$. Then $\\Lambda L(p)=R(\\varphi,\\vartheta,0)B_z(\\eta+\\eta')=L(p')$ and the rotation in (7.12) is trivial. If the boost is strong enough to reverse the momentum, these are boosts with $\\eta+\\eta'<0$, it becomes a boost along $-z$ which equals a half-turn about $y$, a standard boost along $+z$ and a half-turn back, i.e. $B_z(-\\eta)=R_y(\\pi)B_z(\\eta)R_y(-\\pi)$. Hence $\\Lambda L(p)=L(p')R(\\alpha,\\beta,\\gamma)$ with $\\beta=\\pm\\pi$. By Eq. (7.9), the Wigner matrix $D^j_{\\lambda'\\lambda}$ in Eq. (7.13) is non-zero in this case only for $\\lambda'=-\\lambda$. The state keeps its spin but its momentum is reversed, so the helicity changes sign. A boost in any other direction needs a rotation with $\\beta\\neq0,\\pm\\pi$ and mixes the helicities. How $\\alpha$, $\\beta$ and $\\gamma$ follow for a chain of frames is shown in [[21]] and [[22]]."
  },
  {
   "type": "h",
@@ -264,7 +264,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "A spatial orientation alone therefore does not fix the rotation operator $U(R)$ of a half-integer spin state and it fixes it only up to a sign. One still has to say which of the two signs belongs to the rotation $R$. This choice is called the spin lift [[Ref 3]]. This logic can be applied when looking at the Euler angles of Eq. (5.8): the angles of a given rotation are fixed only modulo $2\\pi$ and a shift of $\\alpha$, $\\beta$ or $\\gamma$ by $2\\pi$ multiplies $D^j(\\alpha,\\beta,\\gamma)$ of Eq. (7.4) with the spin-lift phase $(-1)^{2j}$. For one state alone, the sign is an overall phase without effect. It becomes a relative sign (and thus observable) only when two amplitudes are added (or then subtracted) in which the same orientation was reached in different ways, see card [[29]]."
+  "text": "A spatial orientation alone therefore does not fix the rotation operator $U(R)$ of a half-integer spin state and it fixes it only up to a sign. One still has to say which of the two signs belongs to the rotation $R$. This choice is called the spin lift [[Ref 3]]. This logic can be applied when looking at the Euler angles of Eq. (5.8): the angles of a given rotation are fixed only modulo $2\\pi$ and a shift of $\\alpha$, $\\beta$ or $\\gamma$ by $2\\pi$ multiplies $D^j(\\alpha,\\beta,\\gamma)$ of Eq. (7.4) with the spin-lift phase $(-1)^{2j}$. For one state alone, the sign is an overall phase without effect. It becomes a relative sign (and thus observable) only when two amplitudes are added (or then subtracted) in which the same orientation was reached in different ways, see card [[22]]."
  },
  {
   "type": "p",
@@ -276,7 +276,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "For every half-integer spin, for example $j=\\tfrac32$ as well as $j=\\tfrac12$, the exponent $2j$ is odd and $\\epsilon^{2j}=\\epsilon$. Integer spins bring no sign: there $\\epsilon^{2j}=1$ whichever lift is taken. The value of $\\epsilon$ is piecewise constant over the kinematic variables and changes only where an Euler angle leaves its principal range, for example when $\\alpha$ crosses $\\pm\\pi$. How $\\epsilon$ is found for a chain will be revisited in card [[29]]."
+  "text": "For every half-integer spin, for example $j=\\tfrac32$ as well as $j=\\tfrac12$, the exponent $2j$ is odd and $\\epsilon^{2j}=\\epsilon$. Integer spins bring no sign: there $\\epsilon^{2j}=1$ whichever lift is taken. The value of $\\epsilon$ is piecewise constant over the kinematic variables and changes only where an Euler angle leaves its principal range, for example when $\\alpha$ crosses $\\pm\\pi$. How $\\epsilon$ is found for a chain will be revisited in card [[22]]."
  },
  {
   "type": "h",
@@ -303,39 +303,31 @@ export default [
     "text": "The norm of the states built here."
    },
    {
-    "n": 18,
-    "text": "The phase of the second particle."
+    "n": 15,
+    "text": "The wave functions of the fields carry the spin states of this card."
    },
    {
     "n": 19,
-    "text": "The helicity states in the partial-wave expansion."
+    "text": "The helicity states of the intermediate states in the projection of a chain."
    },
    {
     "n": 20,
-    "text": "The helicity of the mother."
-   },
-   {
-    "n": 21,
-    "text": "The helicity states of the mother."
+    "text": "The phase of the second particle and the helicity states in the partial-wave expansion."
    },
    {
     "n": 22,
-    "text": "The effect of the third angle on the mother."
-   },
-   {
-    "n": 27,
-    "text": "The angles in the states."
-   },
-   {
-    "n": 29,
     "text": "The rotation between the helicity bases of two chains."
    },
    {
-    "n": 31,
+    "n": 24,
+    "text": "The helicity of the mother, the density matrix of its helicity states and the effect of the third angle on them."
+   },
+   {
+    "n": 25,
     "text": "The sum over the helicities."
    },
    {
-    "n": 32,
+    "n": 26,
     "text": "The conventions for the third angle and the phases."
    }
   ]

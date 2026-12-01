@@ -12,6 +12,8 @@ export function h(tag, attrs = {}, children = []) {
   for (const c of [children].flat(Infinity)) if (c != null) e.append(c);
   return e;
 }
+/** The mode of the page, 'light' or 'dark' (the choice of the visitor, else the setting of the system). */
+export const currentTheme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 export const MINUS = '\u2212';
 /** Label size in pixels for a figure of the given width: all figures use the same rule, so the text is about equally large everywhere. */
 export const figureLabelPx = width => Math.round(Math.min(15, Math.max(11, (width || 560)/50))*2)/2;

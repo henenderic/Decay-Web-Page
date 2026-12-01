@@ -1,27 +1,26 @@
-// Page "FAQ": a map of all questions of the FAQ, every part in a row of its own (a dark bar above a light row of cards).
-// Nothing is drawn or routed here. There is one finished image for the start view and one for every card (img/map-00.svg ... map-NN.svg, written by
-// llm/faq_map/build_faq_map.py); a click on a card loads its image, which shows the card with its connections. The positions of the cards in the images
-// are in layout.js, so that transparent buttons can be put over them. The images show the basics of a card only: the cards it needs and its "see also" cards.
-// The page of the card (text/NN.js, a list of blocks, written by llm/faq_map/build_faq_pages.py) appears below the chart; the chart stays where it is.
-// A double click on a card scrolls to its page. The three buttons "Apply", "Derive" and "Implement" choose a reading path (FAQ_PATHS in layout.js): the images
-// path-*.svg let the cards of the path stand out and lead with arrows from each card to the next one, and below the chart stand the pages of all these cards in
-// the order of their numbers. A double click on the name of a path chooses it and scrolls to its pages. A click on any card clears a chosen path.
-import { h, texNode, state } from '../../app/common.js';
-import { FAQ_SIZE, FAQ_CARDS, FAQ_PATHS } from './layout.js';
+// Page "FAQ": the overview is a map of all questions of the FAQ, every part in a row of its own (a bar above a row of cards). The map is drawn here from the data of
+// layout.js (positions, wrapped titles, the routes of the lines, written by llm/faq_map/build_faq_map.py); the colours come from CSS variables (--p0-card ... in
+// style.css, for the light and the dark mode), so the map follows the mode. Nothing is routed in the browser.
+// There are two layouts of the map: one with a column for every part (the bar of the part above its cards, the parts side by side) and a tall one (the parts one below the
+// other, a row of cards under each bar) for narrow pages; the page takes the columns when their width allows a readable size and fits the size of the map to the window. A click on a card shows what it builds on: the cards it needs have a solid frame and an arrow leading to the card, its "see also" cards a dashed frame and an arrow
+// leading from the card. A second click clears the selection. A double click opens the page of the card (address #faq-N), which has a bar on top that leads back to the
+// overview. A bar with the name of a part works like a card: a click chooses the part (its cards stand out), a double click opens its page (address #faq-part-II), which
+// holds the texts of all its cards one below the other. The three buttons "Apply", "Derive" and "Implement" choose a reading path (FAQ_PATHS): the cards of the path stand out, arrows lead from each card to the
+// next one, and below the map stand the texts of all its cards one below the other, in the order of the path. A double click on the name of a path goes to these texts.
+// The texts of the cards (text/NN.js, a list of blocks, written by llm/faq_map/build_faq_pages.py) are rendered by render() below.
+import { h, texNode, sym, state, eventDecay } from '../../app/common.js';
+import { FAQ_PARTS, FAQ_CARDS, FAQ_PATHS, FAQ_LAYOUTS } from './layout.js';
 import { inline, cardLink } from './inline.js';
 import { FIGURES } from './figures.js';
 import { buildDecayBlock } from './decay_block.js';
 import { buildEulerPage } from '../euler/euler.js';
 import { attachCorrespondence } from './correspond.js';
 
-const VERSION = new URL(import.meta.url).search;                  // the files of a deployment carry a version in their addresses; the images follow it
+const VERSION = new URL(import.meta.url).search;                  // the files of a deployment carry a version in their addresses; the texts follow it
 const fileUrl = name => { const u = new URL(name, import.meta.url); u.search = VERSION; return u.href; };
 const nn = n => String(n).padStart(2, '0');
-const imageUrl = n => fileUrl(`img/map-${nn(n)}.svg`);
-const pathImageUrl = key => fileUrl(`img/path-${key}.svg`);
 const pageUrl = n => fileUrl(`text/${nn(n)}.js`);
-const list = numbers => numbers.length ? numbers.join(', ') : '–';
-const pct = (value, whole) => `${(100*value/whole).toFixed(3)}%`;
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 /** The framed note in the place of a figure that does not exist yet. */
 const pendingNote = words => h('p', { class: 'faq-pending', text: words });
@@ -57,7 +56,7 @@ function render(blocks, ctx) {
         return h('figure', { class: 'faq-figure', id: `faq-fig-${b.number}` }, [h('div', { class: 'faq-figure-body' }, [make ? make(ctx) : pendingNote('This figure has not been drawn yet.')]),
                                                                               h('figcaption', {}, [h('strong', { text: `Figure ${b.number}. ` }), ...text(b.caption)])]);
       }
-      case 'related': return h('ul', { class: 'faq-related' }, b.items.map(item => h('li', {}, [cardLink(item.n, ctx), ...(item.text ? [' ', ...text(item.text)] : [])])));
+      case 'related': return h('ul', { class: 'faq-related' }, b.items.map(item => h('li', {}, [cardLink(item.n, ctx), ...(item.text ? [ctx.title(item.n).endsWith('?') ? ' ' : '. ', ...text(item.text)] : [])])));   // a title that is not a question gets a full stop
       case 'decay': {
         const host = h('div', { class: 'faq-decay' });
         host.replaceChildren(...buildDecayBlock(state.payload, ctx));
@@ -80,132 +79,242 @@ function markScrolling(root) {
   });
 }
 
+// ------------------------------------------------------------------ the map
+const SVGNS = 'http://www.w3.org/2000/svg';
+const S = (tag, attrs = {}, text) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
+const points = d => { const v = d.match(/-?\d+(?:\.\d+)?/g).map(Number), out = []; for (let i = 0; i < v.length; i += 2) out.push([v[i], v[i+1]]); return out; };
+/** The arrowhead at the end of a route: its tip is the end point, it points along the last segment. */
+function arrowPoints(d) {
+  const p = points(d), [x1, y1] = p[p.length-2], [x2, y2] = p[p.length-1], sign = v => (v > 0) - (v < 0), dx = sign(x2 - x1), dy = sign(y2 - y1);
+  const bx = x2 - dx*9, by = y2 - dy*9, px = -dy*4.5, py = dx*4.5;
+  return `${x2},${y2} ${bx+px},${by+py} ${bx-px},${by-py}`;
+}
+const numberButtons = (numbers, byNumber, attr) => numbers.length
+  ? numbers.map(n => h('button', { type: 'button', [attr]: n, title: byNumber.get(n).title, text: String(n) }))
+  : [h('span', { class: 'fm-hint', text: 'none' })];
+
 export function buildFaqPage() {
   const byNumber = new Map(FAQ_CARDS.map(c => [c.n, c]));
-  let selected = 0, pathKey = null;                                          // a card is selected, or a reading path, or nothing
-  let restorePath = null;                                                    // the reading path that a click has just cleared (see ondblclick)
-  const img = h('img', { class: 'faq-img', src: imageUrl(0), width: FAQ_SIZE.width, height: FAQ_SIZE.height, alt: 'Map of all questions of the FAQ, ordered by part', draggable: 'false' });
-  const title = h('p', { class: 'faq-title' });                               // the selected question or reading path
-  const needsList = h('p', { class: 'faq-numbers' }), seeList = h('p', { class: 'faq-numbers' }), pathList = h('p', { class: 'faq-numbers' });
-  const buttons = FAQ_CARDS.map(c => h('button', {
-    type: 'button', class: 'faq-card', 'aria-pressed': 'false', 'aria-label': `${c.n}. ${c.title}`,
-    style: `left:${pct(c.x, FAQ_SIZE.width)};top:${pct(c.y, FAQ_SIZE.height)};width:${pct(c.w, FAQ_SIZE.width)};height:${pct(c.h, FAQ_SIZE.height)}`,
-    // the second click of a double click must not undo the first; a click on a card clears a chosen reading path
-    onclick: e => {
-      if (e.detail > 1) return;
-      if (pathKey) { restorePath = { key: pathKey, time: Date.now() }; selectCard(0); return; }
-      selectCard(c.n === selected ? 0 : c.n);
-    },
-    ondblclick: () => {
-      // in a reading path the first click of the double click has cleared the path: choose it again when the card belongs to it, and go to the page of the card
-      const back = restorePath && Date.now() - restorePath.time < 700 ? FAQ_PATHS.find(p => p.key === restorePath.key) : null;
-      restorePath = null;
-      if (back && back.cards.includes(c.n)) { selectPath(back.key); jumpTo(c.n); return; }
-      if (selected !== c.n) selectCard(c.n);
-      jumpTo(c.n);
-    }
-  }));
-  const map = h('div', { class: 'faq-map' }, [img, ...buttons]);
-  const pages = h('div', { class: 'faq-pages', hidden: true });               // the pages below the chart: that of the selected card, or those of a path
-  const articles = new Map();
-  const decays = new Set();                                                  // the hosts of the block for the selected decay on the pages that are shown
-  let ticket = 0, ready = Promise.resolve();
+  const partName = c => `Part ${FAQ_PARTS[c.part].id}: ${FAQ_PARTS[c.part].name}`;
+  let selected = 0, pathKey = null, selPart = -1;                            // a card is selected, or a reading path, or a part, or nothing
   let eulerNow = null;                                                       // the Euler figures and the animation of the page that is shown: one set of them, so that they follow each other
-  const context = n => {
-    let euler = null;
-    return { card: n, open: m => { selectCard(m); jumpTo(m); }, title: m => byNumber.get(m).title, decays,
-             euler: () => { if (!euler) { eulerNow?.view.stop(); euler = eulerNow = buildEulerPage({ parts: true }); } return euler; } };
+
+  // ---------------- the texts of the cards: one list on the page of a card (level 1), one below the map for a reading path (level 2)
+  const chips = new Set();
+  const fillChip = chip => {
+    const p = state.payload;
+    chip.replaceChildren(h('b', { text: 'Selected decay' }), ...(p ? [sym(eventDecay(p.event)), `topology ${p.decay_topology}`] : ['no decay selected']), h('a', { href: '#dynamic', text: 'Change in the Dynamic View' }));
   };
-
-  /** Shows the pages of the cards `numbers` below the chart, in this order. The texts are loaded one by one; `ready` is settled when all are there. */
-  function showPages(numbers) {
-    const mine = ++ticket;
-    articles.clear(); decays.clear();
-    pages.hidden = numbers.length === 0;
-    pages.replaceChildren(...numbers.map(n => {
+  function makeList(level) {
+    const list = { level, articles: new Map(), decays: new Set(), ticket: 0, ready: Promise.resolve(), root: h('div', { class: level === 1 ? 'faq-card-page' : 'fm-pages-list' }) };
+    const context = n => {
+      let euler = null;
+      return { card: n, open: m => open(m, list), title: m => byNumber.get(m).title, decays: list.decays,
+               euler: () => { if (!euler) { eulerNow?.view.stop(); euler = eulerNow = buildEulerPage({ parts: true }); } return euler; } };
+    };
+    const make = n => {
       const c = byNumber.get(n);
-      const article = h('article', { class: 'faq-article', id: `faq-page-${n}` }, [h('h2', { text: `${c.n}. ${c.title}` })]);
-      articles.set(n, article);
-      return article;
-    }));
-    ready = Promise.all(numbers.map(async n => {
-      let blocks;
-      try { blocks = (await import(pageUrl(n))).default; } catch (e) { blocks = null; }
-      if (mine !== ticket) return;
-      let nodes;
-      try { nodes = blocks ? render(blocks, context(n)) : null; } catch (e) { console.error(e); nodes = null; }
-      articles.get(n).append(...(nodes || [h('p', { class: 'small', text: 'This page could not be loaded.' })]));
-      attachCorrespondence(articles.get(n));
-      requestAnimationFrame(() => markScrolling(articles.get(n)));
-    }));
+      const head = level === 1 ? h('h1', { class: 'page-title', text: `${n}. ${c.title}` }) : h('h2', {}, [h('span', { class: 'fm-num', text: String(n) }), c.title]);
+      const article = h('article', { class: 'faq-article', id: `faq-${level === 1 ? 'page' : 'stack'}-${n}`, 'data-n': n, 'data-part': c.part }, [head]);
+      if (level === 2) article.append(h('div', { class: 'part-line' }, [h('i'), partName(c)]));
+      list.articles.set(n, article);
+      return level === 2 ? h('div', { class: 'fm-article' }, [article]) : article;
+    };
+    list.show = numbers => {
+      const mine = ++list.ticket;
+      list.articles.clear(); list.decays.clear(); chips.forEach(chip => { if (!chip.isConnected) chips.delete(chip); });
+      list.root.replaceChildren(...numbers.map(make));
+      list.ready = Promise.all(numbers.map(async n => {
+        let blocks;
+        try { blocks = (await import(pageUrl(n))).default; } catch (e) { console.error(`card ${n}: the text could not be loaded`, e); blocks = null; }
+        if (mine !== list.ticket) return;
+        let nodes;
+        try { nodes = blocks ? render(blocks, context(n)) : null; } catch (e) { console.error(e); nodes = null; }
+        const article = list.articles.get(n);
+        article.append(...(nodes || [h('p', { class: 'small', text: 'This page could not be loaded.' })]));
+        if (level === 1 && article.querySelector('.faq-decay')) { const chip = h('div', { class: 'faq-event' }); fillChip(chip); chips.add(chip); article.querySelector('h1').after(chip); }
+        attachCorrespondence(article);
+        requestAnimationFrame(() => markScrolling(article));
+      }));
+    };
+    list.refresh = () => {
+      requestAnimationFrame(() => markScrolling(list.root));
+      for (const host of list.decays) host.replaceChildren(...buildDecayBlock(state.payload, context(Number(host.closest('.faq-article')?.dataset.n) || 1)));
+    };
+    return list;
+  }
+  const stack = makeList(2), cardList = makeList(1), partList = makeList(2);
+  /** A link to card m: in a list of texts that holds it (a reading path, a part), a scroll to its text; otherwise the page of the card. */
+  function open(m, list) {
+    if (list.level === 2 && list.articles.has(m) && list.root.offsetParent) scrollToArticle(m, list);
+    else location.hash = `#faq-${m}`;
+  }
+  async function scrollToArticle(n, list = stack) {
+    await list.ready;
+    list.articles.get(n)?.scrollIntoView({ behavior: smooth(), block: 'start' });
   }
 
-  /** Scrolls to the page of the card n, or to the first of the pages (n = 0), when they are shown. */
-  async function jumpTo(n = 0) {
-    await ready;
-    const target = n ? articles.get(n) : pages;
-    if (target && !pages.hidden) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  // ---------------- the map
+  const svg = S('svg', { class: 'fm', role: 'group', 'aria-label': 'Map of all questions of the FAQ, ordered by part' });
+  const cardEls = new Map(), barEls = new Map();
+  let gLines = null, layoutKey = null;
+  const toggle = n => { selected === n ? selectCard(0) : selectCard(n); };
+  /** Draws the cards and the bars of a layout ('columns' or 'tall'); the lines and the selection follow in renderMap(). */
+  function drawMap(key) {
+    layoutKey = key;
+    const layout = FAQ_LAYOUTS[key];
+    svg.setAttribute('viewBox', `0 0 ${layout.size.width} ${layout.size.height}`);
+    cardEls.clear(); barEls.clear();
+    const gCards = S('g'), gBars = S('g');
+    gLines = S('g', { class: 'lines' });
+    for (const c of FAQ_CARDS) {
+      const r = layout.cards[c.n];
+      const g = S('g', { class: 'card', 'data-n': c.n, 'data-part': c.part, tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': `${c.n}. ${c.title}` });
+      g.append(S('title', {}, 'Click: show what it builds on. Double click: open the card.'),
+               S('rect', { class: 'card-bg', x: r.x, y: r.y, width: r.w, height: r.h, rx: 9 }),
+               S('rect', { class: 'frame', x: r.x+1, y: r.y+1, width: r.w-2, height: r.h-2, rx: 8 }));
+      const t = S('text', { 'text-anchor': 'middle' }), y0 = r.y + r.h/2 - 14*c.lines.length/2 + 14*.78;
+      c.lines.forEach((l, i) => t.append(S('tspan', { x: r.x + r.w/2, y: (y0 + i*14).toFixed(1) }, l)));
+      g.append(t);
+      g.addEventListener('click', e => { if (e.detail > 1) return; toggle(c.n); });                  // the second click of a double click must not undo the first
+      g.addEventListener('dblclick', () => { location.hash = `#faq-${c.n}`; });
+      g.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.shiftKey) location.hash = `#faq-${c.n}`; else toggle(c.n); }
+        else if (e.key === 'Escape') selectCard(0);
+      });
+      cardEls.set(c.n, g); gCards.append(g);
+    }
+    for (const b of layout.bars) {
+      const g = S('g', { class: 'bar', 'data-part': b.part, tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': `${FAQ_PARTS[b.part].id === '0' ? 'Part 0' : 'Part ' + FAQ_PARTS[b.part].id}: ${FAQ_PARTS[b.part].name}` });
+      g.append(S('title', {}, 'Click: choose the part. Double click: open the part.'));
+      g.addEventListener('click', e => { if (e.detail > 1) return; selPart === b.part ? selectCard(0) : selectPartIn(b.part); });
+      g.addEventListener('dblclick', () => { location.hash = `#faq-part-${FAQ_PARTS[b.part].id}`; });
+      g.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.shiftKey) location.hash = `#faq-part-${FAQ_PARTS[b.part].id}`; else selPart === b.part ? selectCard(0) : selectPartIn(b.part); }
+        else if (e.key === 'Escape') selectCard(0);
+      });
+      g.append(S('rect', { class: 'bar-bg', x: b.x, y: b.y, width: b.w, height: b.h, rx: 8 }));
+      if (b.lines) {                                                                                  // the bar of a column holds its title in several lines
+        const t = S('text', {}), y0 = b.y + b.h/2 - 14.5*b.lines.length/2 + 14.5*.78;
+        b.lines.forEach((l, i) => t.append(S('tspan', { x: b.x + 10, y: (y0 + i*14.5).toFixed(1) }, l)));
+        g.append(t);
+      } else g.append(S('text', { x: b.x + 12, y: b.y + b.h/2 + 4.2 }, b.title));
+      gBars.append(S('rect', { class: 'bar-under', x: b.x, y: b.y, width: b.w, height: b.h, rx: 8 }), g);       // the underlay hides a line that passes beneath a dimmed bar
+      barEls.set(b.part, g);
+    }
+    svg.replaceChildren(gCards, gLines, gBars);
+    renderMap();
+  }
+  svg.addEventListener('click', e => { if (e.target === svg) selectCard(0); });
+  svg.addEventListener('keydown', e => { if (e.key === 'Escape') selectCard(0); });
+
+  function drawLines() {
+    gLines.replaceChildren();
+    const routes = FAQ_LAYOUTS[layoutKey];
+    let need = [], see = [], trunk = [], root = null;
+    if (selected) { const r = routes.routes[selected]; need = r.need; see = r.see; trunk = r.trunk; root = byNumber.get(selected).part; }
+    else if (pathKey) need = routes.paths[pathKey];
+    const part = r => byNumber.get(r.card).part;
+    for (const r of see) gLines.append(S('path', { class: 'ln see', 'data-part': part(r), d: r.d }));
+    for (const d of trunk) gLines.append(S('path', { class: 'trunk-under', d }), S('path', { class: 'ln see', 'data-part': root, d }));       // where the "see also" lines run together: once, in the colour of the root
+    for (const r of need) gLines.append(S('path', { class: 'ln', 'data-part': part(r), d: r.d }));
+    for (const r of [...need, ...see]) gLines.append(S('polygon', { class: 'arrow', 'data-part': part(r), points: arrowPoints(r.d) }));
+    for (const r of [...need, ...see]) { const [x, y] = points(r.d)[0]; gLines.append(S('circle', { class: 'start', 'data-part': see.includes(r) ? root : part(r), cx: x, cy: y, r: 3.4 })); }
+    gLines.style.animation = 'none'; void gLines.getBoundingClientRect(); gLines.style.animation = '';
   }
 
-  function selectCard(n) {
-    selected = n; pathKey = null;
-    img.src = imageUrl(n);
-    pathButtons.forEach(b => b.setAttribute('aria-pressed', 'false'));
-    buttons.forEach((b, i) => { b.setAttribute('aria-pressed', String(FAQ_CARDS[i].n === n)); b.title = 'Click: show its dependencies. Double click: go to its content.'; });
-    key.hidden = false; pathInfo.hidden = true;
-    const c = byNumber.get(n);
-    title.textContent = c ? `${c.n}. ${c.title}` : '';
-    needsList.textContent = c ? list(c.needs) : '';
-    seeList.textContent = c ? list(c.see) : '';
-    showPages(c ? [n] : []);
+  const mapWrap = h('div', { class: 'fm-wrap' }, [svg]);
+  /** Chooses the layout and the size of the map. The columns are taken when they can be shown at a readable size (at least MIN_WIDTH of their natural size); they fill
+   *  the width of the page, but not more than the window is high (the whole map should be seen), though not smaller than MIN_HEIGHT. Otherwise the tall layout is shown,
+   *  at most at TALL_MAX of its natural size and, on a narrow page, not below TALL_MIN (the map then scrolls sideways); it is longer than the window and the page scrolls. */
+  function fit() {
+    const width = mapWrap.clientWidth;
+    if (!width || !mapWrap.offsetParent) return;                                                  // the page is not shown
+    const MIN_WIDTH = 0.72, MIN_HEIGHT = 0.8, TALL_MAX = 0.9, TALL_MIN = 0.7;
+    const columns = FAQ_LAYOUTS.columns.size, key = width/columns.width >= MIN_WIDTH ? 'columns' : 'tall';
+    const size = FAQ_LAYOUTS[key].size, room = innerHeight - (mapWrap.getBoundingClientRect().top + scrollY) - 12;
+    const scale = key === 'columns' ? Math.min(width/size.width, Math.max(room/size.height, MIN_HEIGHT), 1) : Math.max(Math.min(width/size.width, TALL_MAX), TALL_MIN);
+    if (key !== layoutKey) drawMap(key);
+    svg.style.width = `${Math.round(size.width*scale)}px`;
   }
 
-  function selectPath(k) {
-    const path = FAQ_PATHS.find(p => p.key === k);
-    if (!path) { selectCard(0); return; }
-    selected = 0; pathKey = k;
-    img.src = pathImageUrl(k);
-    pathButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(FAQ_PATHS[i].key === k)));
-    buttons.forEach(b => { b.setAttribute('aria-pressed', 'false'); b.title = 'Click: clear the selection. Double click: go to its content.'; });
-    key.hidden = true; pathInfo.hidden = false;
-    title.textContent = `Reading path: ${path.label}`;
-    pathList.textContent = path.cards.join(' \u2192 ');                             // the order of the path
-    showPages(path.cards);
-  }
-
+  // ---------------- the controls: reading paths, the info about the selection, the texts of a path
   const pathButtons = FAQ_PATHS.map(p => h('button', {
-    type: 'button', 'aria-pressed': 'false', text: p.label, title: 'Click: show the reading path. Double click: go to its texts.',
-    onclick: e => { if (e.detail < 2) selectPath(pathKey === p.key ? null : p.key); },        // the second click of a double click must not undo the first
-    ondblclick: () => { if (pathKey !== p.key) selectPath(p.key); jumpTo(); }
+    type: 'button', 'data-path': p.key, 'aria-pressed': 'false', text: p.label, title: 'Click: show the path and its texts below the map. Double click: go to the texts.',
+    onclick: e => { if (e.detail > 1) return; selectPath(pathKey === p.key ? null : p.key); },
+    ondblclick: () => { if (pathKey !== p.key) selectPath(p.key); scrollToStack(); }
   }));
-  const pathControl = h('div', {}, [h('p', { class: 'faq-paths-label', text: 'Reading path' }), h('div', { class: 'segmented faq-paths', role: 'group', 'aria-label': 'Reading path' }, pathButtons)]);
-  const keyItem = (cls, label, numbers) => h('div', { class: 'faq-key-item' }, [h('div', { class: 'faq-key-label' }, [h('span', { class: `faq-line ${cls}` }), label]), numbers]);
-  const key = h('div', { class: 'faq-key' }, [keyItem('solid', 'Needs', needsList), keyItem('dashed', 'See also', seeList)]);
-  const pathInfo = h('div', { class: 'faq-key', hidden: true }, [keyItem('solid', 'Order', pathList)]);
-  selectCard(0);
+  const bar = h('div', { class: 'fm-bar' }, [h('div', { class: 'fm-row' }, [h('span', { class: 'fm-label', text: 'Reading Path' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Reading path' }, pathButtons),
+    h('span', { class: 'fm-hint', text: 'Click a card to show what it builds on, double click a card or a part to open it. Click a reading path to show its texts below the map.' })])]);
+  const info = h('div', { class: 'fm-info', role: 'status', 'aria-live': 'polite' });
+  const pagesHead = h('div', { class: 'fm-pages-head' });
+  const pagesBox = h('div', { class: 'fm-pages', hidden: true }, [pagesHead, stack.root]);
+  const scrollToStack = () => pagesBox.scrollIntoView({ behavior: smooth(), block: 'start' });
 
-  map.addEventListener('click', e => { if (e.target === map || e.target === img) selectCard(0); });
-  map.addEventListener('keydown', e => { if (e.key === 'Escape') selectCard(0); });
-  let warmed = false;
-  map.addEventListener('pointerenter', () => {                    // load the other images once, so that a click shows its image at once
-    if (warmed) return;
-    warmed = true;
-    FAQ_CARDS.forEach(c => { new Image().src = imageUrl(c.n); });
-    FAQ_PATHS.forEach(p => { new Image().src = pathImageUrl(p.key); });
-  });
-
-  const help = h('ul', { class: 'faq-help' }, [
-    'Click a card to show its dependencies.', 'Click a reading path to show one way to read the text.',
-    'Click again to clear the selection.', 'Double click a card to go to its content.'
-  ].map(text => h('li', { text })));
-  const info = h('div', { class: 'faq-info', role: 'status' }, [help, pathControl, title, key, pathInfo]);
-  const root = h('div', { class: 'page-body faq' }, [h('div', { class: 'faq-left' }, [h('div', { class: 'faq-stage' }, [map]), pages]), info]);
-  addEventListener('resize', () => markScrolling(pages));
-
-  /** The block for the selected decay on the pages that are shown is built again after the selection has changed. */
-  function refresh() {
-    requestAnimationFrame(() => markScrolling(pages));
-    for (const host of decays) host.replaceChildren(...buildDecayBlock(state.payload, context(Number(host.closest('.faq-article')?.id.replace('faq-page-', '')) || 1)));
+  function renderInfo() {
+    const c = byNumber.get(selected), p = FAQ_PATHS.find(q => q.key === pathKey), part = FAQ_PARTS[selPart];
+    const key = (cls, label, numbers, attr) => h('div', { class: 'fm-key' }, [h('span', { class: `line-key ${cls}` }), label, h('span', { class: 'fm-nums' }, numberButtons(numbers, byNumber, attr))]);
+    if (c) { info.dataset.part = c.part; info.replaceChildren(h('div', { class: 'fm-title' }, [h('span', { class: 'fm-num', text: String(c.n) }), c.title]), h('div', { class: 'fm-keys' }, [key('', 'Needs', c.needs, 'data-card'), key('dashed', 'See also', c.see, 'data-card')])); }
+    else if (part) { info.dataset.part = part.part; info.replaceChildren(h('div', { class: 'fm-title' }, [h('span', { class: 'fm-num', text: part.id }), part.name]), h('div', { class: 'fm-keys' }, [h('div', { class: 'fm-key' }, ['Cards', h('span', { class: 'fm-nums' }, numberButtons(part.cards, byNumber, 'data-card'))])])); }
+    else if (p) { info.dataset.part = byNumber.get(p.cards[0]).part; info.replaceChildren(h('div', { class: 'fm-title', text: `Reading Path: ${p.label}` }), h('div', { class: 'fm-keys' }, [key('', 'Order', p.cards, 'data-jump')])); }
+    else { delete info.dataset.part; info.replaceChildren(h('div', { class: 'fm-title none', text: 'No card selected' })); }
+    info.querySelectorAll('[data-card]').forEach(b => b.addEventListener('click', () => selectCard(Number(b.dataset.card))));
+    info.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => scrollToArticle(Number(b.dataset.jump))));
   }
-  return { root, refresh, select: n => { if (byNumber.has(n)) selectCard(n); } };
+  /** The texts of the chosen reading path below the map, or nothing. */
+  function showPath() {
+    const p = FAQ_PATHS.find(q => q.key === pathKey);
+    pagesBox.hidden = !p;
+    pagesHead.replaceChildren(...(p ? [h('h2', { text: `Reading Path: ${p.label}` })] : []));
+    stack.show(p ? p.cards : []);
+  }
+  function renderMap() {
+    const c = byNumber.get(selected);
+    const involved = c ? new Set([c.n, ...c.needs, ...c.see]) : pathKey ? new Set(FAQ_PATHS.find(p => p.key === pathKey).cards) : selPart >= 0 ? new Set(FAQ_PARTS[selPart].cards) : new Set();
+    svg.classList.toggle('faded', involved.size > 0);
+    cardEls.forEach((g, n) => {
+      const need = !!c && c.needs.includes(n);
+      g.classList.toggle('sel', n === selected); g.classList.toggle('inv', involved.has(n)); g.classList.toggle('need', need); g.classList.toggle('see', !!c && !need && c.see.includes(n));
+      g.setAttribute('aria-pressed', String(n === selected));
+    });
+    barEls.forEach((g, part) => { g.classList.toggle('dim', involved.size > 0 && ![...involved].some(n => byNumber.get(n).part === part)); g.classList.toggle('sel', part === selPart); g.setAttribute('aria-pressed', String(part === selPart)); });
+    pathButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.path === pathKey)));
+    drawLines(); renderInfo();
+  }
+  function selectCard(n) { const had = pathKey; selected = n; pathKey = null; selPart = -1; if (had) showPath(); renderMap(); }
+  function selectPath(k) { selected = 0; pathKey = k || null; selPart = -1; showPath(); renderMap(); }
+  function selectPartIn(i) { const had = pathKey; selected = 0; pathKey = null; selPart = i; if (had) showPath(); renderMap(); }
+  drawMap('tall');
+  new ResizeObserver(fit).observe(mapWrap);                                                   // the width of the page changes: the navigation is closed, the window is resized
+  addEventListener('resize', fit);
+
+  const cardRoot = h('div');                                                                   // the page of a card or of a part
+  const partRoot = h('div', { class: 'faq-part-page' });
+  const overview = h('div', { class: 'faq-overview' }, [bar, info, mapWrap, pagesBox]);
+  addEventListener('resize', () => { markScrolling(stack.root); markScrolling(cardList.root); markScrolling(partList.root); });
+  return {
+    overview, card: cardRoot, fit,
+    /** Fills the page of card n (the page "Card"), and chooses the card on the map, so that going back shows it. */
+    showCard(n) {
+      cardList.show([n]); cardRoot.replaceChildren(cardList.root);
+      if (selected !== n || pathKey) selectCard(n);
+      return { card: byNumber.get(n), part: FAQ_PARTS[byNumber.get(n).part], ready: cardList.ready };
+    },
+    /** Fills the page of a part (the texts of all its cards one below the other), and chooses the part on the map. */
+    showPart(id) {
+      const index = FAQ_PARTS.findIndex(q => q.id === id);
+      if (index < 0) return null;
+      const part = FAQ_PARTS[index];
+      partList.show(part.cards);
+      partRoot.replaceChildren(h('h1', { class: 'page-title', text: `Part ${part.id}: ${part.name}` }), partList.root);
+      cardRoot.replaceChildren(partRoot);
+      if (selPart !== index) selectPartIn(index);
+      return { part, ready: partList.ready };
+    },
+    select: n => { if (byNumber.has(n)) selectCard(n); },
+    selectPath: k => { if (FAQ_PATHS.some(p => p.key === k)) selectPath(k); },
+    card_title: n => byNumber.get(n)?.title,
+    /** The blocks for the selected decay on the pages that are shown, and the notes about the selection, are built again after the selection has changed. */
+    refresh() { stack.refresh(); cardList.refresh(); partList.refresh(); chips.forEach(chip => { if (chip.isConnected) fillChip(chip); }); }
+  };
 }

@@ -5,7 +5,7 @@
 // Frames sit at the cumulative operation counts cum[i]; positions between two frames are
 // intermediate states after a single step. Buttons and chips move p; a jump needs no animation.
 import { renderScene, staticModel, particlePlanesAvailable, presetView, IDENTITY, XLIM } from '../../render/drawing.js';
-import { h, sym, mt, plain, tagNode, up, state, figureLabelPx, attachCamera, zoomButtons, makeOptions, exportSvg, exportPng } from '../../app/common.js';
+import { h, sym, mt, plain, tagNode, up, state, currentTheme, figureLabelPx, attachCamera, zoomButtons, makeOptions, exportSvg, exportPng } from '../../app/common.js';
 import { buildLegend } from '../../render/legend.js';
 import { buildSketch, vertexId, lineId } from '../../render/sketch.js';
 import { buildAmplitude } from './amplitude_row.js';
@@ -32,6 +32,10 @@ function mergeChains(chains) {
   }
   return { target: chains[chains.length-1].target, stages, returns };
 }
+
+/** The titles of the frames come from the computation core in sentence case; as headings they are set in Title Case. */
+const headingCase = markup => markup.replace(/^Laboratory frame/, 'Laboratory Frame').replace(/^Rest frame of/, 'Rest Frame of')
+  .replace('(reference topology)', '(Reference Topology)').replace('(all final states)', '(All Final States)');
 
 export function buildAnimations(payload) {
   return [buildAnimation(payload, mergeChains(payload.animation.chains))];
@@ -194,13 +198,13 @@ function buildAnimation(payload, chain) {
   // final states are lit completely, those of intermediate states only at their tips. On the way to the next rest frame the line of the intermediate state fills up while the
   // previous line, the vertex and the final states fade out, so that on arrival only the line is lit; then the next vertex glows. When the animation jumps back to an earlier
   // vertex (the next branch starts there), the vertex where the branch ended and its lines fade, a dashed arc leads back, and the vertex of the target glows again.
-  const sketch = payload.topologies ? buildSketch(payload.topologies.decay, { width: 380, labelPx: 11.5, maxHeight: 250, emphasis: { scale: 1.4, weight: 700 } }) : null;
+  const sketch = payload.topologies ? buildSketch(payload.topologies.decay, { width: 380, labelPx: 11.5, maxHeight: 250, emphasis: { scale: 1.4, weight: 700 }, theme: currentTheme() }) : null;
   const colors = new Map();                                                      // the colour of every particle, as in the figures
   for (const fig of figs) { colors.set(fig.scene.parent.node, fig.scene.parent.color); for (const v of fig.scene.vectors) colors.set(v.particle, v.color); }
   function updateSketch() {
     if (!sketch) return;
     const L = sketch.layout, items = new Map(), TIP = .28, GAP = .2;               // an isobar line is lit at its tip when it leaves a vertex; on arrival it is lit from GAP on, so that the colour does not reach back to the previous vertex
-    const colorOf = name => colors.get(name) || '#0F7C8F';
+    const colorOf = name => colors.get(name) || '#2B7FD9';
     const nodeOf = fig => fig.node ? L.byName.get(fig.node) : null;
     const incoming = n => n.path === '' ? 'in' : lineId(n);
     const decaying = n => colorOf(n.path === '' ? '0' : n.name);                 // the colour of the particle that decays at a vertex
@@ -273,8 +277,8 @@ function buildAnimation(payload, chain) {
         'In ', tagNode(f.tag_markup), ': ', ...names.flatMap((name, k) => [k ? ', ' : '', sym(`λ_{${indexOf(name)}}`)]),
         h('button', { type: 'button', title: 'Jump to this frame without animation', text: atStage === i ? 'shown' : 'Show frame', disabled: atStage === i, onclick: () => jump(cum[i]) })]);
     }).filter(Boolean);
-    helBox.replaceChildren(h('div', { class: 'hel-title', text: 'Frame in which each helicity is defined' }), ...rows,
-      h('div', { class: 'hel-note', text: 'The labels in the figures always refer to the frame that is displayed; the rest frame of the parent of a particle is the frame of its helicity.' }));
+    helBox.replaceChildren(h('div', { class: 'hel-title', text: 'Frame in Which Each Helicity Is Defined' }), ...rows,
+      h('div', { class: 'hel-note', text: 'The labels in the figures always refer to the frame that is displayed. The rest frame of the parent of a particle is the frame of its helicity.' }));
   };
 
   const opts = makeOptions(cs, available, () => { opts.sync(); render(); renderLegend(); renderHelicity(); });
@@ -321,11 +325,11 @@ function buildAnimation(payload, chain) {
     const c = current();
     if (!c.moving) {
       const f = figs[c.stage];
-      headTitle.replaceChildren(...mt(f.title_markup)); headLine.replaceChildren(sym(f.decay_markup)); headTag.replaceChildren(tagNode(f.tag_markup));
+      headTitle.replaceChildren(...mt(headingCase(f.title_markup))); headLine.replaceChildren(sym(f.decay_markup)); headTag.replaceChildren(tagNode(f.tag_markup));
       return;
     }
     const A = figs[c.t], B = figs[c.t+1], n = trans[c.t].operations.length;
-    headTitle.replaceChildren(...mt(A.title_markup), ' → ', ...mt(B.title_markup));
+    headTitle.replaceChildren(...mt(headingCase(A.title_markup)), ' → ', ...mt(headingCase(B.title_markup)));
     headLine.textContent = run.playing ? `Step ${describeStep(playingStep(run.playing)).k + 1} of ${n} in progress` : `After step ${run.p - cum[c.t]} of ${n}`;
     headTag.replaceChildren(tagNode(A.tag_markup), ' → ', tagNode(B.tag_markup));
   }
@@ -363,7 +367,7 @@ function buildAnimation(payload, chain) {
     const pl = run.playing;
     if (pl) {
       const { k, op, n } = describeStep(playingStep(pl));
-      stepNow.replaceChildren(h('span', { class: 'step-index', text: `Step ${k+1} of ${n}` }), ' — ', op.operator === 'I' ? 'identity' : sym(op.factor_markup), ': ', ...mt(op.description));
+      stepNow.replaceChildren(h('span', { class: 'step-index', text: `Step ${k+1} of ${n}` }), ', ', op.operator === 'I' ? 'identity' : sym(op.factor_markup), ': ', ...mt(op.description));
       stepNow.title = plain(op.detail || '');
       bar.hidden = false; bar.firstChild.style.width = `${clamp01(shownFraction ?? 0)*100}%`;
       return;
@@ -371,12 +375,12 @@ function buildAnimation(payload, chain) {
     bar.hidden = true; stepNow.title = '';
     const i = stageAt(run.p);
     if (i >= 0 && run.p === 0) {
-      stepNow.replaceChildren(h('span', { class: 'step-index', text: 'Start' }), ' — laboratory frame. “Step” applies a single step, “Frame” the whole transformation to the next frame, “Play all” the complete animation; the steps below can be clicked to jump.');
+      stepNow.replaceChildren(h('span', { class: 'step-index', text: 'Start' }), ': laboratory frame. “Step” applies a single step, “Frame” the whole transformation to the next frame, “Play all” the complete animation. The steps below can be clicked to jump.');
     } else if (i >= 0) {
-      stepNow.replaceChildren(h('span', { class: 'step-index', text: 'Frame reached' }), ' — ', tagNode(figs[i].tag_markup), ', ', ...mt(figs[i].title_markup.replace(/^./, ch => ch.toLowerCase())), '.');
+      stepNow.replaceChildren(h('span', { class: 'step-index', text: 'Frame reached' }), ': ', tagNode(figs[i].tag_markup), ', ', ...mt(figs[i].title_markup.replace(/^./, ch => ch.toLowerCase())), '.');
     } else {
       const { k, op, n } = describeStep(run.p - 1);
-      stepNow.replaceChildren(h('span', { class: 'step-index', text: `After step ${k+1} of ${n}` }), ' — ', op.operator === 'I' ? 'identity' : sym(op.factor_markup), ': ', ...mt(op.description));
+      stepNow.replaceChildren(h('span', { class: 'step-index', text: `After step ${k+1} of ${n}` }), ', ', op.operator === 'I' ? 'identity' : sym(op.factor_markup), ': ', ...mt(op.description));
       stepNow.title = plain(op.detail || '');
     }
   }
@@ -436,11 +440,11 @@ function buildAnimation(payload, chain) {
   const pageLink = (page, text, title) => h('button', { type: 'button', class: 'link-button', title, text, onclick: () => state.showPage(page) });
   const pageLinks = h('div', { class: 'sub-section page-links' }, [h('span', { text: 'Explanations: ' }),
     pageLink('notation', 'Notation of the frame labels', 'How to read the labels in square brackets'),
-    pageLink('greenwich', 'Greenwich convention', 'Why the step R_z(−χ) is needed and how it fixes the root axes'),
-    payload.alignment ? pageLink('next', 'Next step: helicities in the reference topology', 'How the helicity bases of the decay topology are aligned with the reference topology') : null]);
+    pageLink('greenwich', 'Greenwich Convention', 'Why the step R_z(−χ) is needed and how it fixes the root axes'),
+    payload.alignment ? pageLink('next', 'Next Step: Helicities in the Reference Topology', 'How the helicity bases of the decay topology are aligned with the reference topology') : null]);
   const heading = h('div', { class: 'card-heading' }, [h('div', { class: 'heading-line' }, [headTitle, headTag, headLine])]);
   // three columns: options and view tools (left), the figure, and the choice of frames and steps with the legend (right)
-  const sketchBox = sketch ? h('div', { class: 'sketch-box' }, [h('div', { class: 'opt-title' }, ['Decay topology ', sym(up(payload.topologies.decay_label))]), sketch.svg]) : null;
+  const sketchBox = sketch ? h('div', { class: 'sketch-box' }, [h('div', { class: 'opt-title' }, ['Decay Topology ', sym(up(payload.topologies.decay_label))]), sketch.svg]) : null;
   const right = h('div', { class: 'card-right' }, [h('div', { class: 'stage-strip-box' }, [h('div', { class: 'opt-title', text: 'Frames' }), strip]),
     h('div', { class: 'step-panel' }, [stepNow, bar, rows]), controls, sketchBox, helBox]);
   const amplitudeSlot = h('div', { class: 'amplitude-slot' }, amplitude ? amplitude.root : []);          // the amplitude that is built up step by step, above the legend

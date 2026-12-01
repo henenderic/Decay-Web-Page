@@ -3,7 +3,7 @@
 // depends on the selection). The block only explains the substitution; why the factors look the way they do is explained on other cards.
 // It reads the selection from state.payload (amplitude, alignment, topologies) and takes the terms of the formula from pages/amplitude/terms.js, like the amplitude row of the
 // dynamic view and the page "Amplitude construction", so all three show the same formula. The factors carry the classes of pages/faq/correspond.js.
-import { h, texNode, sym, tagNode, mtex } from '../../app/common.js';
+import { h, texNode, sym, tagNode, mtex, state } from '../../app/common.js';
 import { toTex } from '../../render/tex.js';
 import { vertexPiece, linePiece, headMarkup, completeLabels } from '../amplitude/terms.js';
 import { cardLink } from './inline.js';
@@ -44,8 +44,8 @@ function alignmentFormula(amp, K, I) {
 export function buildDecayBlock(payload, ctx) {
   const amp = payload?.amplitude;
   if (!amp) {
-    const go = e => { e.preventDefault(); document.getElementById('decay-description')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-    return [h('p', { class: 'faq-decay-none' }, ['No decay is selected yet. Enter a decay in the ', h('a', { class: 'faq-xref', href: '#decay-description', onclick: go, text: 'Decay Description' }), ' to see its amplitude here.'])];
+    const go = e => { e.preventDefault(); state.showPage('dynamic'); requestAnimationFrame(() => document.getElementById('decay-description')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); };
+    return [h('p', { class: 'faq-decay-none' }, ['No decay is selected yet. Enter a decay in the ', h('a', { class: 'faq-xref', href: '#dynamic', onclick: go, text: 'Decay Description' }), ' to see its amplitude here.'])];
   }
   const vertices = amp.vertices, n = amp.leaves.length, K = payload.decay_label, I = payload.reference_label, aligned = !payload.alignment;
   const kLabel = () => box(texNode(raw`\text{${K}}`)), iLabel = () => box(texNode(raw`\text{${I}}`));
@@ -86,7 +86,7 @@ export function buildDecayBlock(payload, ctx) {
   // 6. align
   const align = aligned
     ? step('Align.', 'Because the chain ', kLabel(), ' is the reference topology, no alignment is needed. The Wigner rotation is the identity.')
-    : step('Align.', 'Because the chain ', kLabel(), ' is not the reference topology ', iLabel(), ', its amplitude enters the full amplitude with the alignment factor of every final-state particle (', cardLink(29, ctx), '):',
+    : step('Align.', 'Because the chain ', kLabel(), ' is not the reference topology ', iLabel(), ', its amplitude enters the full amplitude with the alignment factor of every final-state particle (', cardLink(23, ctx), '):',
            formula(alignmentFormula(amp, K, I)));
   return [h('ol', { class: 'faq-decay-steps' }, [read, list, factors, states, together, align])];
 }

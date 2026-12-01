@@ -3,7 +3,8 @@
 // The kind of decay (the number of final-state particles) fixes the rows of momenta. Every particle has an energy and the three components of its momentum in the laboratory frame;
 // its mass follows from them, and the momentum of the mother (0) is the sum of the final states. The topology is written as an ordered binary tree with spaces, e.g. ((1 2) 3):
 // the first topology is the topology of the decay, the optional second one is the reference topology I (the first one is then II). "Build Example" enters random momenta and
-// energies with one decimal. The form is the single source of the event that is sent to the computation core.
+// energies with one decimal. "Make Reference" moves the topology into the field of the reference topology and empties the topology field, so that the topology of the decay
+// can be entered next. The form is the single source of the event that is sent to the computation core.
 import { $, h, sym } from './common.js';
 
 const MIN_DAUGHTERS = 2, MAX_SELECTABLE = 8, MAX_DAUGHTERS = 32;      // the core accepts up to 32 final states, the menu offers the usual ones
@@ -45,7 +46,7 @@ function createCard(role) {
   const field = (cls, label, readonly) => h('input', { class: 'comp '+cls, inputmode: 'decimal', 'aria-label': label, readonly, spellcheck: 'false' });
   const m = field('f-m', 'Mass', true), e = field('f-e', 'Energy', mother);
   const px = field('f-px', 'Momentum px', mother), py = field('f-py', 'Momentum py', mother), pz = field('f-pz', 'Momentum pz', mother);
-  const head = h('div', { class: 'pc-head' }, h('h4', {}, [mother ? 'Mother ' : 'Final state ', h('span', { class: 'pc-number', text: mother ? '0' : '' })]));
+  const head = h('div', { class: 'pc-head' }, h('h4', {}, [mother ? 'Mother ' : 'Final State ', h('span', { class: 'pc-number', text: mother ? '0' : '' })]));
   const table = h('table', { class: 'input-table pc-table' }, [
     h('thead', {}, h('tr', {}, [h('th', {}, sym('m')), h('th', {}, sym('E')), h('th', {}, sym('p_x')), h('th', {}, sym('p_y')), h('th', {}, sym('p_z'))])),
     h('tbody', {}, h('tr', {}, [m, e, px, py, pz].map(i => h('td', {}, i))))]);
@@ -106,6 +107,17 @@ function syncLabel() {
   const field = $('decay-label'), given = hasReference();
   field.disabled = !given;
   field.value = given ? decayLabel : 'I';
+  $('make-reference').disabled = $('decay').value.trim() === '';
+}
+/** Moves the topology into the field of the reference topology and empties the topology field. */
+function makeReference() {
+  const text = $('decay').value.trim();
+  if (!text) return;
+  $('reference').value = text;
+  $('decay').value = '';
+  syncLabel();
+  $('decay').dispatchEvent(new Event('input', { bubbles: true }));            // the form recomputes
+  $('decay').focus();
 }
 
 /** The event for the computation core; throws an Error with a readable message for incomplete input. */
@@ -114,7 +126,7 @@ export function formToEvent() {
   const final_states = {};
   cards.daughters.forEach((card, i) => {
     const id = String(i+1), four = vectorOf(card);
-    if (!four) throw new Error(`Final state ${id}: enter the energy and all components of the momentum as numbers; use a period as decimal separator.`);
+    if (!four) throw new Error(`Final state ${id}: enter the energy and all components of the momentum as numbers. Use a period as decimal separator.`);
     final_states[id] = four.map(x => Number(x.toPrecision(15)));
   });
   const mother = [0, 1, 2, 3].map(k => Number(Object.values(final_states).reduce((sum, v) => sum + v[k], 0).toPrecision(15)));
@@ -122,6 +134,7 @@ export function formToEvent() {
   const expected = Array.from({ length: n }, (_, i) => String(i+1)).join(' ');
   for (const [text, name] of [[decay, 'The topology'], [reference, 'The reference topology']]) {
     if (!text && name === 'The reference topology') continue;
+    if (!text) throw new Error(`Enter the topology of the decay, written as pairs in brackets with spaces, for example ${chainTopology(n)}.`);      // e.g. after "Make Reference"
     const tree = parseTree(text);
     if (!tree || !Array.isArray(tree) || !isBinary(tree) || leavesOf(tree).map(String).sort((a, b) => a-b).join(' ') !== expected)
       throw new Error(`${name} must be written as pairs in brackets with spaces, using each of the numbers 1 to ${n} exactly once, for example ${chainTopology(n)}.`);
@@ -188,6 +201,7 @@ export function initDecayForm() {
   select.addEventListener('input', () => setCount(Number(select.value)));
   $('decay').addEventListener('input', syncLabel);
   $('reference').addEventListener('input', syncLabel);
+  $('make-reference').addEventListener('click', makeReference);
   $('decay-label').addEventListener('input', () => { decayLabel = $('decay-label').value.replace(/[{}\\^_~@$]/g, '').trim() || 'II'; });         // the name is set in the notation of the page: no markup characters
   setCount(3);
   syncLabel();

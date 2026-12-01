@@ -3,7 +3,7 @@
 export default [
  {
   "type": "p",
-  "text": "The momentum of a single particle with the mass $m$ and the spin $j$ is a continuous, so the scalar product of states of the form $\\vert\\vec p;j,\\lambda\\rangle$ will be the usual $\\delta$-function, $\\langle\\vec p\\,';j,\\lambda'\\vert\\vec p;j,\\lambda\\rangle=(2\\pi)^3\\,2E_p\\,\\delta^3(\\vec p\\,'-\\vec p)\\,\\delta_{\\lambda'\\lambda}$ with $E_p=\\sqrt{\\vec p^{\\,2}+m^2}$. The factor $E_p$ makes this **normalisation** Lorentz-invariant: $E\\,\\delta^3(\\vec p\\,'-\\vec p)$ keeps its value under a boost, just as the measure $\\mathrm d^3p/E$ of card [[4]] does. The states are complete. The **completeness relation** integrates over this invariant measure and sums over all $2j+1$ helicities of the particle. Both relations have the same form in every frame. States in energy and direction have a different normalisation, which the cards [[10]] and [[18]] use. The states specifically use the same spin value $j$, as we allow only products of states of the same particle type anyways."
+  "text": "The momentum of a single particle with the mass $m$ and the spin $j$ is a continuous, so the scalar product of states of the form $\\vert\\vec p;j,\\lambda\\rangle$ will be the usual $\\delta$-function, $\\langle\\vec p\\,';j,\\lambda'\\vert\\vec p;j,\\lambda\\rangle=(2\\pi)^3\\,2E_p\\,\\delta^3(\\vec p\\,'-\\vec p)\\,\\delta_{\\lambda'\\lambda}$ with $E_p=\\sqrt{\\vec p^{\\,2}+m^2}$. The factor $E_p$ makes this **normalisation** Lorentz-invariant: $E\\,\\delta^3(\\vec p\\,'-\\vec p)$ keeps its value under a boost, just as the measure $\\mathrm d^3p/E$ of card [[4]] does. The states are complete. The **completeness relation** integrates over this invariant measure and sums over all $2j+1$ helicities of the particle. Both relations have the same form in every frame. States in energy and direction have a different normalisation, which the cards [[10]] and [[20]] use. The states specifically use the same spin value $j$, as we allow only products of states of the same particle type anyways."
  },
  {
   "type": "h",
@@ -20,7 +20,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "where $E_p=\\sqrt{\\vec p^{\\,2}+m^2}$ is the on-shell energy, Eq. (4.2) of card [[4]] [[Ref 1, 2, 3]]. All states of this card belong to one frame and to the same helicity basis and therefore frame labels are supressed. Also, only products of the same particle type are allowed, restricting the spin values in the states to always be identical. The $\\delta$-function fixes the momentum: states with different momenta are orthogonal and for equal momenta the scalar product has no finite value but is meant to be integrated. For equal momenta both states arise from the rest states $\\vert\\vec 0,j,\\lambda\\rangle$ by the same boost and rotation, Eq. (7.2) of card [[7]], which do not mix different $\\lambda$. Only states with the same helicity overlap, which is the Kronecker $\\delta_{\\lambda'\\lambda}$."
+  "text": "where $E_p=\\sqrt{\\vec p^{\\,2}+m^2}$ is the on-shell energy, Eq. (4.2) of card [[4]] [[Ref 1, 2, 3]]. All states of this card belong to one frame and to the same helicity basis and therefore frame labels are supressed. Also, only products of the same particle type are allowed, restricting the spin values in the states to always be identical. The $\\delta$-function fixes the momentum: states with different momenta are orthogonal and for equal momenta the scalar product has no finite value but is meant to be integrated. For equal momenta both states arise from the rest states $\\vert\\vec 0;j,\\lambda\\rangle$ by the same boost and rotation, Eq. (7.2) of card [[7]], which do not mix different $\\lambda$. Only states with the same helicity overlap, which is the Kronecker $\\delta_{\\lambda'\\lambda}$."
  },
  {
   "type": "h",
@@ -71,7 +71,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The cards [[9]], [[10]] and [[18]] write the states in energy and momentum-direction rather than giving the three-momentum. Denote the direction of $\\vec p$ by $\\Omega=(\\vartheta,\\varphi)$ and $p=\\lvert\\vec p\\rvert$ is the absolute value of it. In spherical coordinates the three-dimensional $\\delta$-function of Eq. (8.1) can be expressed as $\\delta^3(\\vec p\\,'-\\vec p)=\\frac{1}{p^2}\\,\\delta(p'-p)\\,\\delta^2(\\Omega'-\\Omega)$ with $\\delta^2(\\Omega'-\\Omega)=\\delta(\\cos\\vartheta'-\\cos\\vartheta)\\,\\delta(\\varphi'-\\varphi)$. Because the particles energy is $E_p^2=p^2+m^2$, we have $\\mathrm dE_p/\\mathrm dp=p/E_p$ for the energy measure and thus the $\\delta$-function of absolute momentum can be re-expressed as $\\delta(p'-p)=\\frac{p}{E_p}\\,\\delta(E'-E)$. Inserted in Eq. (8.1) this gives for the normalisation"
+  "text": "The cards [[9]], [[10]] and [[20]] write the states in energy and momentum-direction rather than giving the three-momentum. Denote the direction of $\\vec p$ by $\\Omega=(\\vartheta,\\varphi)$ and $p=\\lvert\\vec p\\rvert$ is the absolute value of it. In spherical coordinates the three-dimensional $\\delta$-function of Eq. (8.1) can be expressed as $\\delta^3(\\vec p\\,'-\\vec p)=\\frac{1}{p^2}\\,\\delta(p'-p)\\,\\delta^2(\\Omega'-\\Omega)$ with $\\delta^2(\\Omega'-\\Omega)=\\delta(\\cos\\vartheta'-\\cos\\vartheta)\\,\\delta(\\varphi'-\\varphi)$. Because the particles energy is $E_p^2=p^2+m^2$, we have $\\mathrm dE_p/\\mathrm dp=p/E_p$ for the energy measure and thus the $\\delta$-function of absolute momentum can be re-expressed as $\\delta(p'-p)=\\frac{p}{E_p}\\,\\delta(E'-E)$. Inserted in Eq. (8.1) this gives for the normalisation"
  },
  {
   "type": "eq",
@@ -79,11 +79,11 @@ export default [
  },
  {
   "type": "p",
-  "text": "The right-hand side is a product of the scalar product $\\langle E'\\vert E\\rangle=2\\pi\\,\\delta(E'-E)$ of two energy states and the scalar product $\\langle\\Omega',\\lambda'\\vert\\Omega,\\lambda\\rangle=\\delta^2(\\Omega'-\\Omega)\\,\\delta_{\\lambda'\\lambda}$ of two direction states, with a factor $2\\pi\\cdot4\\pi/p$ in front. The state of definite momentum is therefore"
+  "text": "The right-hand side is a product of the scalar product $\\langle E'\\vert E\\rangle=2\\pi\\,\\delta(E'-E)$ of two energy states and the scalar product $\\langle\\Omega';\\lambda'\\vert\\Omega;\\lambda\\rangle=\\delta^2(\\Omega'-\\Omega)\\,\\delta_{\\lambda'\\lambda}$ of two direction states, with a factor $2\\pi\\cdot4\\pi/p$ in front. The state of definite momentum is therefore"
  },
  {
   "type": "eq",
-  "tex": "\\vert\\vec p;j,\\lambda\\rangle=\\sqrt{2\\pi}\\,\\sqrt{\\frac{4\\pi}{p}}\\;\\vert E\\rangle\\otimes\\vert\\Omega,\\lambda\\rangle\\tag{8.5}"
+  "tex": "\\vert\\vec p;j,\\lambda\\rangle=\\sqrt{2\\pi}\\,\\sqrt{\\frac{4\\pi}{p}}\\;\\vert E\\rangle\\otimes\\vert\\Omega;\\lambda\\rangle\\tag{8.5}"
  },
  {
   "type": "p",
@@ -111,15 +111,19 @@ export default [
    },
    {
     "n": 12,
-    "text": "The free states built on this normalisation."
+    "text": "The free states built on this normalisation and the matrix element between them."
    },
    {
     "n": 15,
-    "text": "The matrix element between normalised states."
+    "text": "The mode expansion of the fields uses the normalisation of the one-particle states."
    },
    {
     "n": 16,
-    "text": "The sums over the internal helicities of a decay chain."
+    "text": "The completeness relation holds for stable particles only, a resonance is described by its propagator."
+   },
+   {
+    "n": 19,
+    "text": "The unit and the completeness relation of the states in the projection of a chain."
    }
   ]
  },

@@ -32,13 +32,13 @@ const EULER_ROT = eulerView();
 const STEPS = [
   { angle: 'α', factor: 'R_z(α)', local: rz, about: '$z$', trail: 0, axis: 2, labels: ['x^{′}', 'y^{′}', ''],
     title: 'Rotation about the $z$ axis',
-    detail: 'All vectors, and the axes carried along with them, turn about the $z$ axis of the starting frame. The axes $x$, $y$ become $x′$, $y′$; the $z$ axis stays.' },
+    detail: 'All vectors and the axes carried along with them turn about the $z$ axis of the starting frame. The axes $x$, $y$ become $x′$, $y′$. The $z$ axis stays.' },
   { angle: 'β', factor: 'R_y(β)', local: ry, about: '$y′$', trail: 2, axis: 1, labels: ['x^{″}', '', 'Z'],
     title: 'Rotation about the new $y$ axis',
-    detail: 'All vectors, and the axes carried along with them, turn about the carried axis $y′$. The $z$ axis tilts into the new axis $Z$, and $x′$ becomes $x″$; the axis $y′$ stays.' },
+    detail: 'All vectors and the axes carried along with them turn about the carried axis $y′$. The $z$ axis tilts into the new axis $Z$ and $x′$ becomes $x″$. The axis $y′$ stays.' },
   { angle: 'γ', factor: 'R_z(γ)', local: rz, about: '$Z$', trail: 0, axis: 2, labels: ['X', 'Y', ''],
     title: 'Rotation about the new $z$ axis',
-    detail: 'All vectors, and the axes carried along with them, turn about the carried axis $Z$. The axes $x″$, $y′$ become $X$, $Y$; the axis $Z$ stays.' },
+    detail: 'All vectors and the axes carried along with them turn about the carried axis $Z$. The axes $x″$, $y′$ become $X$, $Y$. The axis $Z$ stays.' },
 ];
 
 /** The scene after `stage` steps (stage 0: none), the step `stage` being applied up to the fraction t; angles in radians.
@@ -160,14 +160,14 @@ export function buildEulerPage({ next = false, parts = false } = {}) {
     const pl = run.playing;
     if (pl) {
       const k = stepIndex(pl.q), s = STEPS[k], total = run.angles[k];
-      stepNow.replaceChildren(h('span', { class: 'step-index', text: `Step ${k+1} of 3` }), ' — ', sym(s.factor), ': ', ...mt(s.title), h('span', { class: 'step-value', text: `  ${num(total*frac, 1)}° of ${num(total, 1)}°` }));
+      stepNow.replaceChildren(h('span', { class: 'step-index', text: `Step ${k+1} of 3` }), ', ', sym(s.factor), ': ', ...mt(s.title), h('span', { class: 'step-value', text: `  ${num(total*frac, 1)}° of ${num(total, 1)}°` }));
       stepNow.title = ''; bar.hidden = false; bar.firstChild.style.width = `${Math.min(1, Math.max(0, frac))*100}%`;
       return;
     }
     bar.hidden = true; stepNow.title = '';
-    if (run.p === 0) stepNow.replaceChildren(h('span', { class: 'step-index', text: 'Start' }), ' — ', ...mt('the axes coincide with the fixed axes $x$, $y$, $z$. Each step rotates them about one of their own axes; the coloured axes belong to the step just applied, earlier ones stay faded.'));
-    else if (run.p === 3) stepNow.replaceChildren(h('span', { class: 'step-index', text: 'All steps applied' }), ' — ', ...mt('the axes $X$, $Y$, $Z$ are the columns of $R(α, β, γ) = R_z(α) R_y(β) R_z(γ)$.'));
-    else { const s = STEPS[run.p-1]; stepNow.replaceChildren(h('span', { class: 'step-index', text: `After step ${run.p} of 3` }), ' — ', sym(s.factor), ': ', ...mt(s.title)); }
+    if (run.p === 0) stepNow.replaceChildren(h('span', { class: 'step-index', text: 'Start' }), ': ', ...mt('the axes coincide with the fixed axes $x$, $y$, $z$. Each step rotates them about one of their own axes. The coloured axes belong to the step just applied, earlier ones stay faded.'));
+    else if (run.p === 3) stepNow.replaceChildren(h('span', { class: 'step-index', text: 'All steps applied' }), ': ', ...mt('the axes $X$, $Y$, $Z$ are the columns of $R(α, β, γ) = R_z(α) R_y(β) R_z(γ)$.'));
+    else { const s = STEPS[run.p-1]; stepNow.replaceChildren(h('span', { class: 'step-index', text: `After step ${run.p} of 3` }), ', ', sym(s.factor), ': ', ...mt(s.title)); }
   }
   function buildChips() {
     chips.replaceChildren(...STEPS.map((s, k) => h('button', { type: 'button', class: 'op-chip', 'data-k': k, 'aria-label': `Go to the state after step ${k+1} of 3`, onclick: () => jump(k+1) }, [
@@ -221,51 +221,51 @@ export function buildEulerPage({ next = false, parts = false } = {}) {
   const M = text => mt(text, true);                                       // inline mathematics, letters in italic everywhere
   const F = (...lines) => h('div', { class: 'formula' }, lines.flatMap((l, i) => i ? [h('br'), sym(l, true)] : [sym(l, true)]));      // displayed formulas
   const root = h('div', { class: 'euler-box' }, [
-    h('p', { class: 'lead' }, M('Every direction in space, and every orientation of a set of axes, can be reached from a reference by three successive rotations, and the same three angles rotate any particle state. These Euler angles are the language in which the frames of this application are built, and they show where the Greenwich problem comes from. We start from the question what a rotation is in quantum mechanics, follow a set of axes through three rotations, and then ask what these rotations do to a particle with spin. In the end two of the three angles turn out to be enough to fix a direction, and the third is left over.')),
+    h('p', { class: 'lead' }, M('Every direction in space and every orientation of a set of axes can be reached from a reference by three successive rotations and the same three angles rotate any particle state. These Euler angles are the language in which the frames of this application are built and they show where the Greenwich problem comes from. We start from the question what a rotation is in quantum mechanics, follow a set of axes through three rotations and then ask what these rotations do to a particle with spin. In the end two of the three angles turn out to be enough to fix a direction and the third is left over.')),
 
-    h('h3', { text: 'Rotations and angular momentum' }),
-    h('p', {}, M('In quantum mechanics rotations are generated by angular momentum. The three operators $J_x$, $J_y$, $J_z$ obey the commutation relations $[J_i, J_j] = i ε_{i j k} J_k$, and these relations make them the generators of the group of rotations: the rotation by an angle $θ$ about an axis with the unit vector $n$ is obtained by exponentiating the component of the angular momentum along this axis,')),
+    h('h3', { text: 'Rotations and Angular Momentum' }),
+    h('p', {}, M('In quantum mechanics rotations are generated by angular momentum. The three operators $J_x$, $J_y$, $J_z$ obey the commutation relations $[J_i, J_j] = i ε_{i j k} J_k$ and these relations make them the generators of the group of rotations: the rotation by an angle $θ$ about an axis with the unit vector $n$ is obtained by exponentiating the component of the angular momentum along this axis,')),
     F('R_n(θ) = e^{−iθ n·~J}.'),
-    h('p', {}, M('Every rotation about every axis can therefore be written with the three operators alone. A rotation always acts on vectors and states: a vector $v$ becomes $R v$, a state $|a⟩$ becomes $R|a⟩$ and an observable $Q$ becomes $R Q R^†$, and a positive angle is a right-handed turn about the axis. Vectors are rotated with positive angles; coordinate systems, as we shall see at the end, are parametrised with the opposite sign.')),
+    h('p', {}, M('Every rotation about every axis can therefore be written with the three operators alone. A rotation always acts on vectors and states: a vector $v$ becomes $R v$, a state $|a⟩$ becomes $R|a⟩$ and an observable $Q$ becomes $R Q R^†$ and a positive angle is a right-handed turn about the axis. Vectors are rotated with positive angles. Coordinate systems, as we shall see at the end, are parametrised with the opposite sign.')),
 
-    h('h3', { text: 'Euler angles' }),
-    h('p', {}, M('Any rotation can be composed of three rotations about only two different axes. Take the three unit vectors along the fixed axes $x$, $y$, $z$ and rotate all of them together. First they are rotated by $α$ about $z$, which carries $x$ and $y$ to $x′$ and $y′$ while $z$ stays. Next they are rotated by $β$ about the carried axis $y′$; this tilts $z$ into its final direction $Z$ and carries $x′$ to $x″$. Finally they are rotated by $γ$ about $Z$, and $x″$ and $y′$ arrive at the final axes $X$ and $Y$. Each rotation takes place about an axis that the earlier rotations have already carried along, which is why these rotations are called intrinsic. With the generators the whole chain reads')),
+    h('h3', { text: 'Euler Angles' }),
+    h('p', {}, M('Any rotation can be composed of three rotations about only two different axes. Take the three unit vectors along the fixed axes $x$, $y$, $z$ and rotate all of them together. First they are rotated by $α$ about $z$, which carries $x$ and $y$ to $x′$ and $y′$ while $z$ stays. Next they are rotated by $β$ about the carried axis $y′$. This tilts $z$ into its final direction $Z$ and carries $x′$ to $x″$. Finally they are rotated by $γ$ about $Z$ and $x″$ and $y′$ arrive at the final axes $X$ and $Y$. Each rotation takes place about an axis that the earlier rotations have already carried along, which is why these rotations are called intrinsic. With the generators the whole chain reads')),
     F('R(α, β, γ) = e^{−iγ J_Z} e^{−iβ J_{y′}} e^{−iα J_z},'),
     h('p', {}, M('where $J_{y′}$ and $J_Z$ are the components of the angular momentum along the carried axes $y′$ and $Z$. The three figures show the axes after each of the three steps.')),
-    h('p', { class: 'small' }, 'Each figure can be turned by dragging it; a double click restores the view.'),
+    h('p', { class: 'small' }, 'Each figure can be turned by dragging it. A double click restores the view.'),
     h('div', { class: 'euler-figures' }, [
-      figure(0, [h('b', { text: 'Step 1. ' }), ...M('Rotation by $α$ about $z$. The axes $x$, $y$ turn into $x′$, $y′$; the $z$ axis stays.')]),
-      figure(1, [h('b', { text: 'Step 2. ' }), ...M('Rotation by $β$ about $y′$. The $z$ axis tilts into the new axis $Z$; $x′$ turns into $x″$.')]),
-      figure(2, [h('b', { text: 'Step 3. ' }), ...M('Rotation by $γ$ about $Z$. The axes $x″$, $y′$ turn into the final axes $X$, $Y$; $Z$ stays.')])]),
+      figure(0, [h('b', { text: 'Step 1. ' }), ...M('Rotation by $α$ about $z$. The axes $x$, $y$ turn into $x′$, $y′$. The $z$ axis stays.')]),
+      figure(1, [h('b', { text: 'Step 2. ' }), ...M('Rotation by $β$ about $y′$. The $z$ axis tilts into the new axis $Z$. $x′$ turns into $x″$.')]),
+      figure(2, [h('b', { text: 'Step 3. ' }), ...M('Rotation by $γ$ about $Z$. The axes $x″$, $y′$ turn into the final axes $X$, $Y$. $Z$ stays.')])]),
 
     h('h3', { text: 'Animation' }),
     h('p', {}, M('The animation runs through the same three steps. Choose the angles $α$, $β$, $γ$ (in degrees) and go through the rotations one by one, or let all of them run at once.')),
     animationBox,
 
-    h('h3', { text: 'From moving axes to fixed axes' }),
-    h('p', {}, M('The intrinsic form has a drawback: the generators $J_{y′}$ and $J_Z$ belong to axes that depend on the earlier angles, so the formula cannot be evaluated directly. The remedy is to express the carried axes through rotations about the original ones. The axis $y′$ is the image of $y$ under $R_z(α)$, the axis $Z$ is the image of $z$ under $R_z(α) R_y(β)$, and an observable transforms as $Q′ = R Q R^†$ under a rotation $R$. Hence')),
+    h('h3', { text: 'From Moving Axes to Fixed Axes' }),
+    h('p', {}, M('The intrinsic form has a drawback: the generators $J_{y′}$ and $J_Z$ belong to axes that depend on the earlier angles, so the formula cannot be evaluated directly. The remedy is to express the carried axes through rotations about the original ones. The axis $y′$ is the image of $y$ under $R_z(α)$, the axis $Z$ is the image of $z$ under $R_z(α) R_y(β)$ and an observable transforms as $Q′ = R Q R^†$ under a rotation $R$. Hence')),
     F('R_{y′}(β) = R_z(α) R_y(β) R_z^†(α),', 'R_Z(γ) = R_z(α) R_y(β) R_z(γ) R_y^†(β) R_z^†(α).'),
-    h('p', {}, M('When these are inserted into the intrinsic chain $R(α, β, γ) = R_Z(γ) R_{y′}(β) R_z(α)$, all intermediate factors $R^† R$ cancel by unitarity, and what remains is a rotation about the fixed axes only:')),
+    h('p', {}, M('When these are inserted into the intrinsic chain $R(α, β, γ) = R_Z(γ) R_{y′}(β) R_z(α)$, all intermediate factors $R^† R$ cancel by unitarity and what remains is a rotation about the fixed axes only:')),
     F('R(α, β, γ) = R_z(α) R_y(β) R_z(γ) = e^{−iα J_z} e^{−iβ J_y} e^{−iγ J_z}.'),
-    h('p', {}, M('Read from the right, this form is as simple as the first one: $γ$ about $z$ acts first, then $β$ about $y$, then $α$ about $z$. The order is reversed with respect to the carried axes, and this is no accident. The same rotation is either three turns about carried axes in the order $α$, $β$, $γ$, or three turns about fixed axes in the order $γ$, $β$, $α$. The two descriptions must not be mixed.')),
+    h('p', {}, M('Read from the right, this form is as simple as the first one: $γ$ about $z$ acts first, then $β$ about $y$, then $α$ about $z$. The order is reversed with respect to the carried axes and this is no accident. The same rotation is either three turns about carried axes in the order $α$, $β$, $γ$, or three turns about fixed axes in the order $γ$, $β$, $α$. The two descriptions must not be mixed.')),
 
-    h('h3', { text: 'Rotating a particle state' }),
-    h('p', {}, M('With the fixed-axes form a particle state is easy to rotate. States of definite angular momentum $|j, m⟩$ transform among themselves, because $R$ commutes with $J^2$, so the rotated state is a superposition of the $2j + 1$ states with the same $j$:')),
-    F('R(α, β, γ) |j, m⟩ = Σ_{m′} D^{j}_{m′m}(α, β, γ) |j, m′⟩.'),
+    h('h3', { text: 'Rotating a Particle State' }),
+    h('p', {}, M('With the fixed-axes form a particle state is easy to rotate. States of definite angular momentum $|j, m_{j}⟩$ transform among themselves, because $R$ commutes with $J^2$, so the rotated state is a superposition of the $2j + 1$ states with the same $j$:')),
+    F('R(α, β, γ) |j, m_{j}⟩ = Σ_{m_{j}′} D^{j}_{m_{j}′m_{j}}(α, β, γ) |j, m_{j}′⟩.'),
     h('p', {}, M('The coefficients are the matrix elements of the fixed-axes form. Its two outer factors act on eigenstates of $J_z$ and give pure phases, so that only the middle factor needs work:')),
-    F('D^{j}_{m′m}(α, β, γ) = ⟨j, m′| e^{−iα J_z} e^{−iβ J_y} e^{−iγ J_z} |j, m⟩ = e^{−im′α} d^{j}_{m′m}(β) e^{−imγ}.'),
-    h('p', {}, [...M('The remaining function $d^{j}_{m′m}(β) = ⟨j, m′| e^{−iβ J_y} |j, m⟩$ is Wigner’s small $d$ function. Together with the phases it gives the Wigner $D$ functions of the helicity formalism; the helicity alignment of this application ('), next ? link('next', 'Next step') : 'Next step', ') is built from them.']),
+    F('D^{j}_{m_{j}′m_{j}}(α, β, γ) = ⟨j, m_{j}′| e^{−iα J_z} e^{−iβ J_y} e^{−iγ J_z} |j, m_{j}⟩ = e^{−im_{j}′α} d^{j}_{m_{j}′m_{j}}(β) e^{−im_{j}γ}.'),
+    h('p', {}, [...M('The remaining function $d^{j}_{m_{j}′m_{j}}(β) = ⟨j, m_{j}′| e^{−iβ J_y} |j, m_{j}⟩$ is Wigner’s small $d$ function. Together with the phases it gives the Wigner $D$ functions of the helicity formalism. The helicity alignment of this application ('), next ? link('next', 'Next step') : 'Next step', ') is built from them.']),
 
-    h('h3', { text: 'Two angles fix the direction, the third does not' }),
-    h('p', {}, M('The same formulas show what each of the angles does. The new $z$ axis is the image of $e_z$ under the rotation, and in the fixed-axes form the first factor to act on $e_z$ is $R_z(γ)$, which leaves it unchanged. The angle $γ$ therefore drops out:')),
+    h('h3', { text: 'Two Angles Fix the Direction, the Third Does Not' }),
+    h('p', {}, M('The same formulas show what each of the angles does. The new $z$ axis is the image of $e_z$ under the rotation and in the fixed-axes form the first factor to act on $e_z$ is $R_z(γ)$, which leaves it unchanged. The angle $γ$ therefore drops out:')),
     F('Z = R(α, β, γ) e_z = R_z(α) R_y(β) e_z = (sin β cos α, sin β sin α, cos β).'),
-    h('p', {}, M('Here $β$ and $α$ are the polar angle and the azimuth of the new $z$ axis, so two rotations are enough to point it in any direction. The third rotation is about $Z$ itself and cannot move it; it only turns the axes $X$ and $Y$ around $Z$. A direction determines $α$ and $β$ but leaves $γ$ open, and a value has to be fixed by convention.')),
-    h('p', {}, [...M('This is not a peculiarity of the formalism. A particle that moves in a given direction has its $z$ axis fixed by this direction, but nothing tells where its $x$ and $y$ axes point. The rest frame of a decaying particle has exactly this freedom, and this is the origin of the Greenwich problem. A different choice of $γ$ changes the phases of the spin states, not the physics. For helicity states the choice $γ = −α$ is common, since the rotation then becomes the identity for $β → 0$ independently of $α$; for the decay angles of this application $γ = 0$ is used. Which choice is made for the rest frame of the decaying particle is explained on the page '), link('greenwich', 'Greenwich convention'), '.']),
+    h('p', {}, M('Here $β$ and $α$ are the polar angle and the azimuth of the new $z$ axis, so two rotations are enough to point it in any direction. The third rotation is about $Z$ itself and cannot move it. It only turns the axes $X$ and $Y$ around $Z$. A direction determines $α$ and $β$ but leaves $γ$ open and a value has to be fixed by convention.')),
+    h('p', {}, [...M('This is not a peculiarity of the formalism. A particle that moves in a given direction has its $z$ axis fixed by this direction, but nothing tells where its $x$ and $y$ axes point. The rest frame of a decaying particle has exactly this freedom and this is the origin of the Greenwich problem. A different choice of $γ$ changes the phases of the spin states, not the physics. For helicity states the choice $γ = −α$ is common, since the rotation then becomes the identity for $β → 0$ independently of $α$. For the decay angles of this application $γ = 0$ is used. Which choice is made for the rest frame of the decaying particle is explained on the page '), link('greenwich', 'Greenwich convention'), '.']),
 
-    h('h3', { text: 'Vectors and coordinate systems' }),
-    h('p', {}, M('So far the rotations have moved vectors. A coordinate system is a set of three unit vectors, and the axes $X$, $Y$, $Z$ produced by the three steps are the vectors $e_x$, $e_y$, $e_z$ carried along by $R(α, β, γ)$. The coordinates of a vector $v$ in the new system are its projections onto the new axes, and these are the components of $R^{−1} v$. Transforming coordinates therefore needs the inverse rotation,')),
+    h('h3', { text: 'Vectors and Coordinate Systems' }),
+    h('p', {}, M('So far the rotations have moved vectors. A coordinate system is a set of three unit vectors and the axes $X$, $Y$, $Z$ produced by the three steps are the vectors $e_x$, $e_y$, $e_z$ carried along by $R(α, β, γ)$. The coordinates of a vector $v$ in the new system are its projections onto the new axes and these are the components of $R^{−1} v$. Transforming coordinates therefore needs the inverse rotation,')),
     F('R^{−1}(α, β, γ) = R_z(−γ) R_y(−β) R_z(−α),'),
-    h('p', {}, M('so that vectors are rotated with positive angles and coordinate systems are parametrised with negative ones. The frame transformations of the dynamic view are written in this way. A momentum with the polar angle $ϑ$ and the azimuth $φ$ arises from a momentum along $z$ by the rotation $R_z(φ) R_y(ϑ)$ with positive angles and the third angle zero. The coordinate system whose $z$ axis points along it is reached by $R_y(−ϑ) R_z(−φ)$, and this is why the steps of the dynamic view carry the angles $−φ$ and $−ϑ$; for the same reason the boost into a rest frame carries the rapidity with the opposite sign.')),
+    h('p', {}, M('so that vectors are rotated with positive angles and coordinate systems are parametrised with negative ones. The frame transformations of the dynamic view are written in this way. A momentum with the polar angle $ϑ$ and the azimuth $φ$ arises from a momentum along $z$ by the rotation $R_z(φ) R_y(ϑ)$ with positive angles and the third angle zero. The coordinate system whose $z$ axis points along it is reached by $R_y(−ϑ) R_z(−φ)$ and this is why the steps of the dynamic view carry the angles $−φ$ and $−ϑ$. For the same reason the boost into a rest frame carries the rapidity with the opposite sign.')),
   ]);
   buildChips(); updateUi();
   requestAnimationFrame(render);

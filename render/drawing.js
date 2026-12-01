@@ -3,7 +3,7 @@
 const NS = 'http://www.w3.org/2000/svg';
 export const XLIM = 6.3, YLIM = 5.15;
 const FONT = '"STIX Two Text","Latin Modern Roman","Cambria","Georgia","Times New Roman",serif';
-const ANGLE = '#766094', PARENT = '#394953', VERTEX = '#26333C', AXIS = '#69757D', ACTIVE = '#0F7C8F';
+const ANGLE = '#7B4FC9', PARENT = '#5B6B7B', VERTEX = '#26333C', AXIS = '#69757D', ACTIVE = '#2B7FD9';
 
 // ---------------------------------------------------------------- linear algebra
 const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];

@@ -6,7 +6,14 @@
 // The topology comes from the Python core: {name, display, leaf, children: [reference, spectator]}.
 const NS = 'http://www.w3.org/2000/svg';
 const FONT = '"STIX Two Text","Latin Modern Roman",Cambria,"Times New Roman","Liberation Serif",Georgia,serif';
-const BASE = '#7C8A92', LIT = '#0F7C8F', WHITE = '#fff';
+// The colours of a sketch for the light and the dark mode: the lines that are not lit, the lit ones (the blue of the DEMOS logo), the text, the ground that the cores of the double lines
+// are drawn in and the two ends of the scale of the circles (violet of the DEMOS logo, darker with the depth of the vertex). A sketch in a figure of the FAQ is always light.
+const PALETTES = {
+  light: { base: '#7C8A92', lit: '#2B7FD9', text: '#33434B', ground: '#fff', circles: ['#A98BEE', '#5B2DB8'] },
+  dark:  { base: '#93A1AC', lit: '#4DA3FF', text: '#DDE3EA', ground: '#1D212A', circles: ['#BBA3F7', '#8458E8'] },
+};
+export const sketchPalette = theme => PALETTES[theme] || PALETTES.light;
+const LIT = PALETTES.light.lit;
 const SPREAD = .42;                  // vertical half distance of the two lines of a vertex whose daughters are final states (the length of a line is 1)
 
 const el = (tag, attrs = {}, parent = null, text = null) => {
@@ -55,12 +62,13 @@ export const lineId = entry => 'e:'+entry.path;
  *                   the text); stylised: small dots and thin lines; labelPx: size of the names in px; weight: their font weight; maxHeight: the greatest height in px at which the sketch is shown;
  *                   emphasis: {scale, weight} for the names of the parts that are lit: they grow with the strength of the light;
  *                   circles: {radius, onSelect(entry), selected(name)} puts a circle with a thick border around every vertex (it includes a piece of the lines that meet there; the circles do not
- *                   overlap, the tone of red gets darker with the depth of the vertex); a click selects the vertex, `select(name)` does the same from outside}
+ *                   overlap, the tone gets darker with the depth of the vertex); a click selects the vertex, `select(name)` does the same from outside}
  * @returns {svg, layout, update(items), ids, select(name), circleColor(name)}
  *   items: Map id -> {v: strength 0..1 (default 1), color, window: [from, to] (the part of a line that is lit, from its start to its end; hard edges, like a loading bar),
  *                     fade: {end: 'start'|'end', length} (a line that is lit at one end and fades out over the given fraction of its length)}
  */
-export function buildSketch(topology, { labels = true, width = 380, stylised = false, labelPx = stylised ? 10 : 12.5, weight = 400, maxHeight = Infinity, emphasis = null, circles = null } = {}) {
+export function buildSketch(topology, { labels = true, width = 380, stylised = false, labelPx = stylised ? 10 : 12.5, weight = 400, maxHeight = Infinity, emphasis = null, circles = null, theme = 'light' } = {}) {
+  const { base: BASE, lit: LIT, ground: WHITE, text: TEXT, circles: [CIRCLE_LIGHT, CIRCLE_DARK] } = sketchPalette(theme);
   const names = !!labels, vertexNames = labels === true;
   const layout = layoutTopology(topology);
   const pad = stylised ? .25 : .4, inLength = stylised ? .5 : .7;
@@ -72,13 +80,13 @@ export function buildSketch(topology, { labels = true, width = 380, stylised = f
                           'aria-label': `Feynman sketch of the decay topology ${topology.display}` });
   const defs = el('defs', {}, svg), uid = Math.random().toString(36).slice(2, 8);
   const Y = y => -y;
-  const wBase = stylised ? 1.2 : 1.7, wDouble = stylised ? 3.8 : 4.4, wInner = stylised ? 1.2 : 1.8, TEXT = '#33434B';
+  const wBase = stylised ? 1.2 : 1.7, wDouble = stylised ? 3.8 : 4.4, wInner = stylised ? 1.2 : 1.8;
   const parts = new Map();                                    // id -> update function
   const labelsOf = new Map();                                 // id -> labels {element, grow(k, bold)} that take the colour of the part
   const addLabel = (id, label) => labelsOf.set(id, [...(labelsOf.get(id) || []), label]);
   const CIRCLE_R = circles?.radius ?? .42;
   const depthMax = Math.max(0, ...layout.vertices.map(v => v.path.length));
-  const circleColor = v => mix('#E08A80', '#6B1521', depthMax ? v.path.length/depthMax : .55);      // light red at the first vertex, darker red further down the chain
+  const circleColor = v => mix(CIRCLE_LIGHT, CIRCLE_DARK, depthMax ? v.path.length/depthMax : .55);      // light violet at the first vertex, darker further down the chain
   const circleOf = new Map();                                 // vertex name -> its circle
   let selectedName = null;
 

@@ -99,7 +99,7 @@ export function computeAlignment(frames, degenerate = 'error') {
   const momenta = new Map([...frames.lab.momenta].filter(([k]) => k !== '0'));
   const reference = computeFrames(frames.lab.momenta.get('0'), momenta, frames.reference, frames.reference,
                                   { referenceLabel: frames.referenceLabel, decayLabel: frames.referenceLabel, degenerate });
-  if (maxAbs(sub2(reference.decays[0].matrix, frames.decays[0].matrix)) > 1e-12) throw new InputError('The root axes of the two topologies differ; they must be common.');
+  if (maxAbs(sub2(reference.decays[0].matrix, frames.decays[0].matrix)) > 1e-12) throw new InputError('The root axes of the two topologies differ. They must be common.');
   const source = terminalPaths(frames), target = terminalPaths(reference);
   const checks = [], particles = [];
   const checked = (name, value, tolerance = TOLERANCE) => {
@@ -175,7 +175,7 @@ export function greenwich(frames, describe = null) {
   const items = [];
   const add = (tree, role) => {
     const pre = nodeMomentum(tree, preMatrix), fin = nodeMomentum(tree, finalMatrix);
-    const [label, color] = describe ? describe(tree) : [treeName(tree), '#394953'];
+    const [label, color] = describe ? describe(tree) : [treeName(tree), '#5B6B7B'];
     items.push({ node: treeName(tree), label, color, role, leaf: typeof tree === 'string',
                  preliminary: pre.slice(1, 3), final: fin.slice(1, 3), pz: fin[3],
                  transverse: Math.hypot(fin[1], fin[2]), energy: fin[0] });

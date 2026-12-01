@@ -36,7 +36,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Both relations have the same value in every frame, as the one-particle relations do. For identical particles the state has to be symmetrised. This is not covered here and is discussed in card [[33]]."
+  "text": "Both relations have the same value in every frame, as the one-particle relations do. For identical particles the state has to be symmetrised. This is not covered here and is discussed in card [[27]]."
  },
  {
   "type": "h",
@@ -152,15 +152,15 @@ export default [
  },
  {
   "type": "eq",
-  "tex": "\\vert\\vec P=\\vec 0,\\vec q;\\lambda_a\\lambda_b\\rangle^{[R]}=U\\big(R(\\varphi,\\vartheta,0)\\big)\\Big[U\\big(B_z(\\eta_a)\\big)\\vert\\vec 0,j_a,\\lambda_a\\rangle^{[R_a]}\\otimes U\\big(R_y(\\pi)\\,B_z(\\eta_b)\\big)\\vert\\vec 0,j_b,\\lambda_b\\rangle^{[R_b]}\\Big]\\tag{9.8}"
+  "tex": "\\vert\\vec P=\\vec 0,\\vec q;\\lambda_a\\lambda_b\\rangle^{[R]}=U\\big(R(\\varphi,\\vartheta,0)\\big)\\Big[U\\big(B_z(\\eta_a)\\big)\\vert\\vec 0;j_a,\\lambda_a\\rangle^{[R_a]}\\otimes U\\big(R_y(\\pi)\\,B_z(\\eta_b)\\big)\\vert\\vec 0;j_b,\\lambda_b\\rangle^{[R_b]}\\Big]\\tag{9.8}"
  },
  {
   "type": "p",
-  "text": "where $\\cosh\\eta_i=E_{i,R}/m_i$ and $\\sinh\\eta_i=q_R/m_i$ for $i=a,b$ [[Ref 3]]. The particles get the proper momentum by a boost in $z$-direction and both particles are then turned by the same rotation $R(\\varphi,\\vartheta,0)$ into the direction of $\\vec q$. The particle $b_{\\mathrm p}$ additionally is turned by a rotation $R_y(\\pi)$ before that alignment, so that it moves along $-z$ and, after the common rotation, along $-\\vec q$ as desired. Using the same rotation acting on both is a convention used within this guide; alternatively turning $b_{\\mathrm p}$ separately by its own angles to give the direction $-\\vec q$ gives a state that differs by a phase to this construction. The state $\\vert\\vec p_b;j_b,\\lambda_b\\rangle^{[F]}$ of $b_{\\mathrm p}$ in Eq. (9.1) is meant with the transport of Eq. (9.8), so that Eq. (9.6) holds. The phase that follows from the choice is explained in card [[18]]."
+  "text": "where $\\cosh\\eta_i=E_{i,R}/m_i$ and $\\sinh\\eta_i=q_R/m_i$ for $i=a,b$ [[Ref 3]]. The particles get the proper momentum by a boost in $z$-direction and both particles are then turned by the same rotation $R(\\varphi,\\vartheta,0)$ into the direction of $\\vec q$. The particle $b_{\\mathrm p}$ additionally is turned by a rotation $R_y(\\pi)$ before that alignment, so that it moves along $-z$ and, after the common rotation, along $-\\vec q$ as desired. Using the same rotation acting on both is a convention used within this guide; alternatively turning $b_{\\mathrm p}$ separately by its own angles to give the direction $-\\vec q$ gives a state that differs by a phase to this construction. The state $\\vert\\vec p_b;j_b,\\lambda_b\\rangle^{[F]}$ of $b_{\\mathrm p}$ in Eq. (9.1) is meant with the transport of Eq. (9.8), so that Eq. (9.6) holds. The phase that follows from the choice is explained in card [[20]]."
  },
  {
   "type": "p",
-  "text": "The pair of helicities $(\\lambda_a\\lambda_b)$ is called the helicity pair. By Eq. (7.9), $R_y(\\pi)$ turns the projection $\\lambda_b$ of $b_{\\mathrm p}$ on $z$ into $-\\lambda_b$. Before the common rotation the total projection of the spin of the pair on $z$ is therefore $\\lambda_a-\\lambda_b$ and after it the projection on the direction of $\\vec q$, which is the direction of flight of $a_{\\mathrm p}$. There is no orbital angular momentum along $\\vec q$. The difference of the helicities, not the sum, is what enters the expansion in partial waves of card [[19]]."
+  "text": "The pair of helicities $(\\lambda_a\\lambda_b)$ is called the helicity pair. By Eq. (7.9), $R_y(\\pi)$ turns the projection $\\lambda_b$ of $b_{\\mathrm p}$ on $z$ into $-\\lambda_b$. Before the common rotation the total projection of the spin of the pair on $z$ is therefore $\\lambda_a-\\lambda_b$ and after it the projection on the direction of $\\vec q$, which is the direction of flight of $a_{\\mathrm p}$. There is no orbital angular momentum along $\\vec q$. The difference of the helicities, not the sum, is what enters the expansion in partial waves of card [[20]]."
  },
  {
   "type": "h",
@@ -261,7 +261,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "with $E_{a,R}=\\sqrt{q_R^2+m_a^2}$ and $E_{b,R}=\\sqrt{q_R^2+m_b^2}$. The given normalisation is applicable in the rest-frame of the pair only: A decay is described in the rest-frame of the decaying particle (card [[18]])."
+  "text": "with $E_{a,R}=\\sqrt{q_R^2+m_a^2}$ and $E_{b,R}=\\sqrt{q_R^2+m_b^2}$. The given normalisation is applicable in the rest-frame of the pair only: A decay is described in the rest-frame of the decaying particle (card [[20]])."
  },
  {
   "type": "h",
@@ -270,7 +270,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "As with the single particle state, the state of two particles can be given using energy and direction insted, which is the representation that cards [[10]] and [[18]] will also apply instead of the relative three-momentum. The steps made are equivalent to those of card [[8]], Eqs. (8.4) and (8.5) and applied now for the relative momentum, as the total energy is independent of the total momentum in the rest-frame. Within this frame $[R]$ of the pair $a_{\\mathrm p}$ and $b_{\\mathrm p}$, the norm (9.9) can be shown to be a product of the norm of $\\vec P$ and the norm of $\\vec q$, so the state will be the product of a state of the total momentum and a state of the relative momentum as well"
+  "text": "As with the single particle state, the state of two particles can be given using energy and direction insted, which is the representation that cards [[10]] and [[20]] will also apply instead of the relative three-momentum. The steps made are equivalent to those of card [[8]], Eqs. (8.4) and (8.5) and applied now for the relative momentum, as the total energy is independent of the total momentum in the rest-frame. Within this frame $[R]$ of the pair $a_{\\mathrm p}$ and $b_{\\mathrm p}$, the norm (9.9) can be shown to be a product of the norm of $\\vec P$ and the norm of $\\vec q$, so the state will be the product of a state of the total momentum and a state of the relative momentum as well"
  },
  {
   "type": "eq",
@@ -318,7 +318,7 @@ export default [
  },
  {
   "type": "eq",
-  "tex": "{}^{[R]}\\langle P'^\\mu\\vert P^\\mu\\rangle^{[R]}=(2\\pi)^4\\,\\delta^4(P'^\\mu\\big|^{[R]}-P^\\mu\\big|^{[R]})\\qquad{}^{[R]}\\langle\\Omega',\\lambda_a'\\lambda_b'\\vert\\Omega,\\lambda_a\\lambda_b\\rangle^{[R]}=\\delta^2(\\Omega_R^\\prime-\\Omega_R)\\,\\delta_{\\lambda_a^{\\prime[R]}\\lambda_a^{[R]}}\\delta_{\\lambda_b^{\\prime[R]}\\lambda_b^{[R]}}"
+  "tex": "{}^{[R]}\\langle P'^\\mu\\vert P^\\mu\\rangle^{[R]}=(2\\pi)^4\\,\\delta^4(P'^\\mu\\big|^{[R]}-P^\\mu\\big|^{[R]})\\qquad{}^{[R]}\\langle\\Omega';\\lambda_a'\\lambda_b'\\vert\\Omega;\\lambda_a\\lambda_b\\rangle^{[R]}=\\delta^2(\\Omega_R^\\prime-\\Omega_R)\\,\\delta_{\\lambda_a^{\\prime[R]}\\lambda_a^{[R]}}\\delta_{\\lambda_b^{\\prime[R]}\\lambda_b^{[R]}}"
  },
  {
   "type": "p",
@@ -339,7 +339,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "In the rest-frame $[R]$ of the pair, Eq. (9.7) holds with $s=s_{12}$. The magnitude of the relative momentum of $1_\\mathrm p$ and $2_\\mathrm p$ is then $\\sqrt{\\lambda(s_{12},m_1^2,m_2^2)}/(2\\sqrt{s_{12}})$ and changes from event to event, while its direction $\\Omega$ in $[R]$ stays free. At the lower bound $q_R=0$ and no direction is defined. How far $s_{12}$ is from the squared mass of the resonance enters the propagator of the intermediate state, see the cards [[24]] and [[25]]. In decays with more particles, card [[11]] treats such a pair like a single particle with the mass $\\sqrt{s_{12}}$."
+  "text": "In the rest-frame $[R]$ of the pair, Eq. (9.7) holds with $s=s_{12}$. The magnitude of the relative momentum of $1_\\mathrm p$ and $2_\\mathrm p$ is then $\\sqrt{\\lambda(s_{12},m_1^2,m_2^2)}/(2\\sqrt{s_{12}})$ and changes from event to event, while its direction $\\Omega$ in $[R]$ stays free. At the lower bound $q_R=0$ and no direction is defined. How far $s_{12}$ is from the squared mass of the resonance enters the propagator of the intermediate state, see card [[16]]. In decays with more particles, card [[11]] treats such a pair like a single particle with the mass $\\sqrt{s_{12}}$."
  },
  {
   "type": "h",
@@ -366,20 +366,20 @@ export default [
     "text": "The density in the factor in front of the energy and direction states."
    },
    {
-    "n": 16,
-    "text": "The pair in the internal helicity sums."
+    "n": 13,
+    "text": "The pair of lines in the Bethe–Salpeter equation, with the intermediate state off-shell."
    },
    {
-    "n": 18,
-    "text": "The phase of the second particle and the vertex."
+    "n": 14,
+    "text": "The pair as an isobar and the sums over its internal helicities."
+   },
+   {
+    "n": 16,
+    "text": "The propagator of an off-shell pair."
    },
    {
     "n": 20,
-    "text": "The pair in the production of the mother."
-   },
-   {
-    "n": 24,
-    "text": "The propagator of an off-shell pair."
+    "text": "The phase of the second particle, the vertex and the partial-wave expansion."
    }
   ]
  },

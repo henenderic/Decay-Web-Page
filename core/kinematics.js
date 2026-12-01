@@ -154,7 +154,7 @@ export function computeFrames(mother, finalStates, referenceTopology, decayTopol
   const rootDegenerate = [];
   let phi0, theta0;
   if (q0 <= 1e-11 * eventScale) {
-    fallback('Mother 0 is at rest in the lab: flight z is undefined; using lab +z.', rootDegenerate);
+    fallback('Mother 0 is at rest in the lab: flight z is undefined. Using lab +z.', rootDegenerate);
     phi0 = 0; theta0 = 0;
   } else {
     const rho = Math.hypot(p0[1], p0[2]);
@@ -171,7 +171,7 @@ export function computeFrames(mother, finalStates, referenceTopology, decayTopol
   const r = matvec(rootStep.matrix, referenceSum);
   let chi;
   if (Math.hypot(r[1], r[2]) <= 1e-11 * Math.max(Math.abs(r[0]), m0)) {
-    fallback('Root reference has no transverse momentum: Greenwich x is undefined; retaining the preliminary x axis.', rootDegenerate);
+    fallback('Root reference has no transverse momentum: Greenwich x is undefined. Retaining the preliminary x axis.', rootDegenerate);
     chi = 0;
   } else chi = phiAngle(r[2], r[1]);
   // The Greenwich rotation commutes with the boost along z; it stands before the boost, so that the rotations are grouped.
@@ -185,13 +185,13 @@ export function computeFrames(mother, finalStates, referenceTopology, decayTopol
     const q = norm(referenceP.slice(1));
     const scale = Math.max(frame.momentum(frame.node)[0], TINY);
     if (q <= 1e-11 * scale) {
-      fallback(`${frame.label}: threshold, reference direction undefined; using theta=phi=0.`, frame.degeneracies);
+      fallback(`${frame.label}: threshold, reference direction undefined. Using theta=phi=0.`, frame.degeneracies);
       return [0, 0];
     }
     const rho = Math.hypot(referenceP[1], referenceP[2]);
     let phi;
     if (rho <= 1e-11 * scale) {
-      fallback(`${frame.label}: reference on z axis, azimuth undefined; using phi=0.`, frame.degeneracies);
+      fallback(`${frame.label}: reference on z axis, azimuth undefined. Using phi=0.`, frame.degeneracies);
       phi = 0;
     } else phi = phiAngle(referenceP[2], referenceP[1]);
     return [phi, Math.atan2(rho, referenceP[3])];
@@ -218,7 +218,7 @@ export function computeFrames(mother, finalStates, referenceTopology, decayTopol
       const eta = Math.asinh(norm(p.slice(1)) / m);
       const role = side === 0 ? 'reference' : 'spectator';
       const operations = [new Operation('Rz', -phi, 'Undo parent reference azimuth'), new Operation('Ry', -theta, 'Undo parent reference polar angle')];
-      if (side === 1) operations.push(new Operation('Ry', -Math.PI, 'Undo spectator half-turn; preserve the -pi branch'));
+      if (side === 1) operations.push(new Operation('Ry', -Math.PI, 'Undo spectator half-turn. Preserve the -pi branch'));
       operations.push(new Operation('Bz', -eta, `Bring ${treeName(child)} to rest`));
       const label = `${treeName(child)}|${decayLabel}`;
       const step = new Transition(parent.label, label, role, operations);

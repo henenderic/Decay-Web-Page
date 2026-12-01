@@ -41,7 +41,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "A group of the first $j$ particles is called $p_{1\\dots j}^\\mu$ with the squared invariant mass $s_{1\\dots j}$, respectively. Seen from the outside perspective, only the four-momentum of the group matters and the subsystem $(12)$ then behaves like a single particle with the mass $m_{12}$. In contrast to a stable particle, its mass changes from event to event, meaning it is off-shell, as discussed in cards [[4]] and [[9]] and intermediate states of a decay chain form such a subsystem. Its spin enters through the states of card [[18]] and its dependence on the mass through the lineshape of card [[24]]."
+  "text": "A group of the first $j$ particles is called $p_{1\\dots j}^\\mu$ with the squared invariant mass $s_{1\\dots j}$, respectively. Seen from the outside perspective, only the four-momentum of the group matters and the subsystem $(12)$ then behaves like a single particle with the mass $m_{12}$. In contrast to a stable particle, its mass changes from event to event, meaning it is off-shell, as discussed in cards [[4]] and [[9]] and intermediate states of a decay chain form such a subsystem. Its spin enters through the states of card [[20]] and its dependence on the mass through the lineshape of card [[16]]."
  },
  {
   "type": "h",
@@ -79,6 +79,31 @@ export default [
  {
   "type": "h",
   "level": 3,
+  "text": "Intermediate State of Variable Mass"
+ },
+ {
+  "type": "p",
+  "text": "The subsystem $(12)$ can also be described by a state. Since its mass is not fixed, the state carries the squared mass $s_{12}$ as a quantum number in addition to the momentum and the helicity. It is the product of a **mass state** $\\vert s_{12}\\rangle$ and an ordinary one-particle state of the mass $\\sqrt{s_{12}}$ ([[7]], [[8]])"
+ },
+ {
+  "type": "eq",
+  "tex": "\\vert p_{12}^\\mu;\\lambda_{(12)_\\mathrm i})=\\vert s_{12}\\rangle\\otimes\\vert\\vec p_{12};\\lambda_{(12)_\\mathrm i}\\rangle_{\\sqrt{s_{12}}}\\qquad\\langle s_{12}'\\vert s_{12}\\rangle=2\\pi\\,\\delta(s_{12}'-s_{12})"
+ },
+ {
+  "type": "p",
+  "text": "The round bracket reminds that this is not the state of a physical particle, because $s_{12}$ takes any value. The $\\delta$-function belongs to the scalar product of the mass states, as for every continuous quantum number, and does not stand as a factor in the ket. Together with the one-particle normalisation of card [[8]], the scalar product of two such states is $(2\\pi)^4$ times the four-dimensional $\\delta$-function of the four-momenta and the Kronecker symbol of the helicities. At a fixed three-momentum $\\mathrm dp^0=\\mathrm ds_{12}/(2E_{12})$, so the unit of these states splits in the same way as the phase-space in the previous section"
+ },
+ {
+  "type": "eq",
+  "tex": "\\int\\frac{\\mathrm d^4p_{12}}{(2\\pi)^4}=\\int\\frac{\\mathrm ds_{12}}{2\\pi}\\int\\frac{\\mathrm d^3p_{12}}{(2\\pi)^3\\,2E_{12}}"
+ },
+ {
+  "type": "p",
+  "text": "into the mass integral $\\mathrm ds_{12}/2\\pi$ of Eq. (11.4) and the invariant measure of one particle of the mass $\\sqrt{s_{12}}$. A Lorentz transformation does not change $s_{12}$, because $s_{12}$ is the square of the four-momentum. It therefore acts trivially on the mass state and on the one-particle state like on any one-particle state of this mass, with the Wigner rotation of this mass. How the propagator and the kernels act on these states is explained in card [[19]]."
+ },
+ {
+  "type": "h",
+  "level": 3,
   "text": "Counting the Variables"
  },
  {
@@ -104,39 +129,39 @@ export default [
  },
  {
   "type": "p",
-  "text": "Each two-body phase-space has two angles, so together with $s_{12}$ there are $5=3\\cdot3-4$ variables and without the three Euler angles of the orientation, two variables remain free. They can be chosen as the squared invariant masses $s_{12}$ and $s_{23}$, the variables of the Dalitz plot of card [[2]]; the first of which was already introduced by the factorisation of Eq. (11.4). To see how $s_{23}$ enters, we first fix the chain. For our chosen subsystem the decay chain would be $((12)3)$ or one of the equivalent permutations $((21)3)$, $(3(12))$ or $(3(21))$ of this topology, the chain $\\mathrm I$ of card [[6]]. Its rest-frames have clear names that were defined in card [[6]], $[R_0]$ for the mother and $[(12)|\\mathrm I]$ for the intermediate state $(12)_\\mathrm i$. We evaluate both two-body phase-spaces with Eq. (10.3), each in the rest-frame of its own total four-momentum. In the decay of the mother $(12)_\\mathrm i$ is the reference particle and $3_\\mathrm p$ the spectator (card [[1]]), so the angles of this decay are those of $(12)_\\mathrm i$, and the spectator flies in the opposite direction with the same momentum, i.e. $\\vec p_{12}^{[R_0]}=-\\vec p_3^{[R_0]}$. With $\\Omega_1^{[(12)|\\mathrm I]}$ the direction of the momentum $\\vec p_1^{[(12)|\\mathrm I]}$ of particle $1_{\\mathrm p}$ in the frame $[(12)|\\mathrm I]$, $\\Omega_{12}^{[R_0]}$ the direction of the momentum $\\vec p_{12}^{[R_0]}$ of $(12)_\\mathrm i$ in $[R_0]$ and the invariant mass squared $m_0^2=P^2$ this gives"
+  "text": "Each two-body phase-space has two angles, so together with $s_{12}$ there are $5=3\\cdot3-4$ variables and without the three Euler angles of the orientation, two variables remain free. They can be chosen as the squared invariant masses $s_{12}$ and $s_{23}$, the variables of the Dalitz plot of card [[2]]; the first of which was already introduced by the factorisation of Eq. (11.4). To see how $s_{23}$ enters, we first fix the chain. For our chosen subsystem the decay chain would be $((12)3)$ or one of the equivalent permutations $((21)3)$, $(3(12))$ or $(3(21))$ of this topology, the chain $\\mathrm I$ of card [[6]]. Its rest-frames have clear names that were defined in card [[6]], $[R_0]$ for the mother and $[R_{(12)}|\\mathrm I]$ for the intermediate state $(12)_\\mathrm i$. We evaluate both two-body phase-spaces with Eq. (10.3), each in the rest-frame of its own total four-momentum. In the decay of the mother $(12)_\\mathrm i$ is the reference particle and $3_\\mathrm p$ the spectator (card [[1]]), so the angles of this decay are those of $(12)_\\mathrm i$, and the spectator flies in the opposite direction with the same momentum, i.e. $\\vec p_{12}^{[R_0]}=-\\vec p_3^{[R_0]}$. With $\\Omega_1^{[R_{(12)}|\\mathrm I]}$ the direction of the momentum $\\vec p_1^{[R_{(12)}|\\mathrm I]}$ of particle $1_{\\mathrm p}$ in the frame $[R_{(12)}|\\mathrm I]$, $\\Omega_{12}^{[R_0]}$ the direction of the momentum $\\vec p_{12}^{[R_0]}$ of $(12)_\\mathrm i$ in $[R_0]$ and the invariant mass squared $m_0^2=P^2$ this gives"
  },
  {
   "type": "eq",
-  "tex": "\\mathrm d\\Phi_3=\\frac{\\lvert\\vec p_1^{[(12)|\\mathrm I]}\\rvert}{16\\pi^2\\,m_{12}}\\,\\mathrm d\\Omega_1^{[(12)|\\mathrm I]}\\;\\frac{\\lvert\\vec p_{12}^{[R_0]}\\rvert}{16\\pi^2\\,m_0}\\,\\mathrm d\\Omega_{12}^{[R_0]}\\;\\frac{\\mathrm ds_{12}}{2\\pi}"
+  "tex": "\\mathrm d\\Phi_3=\\frac{\\lvert\\vec p_1^{[R_{(12)}|\\mathrm I]}\\rvert}{16\\pi^2\\,m_{12}}\\,\\mathrm d\\Omega_1^{[R_{(12)}|\\mathrm I]}\\;\\frac{\\lvert\\vec p_{12}^{[R_0]}\\rvert}{16\\pi^2\\,m_0}\\,\\mathrm d\\Omega_{12}^{[R_0]}\\;\\frac{\\mathrm ds_{12}}{2\\pi}"
  },
  {
   "type": "p",
-  "text": "which agrees with the three-body decay rate of the Review of Particle Physics [[Ref 1]]. These are the five variables, $s_{12}$ and two angles for each decay. Three of the four angles give the orientation of the whole event: the direction $\\Omega_{12}^{[R_0]}=(\\vartheta_{12}^{[R_0]},\\varphi_{12}^{[R_0]})$ and the azimuth $\\varphi_1^{[(12)|\\mathrm I]}$ of $\\Omega_1^{[(12)|\\mathrm I]}$ about the $z$ axis of the frame $[(12)|\\mathrm I]$, which points along the direction of flight of $(12)_\\mathrm i$ in $[R_0]$ (card [[6]]). Integrating over them gives $4\\pi\\cdot2\\pi=8\\pi^2$ and leaves the polar angle $\\vartheta_1^{[(12)|\\mathrm I]}$ of $1_\\mathrm p$ against this axis"
+  "text": "which agrees with the three-body decay rate of the Review of Particle Physics [[Ref 1]]. These are the five variables, $s_{12}$ and two angles for each decay. Three of the four angles give the orientation of the whole event: the direction $\\Omega_{12}^{[R_0]}=(\\vartheta_{12}^{[R_0]},\\varphi_{12}^{[R_0]})$ and the azimuth $\\varphi_1^{[R_{(12)}|\\mathrm I]}$ of $\\Omega_1^{[R_{(12)}|\\mathrm I]}$ about the $z$ axis of the frame $[R_{(12)}|\\mathrm I]$, which points along the direction of flight of $(12)_\\mathrm i$ in $[R_0]$ (card [[6]]). Integrating over them gives $4\\pi\\cdot2\\pi=8\\pi^2$ and leaves the polar angle $\\vartheta_1^{[R_{(12)}|\\mathrm I]}$ of $1_\\mathrm p$ against this axis"
  },
  {
   "type": "eq",
-  "tex": "\\mathrm d\\Phi_3=\\frac{\\lvert\\vec p_1^{[(12)|\\mathrm I]}\\rvert\\,\\lvert\\vec p_{12}^{[R_0]}\\rvert}{64\\pi^3\\,m_0\\,m_{12}}\\;\\mathrm d\\cos\\vartheta_1^{[(12)|\\mathrm I]}\\,\\mathrm ds_{12}"
+  "tex": "\\mathrm d\\Phi_3=\\frac{\\lvert\\vec p_1^{[R_{(12)}|\\mathrm I]}\\rvert\\,\\lvert\\vec p_{12}^{[R_0]}\\rvert}{64\\pi^3\\,m_0\\,m_{12}}\\;\\mathrm d\\cos\\vartheta_1^{[R_{(12)}|\\mathrm I]}\\,\\mathrm ds_{12}"
  },
  {
   "type": "p",
-  "text": "The second invariant mass comes from a change of variables. In $[(12)|\\mathrm I]$ the squared mass $s_{23}=(p_2^\\mu+p_3^\\mu)^2$ is linear in $\\cos\\vartheta_1^{[(12)|\\mathrm I]}$"
+  "text": "The second invariant mass comes from a change of variables. In $[R_{(12)}|\\mathrm I]$ the squared mass $s_{23}=(p_2^\\mu+p_3^\\mu)^2$ is linear in $\\cos\\vartheta_1^{[R_{(12)}|\\mathrm I]}$"
  },
  {
   "type": "eq",
-  "tex": "\\begin{aligned}s_{23}=&(p_2^\\mu\\big\\vert^{[(12)|\\mathrm I]}+p_3^\\mu\\big\\vert^{[(12)|\\mathrm I]})^2\\\\[2ex]=&m_2^2+m_3^2+2\\Big(E_2^{[(12)|\\mathrm I]}\\,E_3^{[(12)|\\mathrm I]}-\\lvert\\vec p_1^{[(12)|\\mathrm I]}\\rvert\\,\\lvert\\vec p_3^{[(12)|\\mathrm I]}\\rvert\\cos\\vartheta_1^{[(12)|\\mathrm I]}\\Big)\\end{aligned}"
+  "tex": "\\begin{aligned}s_{23}=&(p_2^\\mu\\big\\vert^{[R_{(12)}|\\mathrm I]}+p_3^\\mu\\big\\vert^{[R_{(12)}|\\mathrm I]})^2\\\\[2ex]=&m_2^2+m_3^2+2\\Big(E_2^{[R_{(12)}|\\mathrm I]}\\,E_3^{[R_{(12)}|\\mathrm I]}-\\lvert\\vec p_1^{[R_{(12)}|\\mathrm I]}\\rvert\\,\\lvert\\vec p_3^{[R_{(12)}|\\mathrm I]}\\rvert\\cos\\vartheta_1^{[R_{(12)}|\\mathrm I]}\\Big)\\end{aligned}"
  },
  {
   "type": "p",
-  "text": "with $E_2^{[(12)|\\mathrm I]}$ and $E_3^{[(12)|\\mathrm I]}$ constant for a fixed $s_{12}$ and so the measure of the invariant mass squared $s_{23}$ reads"
+  "text": "with $E_2^{[R_{(12)}|\\mathrm I]}$ and $E_3^{[R_{(12)}|\\mathrm I]}$ constant for a fixed $s_{12}$ and so the measure of the invariant mass squared $s_{23}$ reads"
  },
  {
   "type": "eq",
-  "tex": "\\lvert\\mathrm ds_{23}\\rvert=2\\,\\lvert\\vec p_1^{[(12)|\\mathrm I]}\\rvert\\,\\lvert\\vec p_3^{[(12)|\\mathrm I]}\\rvert\\,\\lvert\\mathrm d\\cos\\vartheta_1^{[(12)|\\mathrm I]}\\rvert"
+  "tex": "\\lvert\\mathrm ds_{23}\\rvert=2\\,\\lvert\\vec p_1^{[R_{(12)}|\\mathrm I]}\\rvert\\,\\lvert\\vec p_3^{[R_{(12)}|\\mathrm I]}\\rvert\\,\\lvert\\mathrm d\\cos\\vartheta_1^{[R_{(12)}|\\mathrm I]}\\rvert"
  },
  {
   "type": "p",
-  "text": "Here $\\lvert\\vec p_3^{[(12)|\\mathrm I]}\\rvert=m_0\\,\\lvert\\vec p_{12}^{[R_0]}\\rvert/m_{12}$ is the momentum of the spectator $3_\\mathrm p$ in this frame. It follows from a boost along the direction of flight of $(12)_\\mathrm i$ with the velocity $\\beta=\\lvert\\vec p_{12}^{[R_0]}\\rvert/E_{12}^{[R_0]}$ and $\\gamma=E_{12}^{[R_0]}/m_{12}$, where $E_{12}^{[R_0]}$ and $E_3^{[R_0]}$ are the energies in $[R_0]$: The component of $\\vec p_3$ along this direction becomes $\\gamma\\big(-\\lvert\\vec p_{12}^{[R_0]}\\rvert-\\beta E_3^{[R_0]}\\big)=-\\lvert\\vec p_{12}^{[R_0]}\\rvert\\,(E_{12}^{[R_0]}+E_3^{[R_0]})/m_{12}$, and since the mother is at rest in $[R_0]$, $E_{12}^{[R_0]}+E_3^{[R_0]}=m_0$. Inserting $\\lvert\\mathrm d\\cos\\vartheta_1^{[(12)|\\mathrm I]}\\rvert=m_{12}\\,\\lvert\\mathrm ds_{23}\\rvert\\big/\\big(2m_0\\,\\lvert\\vec p_1^{[(12)|\\mathrm I]}\\rvert\\,\\lvert\\vec p_{12}^{[R_0]}\\rvert\\big)$ lets the two momenta and $m_{12}$ cancel. For a mother with $P^2=m_0^2$ the phase-space, integrated over the orientation, is therefore flat in the two squared masses [[Ref 1, 2]]"
+  "text": "Here $\\lvert\\vec p_3^{[R_{(12)}|\\mathrm I]}\\rvert=m_0\\,\\lvert\\vec p_{12}^{[R_0]}\\rvert/m_{12}$ is the momentum of the spectator $3_\\mathrm p$ in this frame. It follows from a boost along the direction of flight of $(12)_\\mathrm i$ with the velocity $\\beta=\\lvert\\vec p_{12}^{[R_0]}\\rvert/E_{12}^{[R_0]}$ and $\\gamma=E_{12}^{[R_0]}/m_{12}$, where $E_{12}^{[R_0]}$ and $E_3^{[R_0]}$ are the energies in $[R_0]$: The component of $\\vec p_3$ along this direction becomes $\\gamma\\big(-\\lvert\\vec p_{12}^{[R_0]}\\rvert-\\beta E_3^{[R_0]}\\big)=-\\lvert\\vec p_{12}^{[R_0]}\\rvert\\,(E_{12}^{[R_0]}+E_3^{[R_0]})/m_{12}$, and since the mother is at rest in $[R_0]$, $E_{12}^{[R_0]}+E_3^{[R_0]}=m_0$. Inserting $\\lvert\\mathrm d\\cos\\vartheta_1^{[R_{(12)}|\\mathrm I]}\\rvert=m_{12}\\,\\lvert\\mathrm ds_{23}\\rvert\\big/\\big(2m_0\\,\\lvert\\vec p_1^{[R_{(12)}|\\mathrm I]}\\rvert\\,\\lvert\\vec p_{12}^{[R_0]}\\rvert\\big)$ lets the two momenta and $m_{12}$ cancel. For a mother with $P^2=m_0^2$ the phase-space, integrated over the orientation, is therefore flat in the two squared masses [[Ref 1, 2]]"
  },
  {
   "type": "eq",
@@ -144,7 +169,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Equal areas of the Dalitz plot correspond to equal phase-space, so every structure in a measured Dalitz plot comes from the amplitude and not from the phase-space. The allowed region is bounded by the configurations in which two of the particles fly parallel or antiparallel to each other [[Ref 1]]. How the phase-space enters a measured distribution is described in card [[31]]."
+  "text": "Equal areas of the Dalitz plot correspond to equal phase-space, so every structure in a measured Dalitz plot comes from the amplitude and not from the phase-space. The allowed region is bounded by the configurations in which two of the particles fly parallel or antiparallel to each other [[Ref 1]]. How the phase-space enters a measured distribution is described in card [[25]]."
  },
  {
   "type": "p",
@@ -165,7 +190,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The three decays take place in the rest-frames $[R_0]$, $[((12)3)|\\mathrm I]$ and $[(12)|\\mathrm I]$ of card [[6]] (the chain $\\mathrm I$ with the topology $(((12)3)4)$). Each of the three two-body phase-spaces has its own angles, so there are $3\\cdot2+2=8=3\\cdot4-4$ variables and five without the orientation. The tree of the decays, with the subsystems as its nodes, is the topology of card [[17]]."
+  "text": "The three decays take place in the rest-frames $[R_0]$, $[R_{((12)3)}|\\mathrm I]$ and $[R_{(12)}|\\mathrm I]$ of card [[6]] (the chain $\\mathrm I$ with the topology $(((12)3)4)$). Each of the three two-body phase-spaces has its own angles, so there are $3\\cdot2+2=8=3\\cdot4-4$ variables and five without the orientation. The tree of the decays, with the subsystems as its nodes, is the topology of card [[14]]."
  },
  {
   "type": "fig",
@@ -190,11 +215,15 @@ export default [
     "text": "The two-body phase-space that this card puts together."
    },
    {
-    "n": 17,
+    "n": 14,
     "text": "The tree of the decays and its subsystems."
    },
    {
-    "n": 31,
+    "n": 19,
+    "text": "The isobar state and the unit of the four-momenta in the projection of a chain."
+   },
+   {
+    "n": 25,
     "text": "The phase-space in a measured distribution."
    }
   ]
