@@ -99,7 +99,7 @@ export function computeAlignment(frames, degenerate = 'error') {
   const momenta = new Map([...frames.lab.momenta].filter(([k]) => k !== '0'));
   const reference = computeFrames(frames.lab.momenta.get('0'), momenta, frames.reference, frames.reference,
                                   { referenceLabel: frames.referenceLabel, decayLabel: frames.referenceLabel, degenerate });
-  if (maxAbs(sub2(reference.decays[0].matrix, frames.decays[0].matrix)) > 1e-12) throw new InputError('The root axes of the two topologies differ; they must be common.');
+  if (maxAbs(sub2(reference.decays[0].matrix, frames.decays[0].matrix)) > 1e-12) throw new InputError('The root axes of the two topologies differ. They must be common.');
   const source = terminalPaths(frames), target = terminalPaths(reference);
   const checks = [], particles = [];
   const checked = (name, value, tolerance = TOLERANCE) => {

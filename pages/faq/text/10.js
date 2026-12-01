@@ -86,7 +86,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The factor is fixed by the norms, only its writing in terms of $\\rho$ is a convention. Chung normalises the pair state in the same way, with $(2\\pi)^4\\delta^4\\delta^2$ and finds the constant $\\frac1{4\\pi}\\sqrt{p/w}$ [[Ref 3]], which is the inverse of our factor, as $q_R/E_R=p/w$. Richman normalises the state of the four-momentum with $\\delta^4$ instead and has the factor $(2\\pi)^3\\sqrt{4\\sqrt s/p}$ [[Ref 4]], which is $(2\\pi)^2\\sqrt{4\\pi/\\rho}$, so that it differs from ours only by the factor $(2\\pi)^2$ that the different norm of the state of the four-momentum requires. A density of this kind appears also in the $S$-matrix of a partial wave, card [[23]], where the constant in front depends on the convention used there."
+  "text": "The factor is fixed by the norms, only its writing in terms of $\\rho$ is a convention. Chung normalises the pair state in the same way, with $(2\\pi)^4\\delta^4\\delta^2$ and finds the constant $\\frac1{4\\pi}\\sqrt{p/w}$ [[Ref 3]], which is the inverse of our factor, as $q_R/E_R=p/w$. Richman normalises the state of the four-momentum with $\\delta^4$ instead and has the factor $(2\\pi)^3\\sqrt{4\\sqrt s/p}$ [[Ref 4]], which is $(2\\pi)^2\\sqrt{4\\pi/\\rho}$, so that it differs from ours only by the factor $(2\\pi)^2$ that the different norm of the state of the four-momentum requires. A density of this kind appears also in the running width of a resonance, card [[17]], where the constant in front depends on the convention used there."
  },
  {
   "type": "h",
@@ -103,7 +103,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The amplitude into the states of definite momenta is thus the amplitude into the states of the four-momentum and the direction, times $\\sqrt{4\\pi/\\rho}$, with the density of the two particles of the decay. The amplitude into the direction states carries the dependence on the angles and helicities. It is expanded in states of definite angular momentum in the cards [[18]] and [[19]]. The factor $\\sqrt{4\\pi/\\rho}$ therefore stands in front of every vertex of the decay amplitude. Eq. (1.1) of card [[1]] writes the angular part only, so this factor does not appear there. Because $\\rho$ depends on the invariant mass of the pair, it is not a constant for a vertex at which an intermediate state decays. How the factors of all vertices combine to the amplitude of a chain is described in card [[28]]. This card makes no statement about absolute decay rates."
+  "text": "The amplitude into the states of definite momenta is thus the amplitude into the states of the four-momentum and the direction, times $\\sqrt{4\\pi/\\rho}$, with the density of the two particles of the decay. The amplitude into the direction states carries the dependence on the angles and helicities. It is expanded in states of definite angular momentum in card [[20]]. The factor $\\sqrt{4\\pi/\\rho}$ therefore stands in front of every vertex of the decay amplitude. Eq. (1.1) of card [[1]] writes the angular part only, so this factor does not appear there. Because $\\rho$ depends on the invariant mass of the pair, it is not a constant for a vertex at which an intermediate state decays. How the factors of all vertices combine to the amplitude of a chain is described in card [[21]]. This card makes no statement about absolute decay rates."
  },
  {
   "type": "h",
@@ -114,10 +114,6 @@ export default [
   "type": "related",
   "items": [
    {
-    "n": 4,
-    "text": "The invariant measure that each particle contributes to the phase-space."
-   },
-   {
     "n": 9,
     "text": "The energy and the relative momentum of the pair and the pair state in energy and direction."
    },
@@ -126,12 +122,16 @@ export default [
     "text": "The phase-space of more than two particles, built from two-body factors."
    },
    {
-    "n": 18,
-    "text": "The vertex of the decay amplitude, in which the factor of this card stands."
+    "n": 12,
+    "text": "The phase-space in the decay rate and in the cross section."
    },
    {
-    "n": 23,
-    "text": "A density of this kind in the S-matrix of a partial wave."
+    "n": 17,
+    "text": "A density of this kind in the width of a resonance."
+   },
+   {
+    "n": 20,
+    "text": "The vertex of the decay amplitude, in which the factor of this card stands."
    }
   ]
  },

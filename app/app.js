@@ -1,9 +1,10 @@
-import { $, sym, state, setStatus, eventDecay } from './common.js';
+import { $, h, sym, state, setStatus, eventDecay } from './common.js';
 import { buildAnimations } from '../pages/dynamic/transport.js';
 import { buildAmplitudePage } from '../pages/amplitude/page.js';
 import { buildNextStepPage } from '../pages/next-step/nextstep.js';
 import { buildFaqPage } from '../pages/faq/faq.js';
 import { initDecayForm, formToEvent, eventToForm, buildExample } from './decay_form.js';
+import { initTheme, initDrawer, buildNav, updateNav, setActive, placeDecayPanel, setTitle, buildToc, DYNAMIC_VIEW, PAGE_TITLES } from './shell.js';
 import { buildPayload } from '../core/payload.js';
 import { initialEventFromAddress } from '../core/address.js';
 
@@ -16,16 +17,16 @@ function changed() {
   timer = setTimeout(() => compute(), 450);
 }
 
-/** Shows the animation, centred in the window (after an explicit request to compute). */
+/** Centres the animation in the window (after an explicit request to compute; the form stands on the same page). */
 function revealAnimation() {
-  showPage('dynamic');
+  if (state.page !== 'dynamic') return;
   (state.animations[0]?.root.querySelector('.card-main') || $('animations')).scrollIntoView({ block: 'center' });
 }
 
 async function compute({ reveal = false } = {}) {
   clearTimeout(timer);
   let event;
-  try { event = formToEvent(); } catch (e) { showError(e.message); setStatus('The input is incomplete; the display shows the last valid event.', 'stale'); return; }
+  try { event = formToEvent(); } catch (e) { showError(e.message); setStatus('The input is incomplete. The display shows the last valid event.', 'stale'); return; }
   const id = ++state.requestId;
   setStatus('Computing frames', 'busy');
   try {
@@ -39,29 +40,70 @@ async function compute({ reveal = false } = {}) {
   } catch (e) {
     if (id !== state.requestId) return;
     showError(e.message);
-    setStatus('The input cannot be evaluated; the display shows the last valid event.', 'stale');
+    setStatus('The input cannot be evaluated. The display shows the last valid event.', 'stale');
   }
 }
 
 // ------------------------------------------------------------------ pages
-const PAGES = ['dynamic', 'notation', 'amplitude', 'next', 'faq'];
+// The address names the page: #home, #dynamic (the animation), #amplitude, #next, #notation, #faq (the overview), #faq-3 (the page of card 3), #faq-part-II (the page of part II),
+// #impressum, #privacy; #euler opens the foldout of the Euler rotations on the page "Amplitude Construction". Without an address the site starts at the home page,
+// with an event in the address (?event=...) at the animation.
+function parseAddress() {
+  const hash = location.hash.slice(1), card = /^faq-(\d+)$/.exec(hash), part = /^faq-part-(0|I|II|III|IV|V|VI)$/.exec(hash);
+  if (card) return { page: 'card', card: Number(card[1]) };
+  if (part) return { page: 'card', part: part[1] };
+  if (hash === 'euler') return { page: 'amplitude', euler: true };
+  if (PAGE_TITLES[hash]) return { page: hash };
+  return { page: state.config?.initial_event && !hash ? 'dynamic' : 'home' };
+}
 
-/** Shows one page of the application; pages that were built lazily are drawn when they become visible. */
-function showPage(name) {
-  if (!PAGES.includes(name) || (name === 'next' && $('tab-next').hidden)) name = 'dynamic';
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
-  document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== name; });
-  state.page = name;
+let shown = null;                                                                   // the page and card that are shown
+/** Shows the page that the address names; pages that were built lazily are drawn when they become visible. */
+function route() {
+  let { page, card, part, euler } = parseAddress();
+  const faq = state.pages.faq, info = page === 'card' && faq ? (part ? faq.showPart(part) : faq.showCard(card)) : null;
+  if (page === 'card' && !info) page = 'faq';
+  const key = `${page}:${card ?? part ?? ''}`, changed = key !== shown;
+  shown = key;
+  document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== page; });
+  state.page = page;
+  setActive(page === 'card' ? (part ? null : `faq-${card}`) : page);
+  if (part && info) $('nav').querySelectorAll('details')[info.part.part].open = true;
+  placeDecayPanel(page);
+  $('card-bar').hidden = page !== 'card';
+  if (info) {
+    const p = info.part;
+    $('card-bar-part').replaceChildren(h('i', { style: `background:var(--p${p.part}-dot)` }), `Part ${p.id}: ${p.name}`);
+    $('card-bar-n').textContent = part ? `Cards ${p.cards[0]} to ${p.cards[p.cards.length-1]}` : `Card ${card} of 27`;
+  }
+  const title = !info ? PAGE_TITLES[page] : part ? `Part ${info.part.id}: ${info.part.name}` : `${card}. ${info.card.title}`;
+  setTitle(page === 'home' ? '' : title);
+  buildToc(page);
+  info?.ready.then(() => buildToc(page));                                         // the text of a card arrives after the page is shown
+  if (changed && !euler) window.scrollTo(0, 0);
+  drawPage();
+  if (euler) { const section = state.pages.amplitude?.openEuler(); if (section) requestAnimationFrame(() => section.scrollIntoView?.({ block: 'start' })); }
+}
+/** The pages with figures draw them when they are shown. */
+function drawPage() {
   requestAnimationFrame(() => {
+    const name = state.page;
     if (name === 'dynamic') state.animations.forEach(v => v.render());
     else if (name === 'amplitude') state.pages.amplitude?.draw();
     else if (name === 'next') state.pages.next?.render();
+    else if (name === 'faq') state.pages.faq?.fit();
   });
 }
-state.showPage = showPage;
-/** The Euler rotations are a foldout of the page "Amplitude construction": show that page and open the section. */
+/** Goes to a page of the application (the address changes, the back button returns). */
+function go(name) {
+  const target = `#${name}`;
+  if (location.hash !== target) history.pushState(null, '', target);
+  route();
+}
+state.showPage = go;
+/** The Euler rotations are a foldout of the page "Amplitude Construction": show that page and open the section. */
 state.showEuler = () => {
-  showPage('amplitude');
+  go('amplitude');
   const section = state.pages.amplitude?.openEuler();
   if (section) requestAnimationFrame(() => section.scrollIntoView?.({ block: 'start' }));
 };
@@ -79,31 +121,36 @@ function rebuild() {
   $('animations').replaceChildren(...state.animations.map(sim => sim.root));
   // explanation pages that belong to the event
   state.pages.amplitude = buildAmplitudePage(p);
-  $('page-amplitude').replaceChildren(state.pages.amplitude.root);
-  state.pages.euler = state.pages.amplitude.euler;                                // the content of the foldout on the page "Amplitude construction"
+  $('amplitude-root').replaceChildren(state.pages.amplitude.root);
+  state.pages.euler = state.pages.amplitude.euler;                                // the content of the foldout on the page "Amplitude Construction"
   state.pages.next = buildNextStepPage(p);
-  $('page-next').replaceChildren(...(state.pages.next ? [state.pages.next.root] : []));
-  $('tab-next').hidden = !state.pages.next;
+  $('next-root').replaceChildren(...(state.pages.next ? [state.pages.next.root] : [h('p', { class: 'next-missing', text: 'This page needs a reference topology that differs from the topology of the decay. Enter one under Reference Topology in the decay description above.' })]));
+  updateNav({ next: !!state.pages.next });
+  $('dv-sum').replaceChildren(sym(eventDecay(p.event)), ` \u00b7 topology ${p.decay_topology}`);
   if (location.hash === '#euler') state.pages.amplitude.openEuler();              // deep link to the foldout
   state.pages.faq?.refresh();                                                     // the block for the selected decay on the pages of the FAQ
-  showPage(state.page || 'dynamic');
+  drawPage();
 }
 
 // ------------------------------------------------------------------ boot
 async function init() {
+  initTheme(); initDrawer(); buildNav();
   state.config = { initial_event: initialEventFromAddress() };
   initDecayForm();
   if (state.config.initial_event) eventToForm(state.config.initial_event);       // an event in the address (?event=...)
   else buildExample();                                                           // otherwise the page starts with random momenta of a decay into three particles
-  state.pages.faq = buildFaqPage();                                              // the flow chart of the FAQ does not depend on the event
-  $('page-faq').replaceChildren(state.pages.faq.root);
+  state.pages.faq = buildFaqPage();                                              // the map of the FAQ does not depend on the event
+  $('faq-overview').replaceChildren(state.pages.faq.overview);
+  $('faq-card').replaceChildren(state.pages.faq.card);
   $('event-form').addEventListener('submit', e => { e.preventDefault(); compute({ reveal: true }); });
   $('event-form').addEventListener('input', () => changed());
   $('build-example').addEventListener('click', () => { buildExample(); changed(); });
-  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => { showPage(tab.dataset.tab); history.replaceState(null, '', '#'+tab.dataset.tab); }));
-  const faqCard = /^#faq-(\d+)$/.exec(location.hash);                              // #faq-3: the tab FAQ with the question 3 chosen
-  state.page = faqCard ? 'faq' : PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : location.hash === '#euler' ? 'amplitude' : 'dynamic';
-  if (faqCard) state.pages.faq.select(Number(faqCard[1]));
+  document.querySelectorAll('[data-path]').forEach(card => card.addEventListener('click', e => {      // the reading paths on the home page lead to the overview with the path chosen
+    e.preventDefault(); state.pages.faq.selectPath(card.dataset.path); go('faq');
+  }));
+  addEventListener('hashchange', route);
+  document.addEventListener('themechange', () => { if (state.payload) rebuild(); });              // the sketches are drawn in the colours of the mode
   compute();
+  route();
 }
 init();

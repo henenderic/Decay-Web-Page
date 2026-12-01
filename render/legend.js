@@ -3,7 +3,7 @@ import { h, sym, mt, tagNode, named } from '../app/common.js';
 import { forMode } from './drawing.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const ANGLE = '#766094', PARENT = '#394953';
+const ANGLE = '#7B4FC9', PARENT = '#5B6B7B';
 
 function svgEl(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
@@ -37,7 +37,7 @@ function areaSwatch(color) {
 }
 function dotSwatch() {
   const s = svgEl('svg', { width: 44, height: 14, viewBox: '0 0 44 14', class: 'swatch', 'aria-hidden': 'true' });
-  svgEl('circle', { cx: 22, cy: 7, r: 4, fill: '#26333C' }, s);
+  svgEl('circle', { cx: 22, cy: 7, r: 4, fill: 'currentColor' }, s);                          // the colour of the text, light or dark
   return s;
 }
 const row = (swatch, label, text) => h('div', { class: 'legend-row' }, [
@@ -62,7 +62,7 @@ export function buildLegend(model, o) {
     const name = `the ${v.leaf ? 'final state' : 'resonance'} ${nameOf(v.label, v.leaf)}`;
     const sum = v.leaf || finalOnly ? '' : ', the sum of its two daughters';
     let text;
-    if (v.context) text = `Momentum of ${name}. It does not belong to the decay of this frame; it is shown for orientation, in the same frame.`;
+    if (v.context) text = `Momentum of ${name}. It does not belong to the decay of this frame. It is shown for orientation, in the same frame.`;
     else if (finalOnly) text = `Momentum of ${name}.`;
     else if (v.depth === 0) text = `Momentum of ${name}${sum}, the ${v.role} daughter of the decay $${o.decay}$.`;
     else { const parent = labelOf.get(v.parent); text = `Momentum of ${name}${sum}, a daughter of ${parent ? nameOf(parent.label, parent.leaf) : v.parent}.`; }
@@ -86,7 +86,7 @@ export function buildLegend(model, o) {
       meanings.push(row(lineSwatch(ANGLE, 'solid'), sym(`ϑ_{${ref.index_markup}}, φ_{${ref.index_markup}}`),
         `Polar angle $ϑ$ and azimuth $φ$ of the reference daughter ${nameOf(ref.label, ref.leaf)} in the parent frame, drawn as arcs from the $z$ and the $x$ axis.`));
       meanings.push(row(lineSwatch(ANGLE, 'thin'), sym(`~p_{${ref.index_markup},xy}`),
-        `Projection of the momentum of ${nameOf(ref.label, ref.leaf)} onto the $xy$ plane; its azimuth is $φ$.`));
+        `Projection of the momentum of ${nameOf(ref.label, ref.leaf)} onto the $xy$ plane. Its azimuth is $φ$.`));
     }
   }
   for (const p of o.parameters || []) meanings.push(row(h('span', { class: 'swatch' }), sym(p.symbol_markup), p.description));
@@ -107,6 +107,6 @@ export function buildLegend(model, o) {
   const section = (title, rows) => rows.length ? h('div', { class: 'legend-section' }, [h('div', { class: 'legend-title', text: title }), ...rows]) : null;
   return h('div', { class: 'legend' }, [
     h('div', { class: 'legend-head' }, o.moving ? `Legend: momenta during the transformation ${o.frameName}` : ['Legend: objects shown in ', tagNode(model.tag)]),
-    o.moving ? h('p', { class: 'legend-note', text: 'The momenta are shown between two frames; labels carry no frame mark.' }) : null,
+    o.moving ? h('p', { class: 'legend-note', text: 'The momenta are shown between two frames. Labels carry no frame mark.' }) : null,
     h('div', { class: 'legend-columns' }, [section('Momenta', momenta), section('Angles and Parameters', meanings), section('Planes and Labels', other)].filter(Boolean))]);
 }

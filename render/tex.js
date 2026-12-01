@@ -71,7 +71,7 @@ export function toTex(str, level = 0, all = false) {
     if (str[i] === '\\') return [str[i + 1] ?? '', i + 2];
     return [str[i] ?? '', i + 1];
   };
-  const script = a => a.startsWith('[') ? `\\htmlClass{frame}{\\scriptscriptstyle ${toTex(a, level + 1, all)}}` : toTex(a, level + 1, all);   // a frame label [v|K] is set smaller and can be marked
+  const script = a => a.startsWith('[') ? `\\htmlClass{frame}{\\scriptscriptstyle ${toTex(a, level + 1, all)}}` : toTex(a, level + 1, all);   // a frame label [R_A|K] is set smaller and can be marked
   let i = 0;
   while (i < str.length) {
     const c = str[i];

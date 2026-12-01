@@ -17,20 +17,27 @@ const f = x => (Math.round(x*10)/10).toString();
 /** The point on the circle around `c` with the radius r that lies on the straight line from `from` to the centre. */
 export const onCircle = (from, c, r) => { const dx = from.x-c.x, dy = from.y-c.y, d = Math.hypot(dx, dy); return { x: c.x+dx/d*r, y: c.y+dy/d*r }; };
 
-export function diagram(width, height, label) {
+/** `style` (optional) changes the look of one diagram and leaves the default of the other pages alone: line (colour of lines and outlines), opacity (of lines, outlines and hatching), width (lines),
+ *  blobWidth (outline of a blob, default width), arrows (false: no arrowheads, a line drawn with arrow = 'always' keeps its head), hatch, hatchWidth and hatchGap (colour, width and distance of the
+ *  hatching), cross (true: two sets of hatching lines), outer and inner (the two strokes of a double line), text (colour of the names), nameSize and subSize (their sizes). */
+export function diagram(width, height, label, style = {}) {
+  const S = { line: LINE, opacity: 1, width: 2.4, blobWidth: null, arrows: true, hatch: HATCH, hatchWidth: 2.4, hatchGap: 7, cross: false, outer: 6.4, inner: 2.2, text: TEXT, nameSize: 18, subSize: 13, ...style };
+  S.blobWidth ??= S.width;
+  const fade = S.opacity < 1 ? S.opacity : null;
   const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, class: 'blob-diagram', role: 'img', preserveAspectRatio: 'xMidYMid meet', 'aria-label': label });
   const uid = Math.random().toString(36).slice(2, 8);
   const defs = el('defs', {}, svg);
   const marker = el('marker', { id: `a${uid}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6.5, markerHeight: 6.5, orient: 'auto' }, defs);
   el('path', { d: 'M0 0L10 5L0 10z', fill: LINE }, marker);
-  const pattern = el('pattern', { id: `h${uid}`, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
-  el('rect', { width: 7, height: 7, fill: '#fff' }, pattern);
-  el('line', { x1: 0, y1: 0, x2: 0, y2: 7, stroke: HATCH, 'stroke-width': 2.4 }, pattern);
-  const line = (a, b, arrow = true) => el('line', { x1: f(a.x), y1: f(a.y), x2: f(b.x), y2: f(b.y), stroke: LINE, 'stroke-width': 2.4, 'marker-end': arrow ? `url(#a${uid})` : null }, svg);
+  const pattern = el('pattern', { id: `h${uid}`, width: S.hatchGap, height: S.hatchGap, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+  el('rect', { width: S.hatchGap, height: S.hatchGap, fill: '#fff' }, pattern);
+  el('line', { x1: 0, y1: 0, x2: 0, y2: S.hatchGap, stroke: S.hatch, 'stroke-width': S.hatchWidth, opacity: fade }, pattern);
+  if (S.cross) el('line', { x1: 0, y1: 0, x2: S.hatchGap, y2: 0, stroke: S.hatch, 'stroke-width': S.hatchWidth, opacity: fade }, pattern);
+  const line = (a, b, arrow = true) => el('line', { x1: f(a.x), y1: f(a.y), x2: f(b.x), y2: f(b.y), stroke: S.line, 'stroke-width': S.width, opacity: fade, 'marker-end': arrow && (S.arrows || arrow === 'always') ? `url(#a${uid})` : null }, svg);
   /** A double line, as in the sketches of the decay chains: an intermediate state. */
-  const double = (a, b) => { for (const [color, width] of [[LINE, 6.4], ['#fff', 2.2]]) el('line', { x1: f(a.x), y1: f(a.y), x2: f(b.x), y2: f(b.y), stroke: color, 'stroke-width': width }, svg); };
+  const double = (a, b) => { for (const [color, width] of [[S.line, S.outer], ['#fff', S.inner]]) el('line', { x1: f(a.x), y1: f(a.y), x2: f(b.x), y2: f(b.y), stroke: color, 'stroke-width': width, opacity: color === '#fff' ? null : fade }, svg); };
   const blob = (c, r, caption = true) => {
-    el('circle', { cx: f(c.x), cy: f(c.y), r, fill: `url(#h${uid})`, stroke: LINE, 'stroke-width': 2.4 }, svg);
+    el('circle', { cx: f(c.x), cy: f(c.y), r, fill: `url(#h${uid})`, stroke: S.line, 'stroke-width': S.blobWidth, 'stroke-opacity': fade }, svg);
     if (!caption) return;
     const w = 44, h = 20;
     el('rect', { x: f(c.x-w/2), y: f(c.y-h/2), width: w, height: h, rx: 4, fill: '#fff', 'fill-opacity': .92 }, svg);
@@ -42,12 +49,12 @@ export function diagram(width, height, label) {
       const w = base.length*10.5+(sub ? 9 : 0)+(sup ? 9 : 0)+6, x0 = anchor === 'start' ? x-3 : anchor === 'end' ? x-w+3 : x-w/2;
       el('rect', { x: f(x0), y: f(y-17), width: f(w), height: 25, rx: 4, fill: '#fff', 'fill-opacity': .94 }, svg);
     }
-    const t = el('text', { x: f(x), y: f(y), 'text-anchor': anchor, 'font-family': FONT, 'font-size': 18, fill: TEXT }, svg);
-    el('tspan', {}, t, base); if (sub) el('tspan', { dy: 5, 'font-size': 13 }, t, sub);
-    if (sup) el('tspan', { dy: sub ? -12 : -7, dx: sub ? -7 : 1, 'font-size': 13, 'font-style': 'italic' }, t, sup);
+    const t = el('text', { x: f(x), y: f(y), 'text-anchor': anchor, 'font-family': FONT, 'font-size': S.nameSize, fill: S.text }, svg);
+    el('tspan', {}, t, base); if (sub) el('tspan', { dy: Math.round(S.subSize*.38), 'font-size': S.subSize }, t, sub);
+    if (sup) el('tspan', { dy: sub ? -12 : -7, dx: sub ? -7 : 1, 'font-size': S.subSize, 'font-style': 'italic' }, t, sup);
   };
-  const word = (x, y, text, anchor = 'middle') => el('text', { x: f(x), y: f(y), 'text-anchor': anchor, 'font-family': FONT, 'font-size': 16, 'font-style': 'italic', fill: TEXT }, svg, text);
-  return { svg, line, double, blob, name, word, el };
+  const word = (x, y, text, anchor = 'middle') => el('text', { x: f(x), y: f(y), 'text-anchor': anchor, 'font-family': FONT, 'font-size': 16, 'font-style': 'italic', fill: S.text }, svg, text);
+  return { svg, line, double, blob, name, word, el, style: S };
 }
 
 /** The positions of the lines of the n final states at the abscissa x, around the ordinate y0; for more than six final states only five lines are drawn, with dots before the last. */

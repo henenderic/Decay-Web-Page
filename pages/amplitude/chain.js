@@ -56,12 +56,14 @@ export function buildChain(payload, { link, projection }) {
   const completeSet = raw`\begin{aligned}\cdots\,\Big[\sum_{${nb},${nc}}\int\frac{\Int^3p_{${b}}\,\Int^3p_{${c}}}{(2\pi)^6\,4E_{${b}}E_{${c}}}\,\lvert\vec p_{${b}},\vec p_{${c}};${nb},${nc}\rangle${fRoot}\,{}${fRoot}\langle\vec p_{${b}},\vec p_{${c}};${nb},${nc}\rvert\Big]\,V_{${texVertex(rootV)}}\,\lvert\vec p_0;\lambda_0\rangle^{\htmlClass{frame}{\scriptscriptstyle[\text{lab}]}}\,.\end{aligned}`;
 
   // ---------------------------------------------------------------- the final product: the same terms as the amplitude row of the dynamic view, in the same order
-  const termRows = [];
+  const termRows = [], sums = [];
   for (const v of vertices) {
     const p = vertexPiece(amp, v);
-    if (!v.root) { const line = linePiece(amp, v); termRows.push(`${F(line.sum)}\\,${F(line.G)}`); }
+    if (!v.root) { const line = linePiece(amp, v); sums.push(F(line.sum)); termRows.push(F(line.G)); }
     termRows.push([raw`\sqrt{\frac{${T(`2j_{${p.a}}+1`)}}{4\pi}}`, F(p.D), F(p.phase), F(p.h)].join(raw`\,`));
   }
+  // the sum over the helicity of every intermediate state stands in front and encloses the whole product, as in the amplitude row of the dynamic view
+  if (sums.length) { termRows[0] = raw`${sums.join(raw`\,`)}\Big[${termRows[0]}`; termRows[termRows.length-1] += raw`\,\Big]`; }
   const head = F(headMarkup(amp, completeLabels(amp)));
   const product = raw`\begin{aligned}&${head}\ \propto\\ ${[raw`&\quad ${termRows[0]}`, ...termRows.slice(1).map(row => raw`&\quad\times\ ${row}`)].join(raw`\\ `)}\end{aligned}`;
 
@@ -69,9 +71,9 @@ export function buildChain(payload, { link, projection }) {
   const nodes = [h('h3', { text: 'From a Single Decay to a Decay Chain' })];
   const resonances = vertices.length-1;
   nodes.push(
-    sentence(`The decay chain chosen above, $\\text{${K}}$, corresponds to the contribution $T^{\\text{${K}}}$ to the decay amplitude. It is the product of the vertices $V$ of the single decays and the propagators $G$ of the intermediate states. A vertex acts only on the particles that take part in its decay; on all other objects it acts as the unit operator, $\\otimes\\,\\one$, so that every factor of the product is a tensor product over all objects that are present at that stage:`),
+    sentence(`The decay chain chosen above, $\\text{${K}}$, corresponds to the contribution $T^{\\text{${K}}}$ to the decay amplitude. It is the product of the vertices $V$ of the single decays and the propagators $G$ of the intermediate states. A vertex acts only on the particles that take part in its decay. On all other objects it acts as the unit operator, $\\otimes\\,\\one$, so that every factor of the product is a tensor product over all objects that are present at that stage:`),
     D(total),
-    sentence(`On the left stand the last decays. Decays on the same level of the diagram take place independently of each other and are written as a tensor product, in which the decay of the reference particle stands first. Next to them stand the propagators of the intermediate states that decay on this level, in the same order, then the decays of the level before, and so on, up to the first vertex $V_{${texVertex(rootV)}}$ on the right, which acts first on the state of the mother.`),
+    sentence(`On the left stand the last decays. Decays on the same level of the diagram take place independently of each other and are written as a tensor product, in which the decay of the reference particle stands first. Next to them stand the propagators of the intermediate states that decay on this level, in the same order, then the decays of the level before and so on, up to the first vertex $V_{${texVertex(rootV)}}$ on the right, which acts first on the state of the mother.`),
     sentence(`First the initial and the final state are projected onto this contribution:`),
     D(projection),
   );
@@ -86,20 +88,20 @@ export function buildChain(payload, { link, projection }) {
     if (leaves.length && resonant.length) {
       nodes.push(sentence(`The non-resonant final-state particle $${tex(leaves[0])}$ can be moved forward up to here. Together with the resonant particle $${tex(resonant[0])}$ it forms a state that acts on the vertex $V_{${texVertex(rootV)}}$. According to the derivation above, the amplitude of this decay is`));
     } else {
-      nodes.push(sentence(`The two daughters $${tex(rootV.B)}$ and $${tex(rootV.C)}$ are both resonances; together they form a state that acts on the vertex $V_{${texVertex(rootV)}}$. According to the derivation above, the amplitude of this decay is`));
+      nodes.push(sentence(`The two daughters $${tex(rootV.B)}$ and $${tex(rootV.C)}$ are both resonances. Together they form a state that acts on the vertex $V_{${texVertex(rootV)}}$. According to the derivation above, the amplitude of this decay is`));
     }
     nodes.push(D(vertexAmplitude(rootV)));
     for (const v of vertices.filter(u => !u.root)) {
       const parent = parentOf(v), spectator = parent.C.name === v.node;
-      const aside = spectator ? ` The intermediate state is the spectator of the decay that produced it: its phase stands in the amplitude of that vertex, and its own decay is evaluated in its rest frame, which is reached through the same half-turn $R_y(\\pi)$.` : '';
+      const aside = spectator ? ` The intermediate state is the spectator of the decay that produced it: its phase stands in the amplitude of that vertex and its own decay is evaluated in its rest frame, which is reached through the same half-turn $R_y(\\pi)$.` : '';
       nodes.push(
-        sentence(`The decay of the intermediate state $\\itl{${v.display}}$ into $${tex(v.B)}$ and $${tex(v.C)}$ is treated in the same way: a complete set of its states stands next to its propagator $G_{\\itl{${v.display}}}$, the final-state particles that take no part in this decay are moved forward, and the amplitude of the vertex is${aside}`),
+        sentence(`The decay of the intermediate state $\\itl{${v.display}}$ into $${tex(v.B)}$ and $${tex(v.C)}$ is treated in the same way: a complete set of its states stands next to its propagator $G_{\\itl{${v.display}}}$, the final-state particles that take no part in this decay are moved forward and the amplitude of the vertex is${aside}`),
         D(vertexAmplitude(v)));
     }
   }
   nodes.push(
-    sentence(`The final contribution to the scattering amplitude is the product of the single amplitudes, connected by the ${resonances > 1 ? 'propagators' : 'propagator'} of the ${resonances > 1 ? 'resonances' : 'resonance'}, with the helicity of every intermediate state summed over. In the frame labels of this form every helicity and every momentum carries the frame in which it is measured, instead of the common label $[\\text{lab}]$ of the states above; the rotations and boosts between these frames are the steps of the animation.`),
+    sentence(`The final contribution to the scattering amplitude is the product of the single amplitudes, connected by the ${resonances > 1 ? 'propagators' : 'propagator'} of the ${resonances > 1 ? 'resonances' : 'resonance'}, with the helicity of every intermediate state summed over: the sums stand in front and enclose the whole product. In the frame labels of this form every helicity and every momentum carries the frame in which it is measured, instead of the common label $[\\text{lab}]$ of the states above. The rotations and boosts between these frames are the steps of the animation.`),
     D(product),
-    P(...mtex(`The factors $\\sqrt{2\\pi/\\rho}$ of the phase space of the single decays and the factors in front of $\\mathcal M$ are not written. This is the amplitude that the amplitude row of the `), link('dynamic', 'dynamic view'), ...mtex(` builds up term by term while the animation runs: it takes its terms from the same source as this page, and the last line of the row agrees with the product above.`)));
+    P(...mtex(`The factors $\\sqrt{4\\pi/\\rho}$ of the phase space of the single decays and the factors in front of $\\mathcal M$ are not written. This is the amplitude that the amplitude row of the `), link('dynamic', 'dynamic view'), ...mtex(` builds up term by term while the animation runs: it takes its terms from the same source as this page and the last line of the row agrees with the product above.`)));
   return nodes;
 }

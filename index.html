@@ -2,79 +2,204 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cascade Decay Frames</title>
+  <title>DEMOS Cascade Decay Frames</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/demos-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="style.css">
   <script src="vendor/katex/katex.min.js"></script>
   <script type="module" src="app/app.js"></script>
 </head>
 <body>
-<header class="site-header"><h1>Cascade Decay Frames</h1></header>
-<div class="layout">
-<section class="setup panel" id="decay-description">
-  <h2>Decay Description</h2>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" id="menu" aria-label="Open the navigation" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="#home" aria-label="DEMOS, DEmocratizing MOdelS, home">
+    <img src="assets/demos-mark.svg" alt="" width="44" height="38">
+    <span class="wordmark"><b>DEMOS</b><span>DEmocratizing MOdelS</span></span>
+  </a>
+  <a class="sitename" href="#home"><b>Cascade Decay Frames</b><span>Hadron Format Description</span></a>
+  <span class="grow"></span>
+  <a class="ext demos" href="https://democratizing-models.github.io/" target="_blank" rel="noopener">DEMOS Website
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <button type="button" class="icon-btn" id="theme" aria-label="Switch between light and dark mode">
+    <svg id="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    <svg id="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar"><nav class="nav" id="nav" aria-label="Pages"></nav></aside>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="content" id="content">
+  <main class="main" id="main">
+    <div class="card-bar" id="card-bar" hidden>
+      <a class="btn small back" href="#faq"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>FAQ Overview</a>
+      <span class="card-bar-part" id="card-bar-part"></span>
+      <span class="card-bar-n" id="card-bar-n"></span>
+    </div>
+
+    <section class="page" id="page-home" data-page="home">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Hadron Physics · Amplitude Description</div>
+          <h1 class="page-title">Cascade Decay Frames</h1>
+          <div class="actions"><a class="btn primary" href="#dynamic">Open the Dynamic View</a><a class="btn" href="#faq">Read the FAQ</a></div>
+        </div>
+        <svg class="hero-art" viewBox="0 0 480 320" role="img" aria-label="A decay topology drawn as a graph of nodes and lines">
+          <defs><linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="460" y2="0"><stop offset="0" stop-color="#9042ff"/><stop offset="1" stop-color="#00e6e6"/></linearGradient></defs>
+          <g fill="none" stroke="url(#hg)" stroke-width="3.2" stroke-linecap="round">
+            <path d="M34 170H136"/>
+            <path d="M136 170 270 104" stroke-width="9"/><path class="knock" d="M136 170 270 104" stroke-width="3.4"/>
+            <path d="M136 170 430 262"/>
+            <path d="M270 104 430 40"/><path d="M270 104 430 150"/>
+          </g>
+          <g fill="url(#hg)"><circle cx="34" cy="170" r="7"/><circle cx="136" cy="170" r="14"/><circle cx="270" cy="104" r="11"/><circle cx="430" cy="40" r="7"/><circle cx="430" cy="150" r="7"/><circle cx="430" cy="262" r="7"/></g>
+          <text class="lbl" x="18" y="148">0<tspan dy="5" font-size="14">p</tspan></text>
+          <text class="lbl" x="172" y="106">(12)<tspan dy="5" font-size="14">i</tspan></text>
+          <text class="lbl" x="444" y="46">1<tspan dy="5" font-size="14">p</tspan></text>
+          <text class="lbl" x="444" y="156">2<tspan dy="5" font-size="14">p</tspan></text>
+          <text class="lbl" x="444" y="268">3<tspan dy="5" font-size="14">p</tspan></text>
+          <text class="vtx" x="112" y="204">(123)<tspan dy="4" font-size="11">v</tspan></text>
+          <text class="vtx" x="250" y="138">(12)<tspan dy="4" font-size="11">v</tspan></text>
+        </svg>
+      </div>
+      <div class="section-h">Two Ways In</div>
+      <div class="cards-2">
+        <div class="card">
+          <span class="tag">Dynamic View</span><h3>Compute and Follow a Decay</h3>
+          <div class="card-links"><a href="#dynamic">Animation</a><a href="#amplitude">Amplitude Construction</a><a href="#next" id="home-next">Next Step</a></div>
+        </div>
+        <div class="card">
+          <span class="tag">Learn</span><h3>Understand the Description</h3>
+          <div class="card-links"><a href="#notation">Notation</a><a href="#faq">FAQ</a></div>
+        </div>
+      </div>
+      <div class="section-h">Reading Paths in the FAQ</div>
+      <div class="cards3">
+        <a class="card" href="#faq" data-path="apply"><span class="tag">Apply</span><h3>Use an Amplitude</h3></a>
+        <a class="card" href="#faq" data-path="derive"><span class="tag">Derive</span><h3>Follow the Derivation</h3></a>
+        <a class="card" href="#faq" data-path="implement"><span class="tag">Implement</span><h3>Write the Code</h3></a>
+      </div>
+    </section>
+
+    <section class="page" id="page-dynamic" data-page="dynamic" hidden>
+      <div class="crumbs">Dynamic View<span>/</span>Animation</div>
+      <h1 class="page-title">Animation</h1>
+      <div class="dv-slot"></div>
+      <div class="results-header"><div><h2 id="result-title">Loading Event</h2><p id="result-subtitle"></p></div></div>
+      <div id="warnings" hidden></div>
+      <div id="animations" class="frames animations"></div>
+    </section>
+
+    <section class="page" id="page-amplitude" data-page="amplitude" hidden>
+      <div class="crumbs">Dynamic View<span>/</span>Amplitude Construction</div>
+      <h1 class="page-title">Amplitude Construction</h1>
+      <div class="dv-slot"></div>
+      <div id="amplitude-root"></div>
+    </section>
+
+    <section class="page" id="page-next" data-page="next" hidden>
+      <div class="crumbs">Dynamic View<span>/</span>Next Step</div>
+      <h1 class="page-title">Next Step</h1>
+      <div class="dv-slot"></div>
+      <div id="next-root"></div>
+    </section>
+
+    <section class="page" id="page-notation" data-page="notation" hidden>
+      <div class="crumbs">Learn<span>/</span>Notation</div>
+      <h1 class="page-title">Notation</h1>
+      <div class="page-body notation">
+      <div class="notation-body">
+        <p>A quantity annotated by <span class="tagx">[<i>R</i><sub><i>A</i></sub>|K]</span> is expressed in the rest frame <i>R</i><sub><i>A</i></sub> of the isobar <i>A</i> in the topology K, for example <i>p</i><sub>1</sub><sup>[<i>R</i><sub>(12)</sub>|I]</sup>, the spatial momentum of particle 1 in the frame <span class="tagx">[<i>R</i><sub>(12)</sub>|I]</span>.</p>
+        <dl>
+          <dt><i>A</i></dt><dd>The isobar that decays at the vertex and is at rest in this frame. The frame is named after it: <span class="tagx"><i>R</i><sub>(12)</sub></span> is the rest frame of the intermediate state (12)<sub class="name">i</sub>, the system of the particles 1<sub class="name">p</sub> and 2<sub class="name">p</sub>. <i>R</i><sub>0</sub> is the rest frame of the mother 0<sub class="name">p</sub> with the root axes that are common to all topologies.</dd>
+          <dt>K</dt><dd>The topology, labeled by a Roman numeral, whose ordered transports lead to the frame. The mother frame <span class="tagx">[R<sub>0</sub>]</span> carries no topology, because it is the same for every chain, whereas <span class="tagx">[<i>R</i><sub>(12)</sub>|I]</span> and <span class="tagx">[<i>R</i><sub>(12)</sub>|II]</span> may differ.</dd>
+          <dt>lab</dt><dd><span class="tagx">[lab]</span> is the specified starting frame of the event, not an absolute rest frame.</dd>
+          <dt>Axes</dt><dd>The root <i>z</i> axis is the laboratory flight direction of the mother. The root <i>x</i> axis lies in the plane of this direction and the laboratory <i>z</i> axis, with a negative <i>z</i> component (towards larger polar angle), and <i>y</i> completes a right-handed system; these are the unit vectors of the polar coordinates of the flight direction. For a mother that flies along the laboratory <i>z</i> axis the azimuth is not defined and is set to zero. Every topology uses these root axes, they do not depend on the decay. Every later frame inherits its <i>z</i> axis from the momentum direction in its parent frame; the azimuth is not reset.</dd>
+          <dt>Signs</dt><dd>Rotations turn vectors and states, with positive angles. A coordinate system is parametrised by the inverse rotation: to express the momenta in axes that are turned by <i>φ</i> about <i>z</i>, their coordinates are transformed with <i>R</i><sub>z</sub>(−<i>φ</i>) and in the same way with <i>R</i><sub>y</sub>(−<i>ϑ</i>). For a frame that moves with the rapidity <i>η</i> they are boosted with <i>B</i><sub>z</sub>(−<i>η</i>). This is why the steps of the dynamic view carry negative angles and rapidities. The rotation <i>R</i> = <i>R</i><sub>z</sub>(<i>α</i>) <i>R</i><sub>y</sub>(<i>β</i>) <i>R</i><sub>z</sub>(<i>γ</i>) of the page “Next step” is a rotation of vectors and therefore has the positive angles. The section “Euler rotations” on the page “Amplitude construction” explains the convention.</dd>
+          <dt>Angles</dt><dd>For a decay A → B + C, the first daughter B is the reference and C the spectator (the upper and the lower line of the vertex in the sketch of the topology). A particle is written 1<sub class="name">p</sub>, an intermediate state (12)<sub class="name">i</sub>, a vertex (12)<sub class="name">v</sub>, named after everything that is produced there. The angles <i>φ</i><sub>B</sub> and <i>ϑ</i><sub>B</sub> are the azimuth and polar angle of B and <i>η</i> denotes a rapidity, all measured in the parent frame. A subscript such as 12 denotes the subsystem sum <i>p</i><sub>12</sub> = <i>p</i><sub>1</sub> + <i>p</i><sub>2</sub> in one common frame.</dd>
+        </dl>
+      </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-faq" data-page="faq" hidden>
+      <div class="crumbs">Learn<span>/</span>FAQ</div>
+      <h1 class="page-title">FAQ</h1>
+      <div id="faq-overview"></div>
+    </section>
+
+    <section class="page" id="page-card" data-page="card" hidden>
+      <div id="faq-card"></div>
+    </section>
+
+    <section class="page" id="page-impressum" data-page="impressum" hidden>
+      <div class="crumbs">About<span>/</span>Legal Notice</div>
+      <h1 class="page-title">Legal Notice (Impressum)</h1>
+      <div class="prose">
+        <p class="callout"><b>To be completed.</b> The highlighted fields are open. They have to be filled in with the official text of the provider before the page is published.</p>
+        <h2 id="i1">Provider</h2>
+        <p><span class="ph">[Name of the provider]</span><br><span class="ph">[Street and number]</span><br><span class="ph">[Postcode and city]</span></p>
+        <h2 id="i2">Responsible Person</h2>
+        <p><span class="ph">[Name and function]</span></p>
+        <h2 id="i3">Contact</h2>
+        <p><span class="ph">[E-mail address]</span></p>
+        <h2 id="i4">Credits</h2>
+        <p>The logo of DEMOS was created by Anastasia Kalina. The formulas are set with KaTeX (MIT licence), the text with Open Sans (SIL Open Font License).</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-privacy" data-page="privacy" hidden>
+      <div class="crumbs">About<span>/</span>Privacy</div>
+      <h1 class="page-title">Privacy</h1>
+      <div class="prose">
+        <p class="callout"><b>To be completed.</b> The text has to be checked and completed by the provider.</p>
+        <h2 id="p1">What This Page Does</h2>
+        <p>All calculations run in your browser. No input is sent anywhere, and the page loads no files from other sites. It sets no cookies. The choice between the light and the dark appearance is kept in the memory of your browser.</p>
+        <h2 id="p2">Hosting</h2>
+        <p><span class="ph">[Hosting provider and its processing of connection data, to be completed]</span></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="#impressum">Legal Notice</a><a href="#privacy">Privacy</a><a href="https://democratizing-models.github.io/" target="_blank" rel="noopener">DEMOS Website</a>
+    </footer>
+  </main>
+  <aside class="toc" id="toc" aria-label="On this page"></aside>
+  </div>
+</div>
+
+<div id="dv-holder" hidden>
+<details class="panel dv" id="decay-description" open>
+  <summary><h2>Decay Description</h2><span class="dv-sum" id="dv-sum"></span><span class="dv-edit"></span></summary>
   <form id="event-form" class="dd-grid" novalidate>
     <div class="dd-left">
       <h3>Kind of Decay</h3>
       <label class="field inline">The mother 0 decays into <select id="decay-kind" aria-label="Number of final-state particles"></select></label>
       <h3>Momenta</h3>
-      <p class="small">Energy and momentum components of the mother 0 and of the final states 1, 2, … in the laboratory frame, in any common unit. The momentum of the mother is the sum of the final states; the mass of every particle follows from its energy and momentum.</p>
+      <p class="small">Energy and momentum components of the mother 0 and of the final states 1, 2, … in the laboratory frame, in any common unit. The momentum of the mother is the sum of the final states. The mass of every particle follows from its energy and momentum.</p>
       <div id="mother-card"></div>
       <div id="daughters"></div>
       <div class="row-actions"><button type="button" id="build-example" title="Enters random momenta and energies with one decimal for the chosen kind of decay">Build Example</button></div>
     </div>
     <div class="dd-right">
       <div class="topology-head"><h3>Topology</h3>
-        <label class="chain-name">Name of the chain <input id="decay-label" maxlength="16" spellcheck="false" aria-label="Name of the chain of the topology" title="I when there is no reference topology; otherwise II, which can be changed"></label></div>
+        <label class="chain-name">Name of the chain <input id="decay-label" maxlength="16" spellcheck="false" aria-label="Name of the chain of the topology" title="I when there is no reference topology and II otherwise, which can be changed"></label></div>
       <input id="decay" required spellcheck="false" placeholder="((1 2) 3)" aria-label="Topology of the decay">
+      <button type="button" id="make-reference" class="inline-action" title="Moves the topology into the field Reference Topology and empties this field, so that the topology of the decay can be entered">Make Reference</button>
       <div class="small rules">
-        <p>The topology is an ordered binary tree over the numbers 1, 2, … of the final states. Every pair stands in brackets, its two parts are separated by a space, and a part is a number or another pair:</p>
+        <p>The topology is an ordered binary tree over the numbers 1, 2, … of the final states. Every pair stands in brackets, its two parts are separated by a space and a part is a number or another pair:</p>
         <ul><li><code>(1 2)</code> for two final states,</li><li><code>((1 2) 3)</code>: the pair of 1 and 2 first, then 3,</li><li><code>((1 3) (2 4))</code>: two pairs.</li></ul>
         <p>The first part of a pair is the reference particle, the second the spectator. Every number occurs exactly once.</p>
       </div>
       <h3>Reference Topology <small>(Optional)</small></h3>
       <input id="reference" spellcheck="false" placeholder="empty: the topology above is the reference topology I" aria-label="Reference topology">
       <p class="small">A second topology is the reference topology and gets the label I; the chain of the topology above then gets the name II, which can be changed in the field next to “Topology”. Without a second topology the topology above is the reference topology, named I (the field is grey).</p>
-      <label class="check" title="An explicit additional convention for singular events; it is flagged in the result."><input type="checkbox" id="canonical">Resolve undefined axes by the canonical fallback</label>
+      <label class="check" title="An explicit additional convention for singular events. It is flagged in the result."><input type="checkbox" id="canonical">Resolve undefined axes by the canonical fallback</label>
       <button class="primary" id="compute" type="submit">Compute frames</button>
       <div id="status" role="status" aria-live="polite"></div>
       <div id="error" role="alert" hidden></div>
     </div>
   </form>
-</section>
-<main>
-  <div class="results-header"><div><h2 id="result-title">Loading Event</h2><p id="result-subtitle"></p></div></div>
-  <div id="warnings" hidden></div>
-  <div class="tabs" role="tablist" aria-label="Pages">
-    <button class="tab" role="tab" data-tab="dynamic" aria-selected="true">Dynamic View</button>
-    <button class="tab" role="tab" data-tab="notation" aria-selected="false">Notation</button>
-    <button class="tab" role="tab" data-tab="amplitude" aria-selected="false">Amplitude Construction</button>
-    <button class="tab" role="tab" data-tab="next" aria-selected="false" id="tab-next">Next Step</button>
-    <button class="tab" role="tab" data-tab="faq" aria-selected="false">FAQ</button>
-  </div>
-  <section class="page" id="page-dynamic" data-page="dynamic">
-    <div id="animations" class="frames animations"></div>
-  </section>
-  <section class="page" id="page-notation" data-page="notation" hidden>
-    <div class="page-body notation">
-      <h2>Notation of the Frame Labels</h2>
-      <div class="notation-body">
-        <p>A quantity annotated by <span class="tagx">[<i>v</i>|K]</span> is expressed in the frame <i>v</i>|K, for example <i>p</i><sub>1</sub><sup>[(12)|I]</sup>, the spatial momentum of particle 1 in the frame <span class="tagx">[(12)|I]</span>.</p>
-        <dl>
-          <dt><i>v</i></dt><dd>The vertex whose parent is at rest in this frame. The frame is named by that vertex: <span class="tagx">(12)</span> is the rest frame of the intermediate state (12)<sub class="name">i</sub>, the system of the particles 1<sub class="name">p</sub> and 2<sub class="name">p</sub>. <i>R</i><sub>0</sub> is the rest frame of the mother 0<sub class="name">p</sub> with the common root axes.</dd>
-          <dt>K</dt><dd>The topology, labeled by a Roman numeral, whose ordered transports lead to the frame. <span class="tagx">[R<sub>0</sub>|I]</span> and <span class="tagx">[R<sub>0</sub>|II]</span> denote identical axes, whereas <span class="tagx">[(12)|I]</span> and <span class="tagx">[(12)|II]</span> may differ.</dd>
-          <dt>lab</dt><dd><span class="tagx">[lab]</span> is the specified starting frame of the event, not an absolute rest frame.</dd>
-          <dt>Axes</dt><dd>The root <i>z</i> axis is the laboratory flight direction of the mother. The root <i>x</i> axis lies in the plane of this direction and the laboratory <i>z</i> axis, with a negative <i>z</i> component (towards larger polar angle), and <i>y</i> completes a right-handed system; these are the unit vectors of the polar coordinates of the flight direction. For a mother that flies along the laboratory <i>z</i> axis the azimuth is not defined and is set to zero. Every topology uses these root axes, they do not depend on the decay. Every later frame inherits its <i>z</i> axis from the momentum direction in its parent frame; the azimuth is not reset.</dd>
-          <dt>Signs</dt><dd>Rotations turn vectors and states, with positive angles. A coordinate system is parametrised by the inverse rotation: to express the momenta in axes that are turned by <i>φ</i> about <i>z</i>, their coordinates are transformed with <i>R</i><sub>z</sub>(−<i>φ</i>), and in the same way with <i>R</i><sub>y</sub>(−<i>ϑ</i>); for a frame that moves with the rapidity <i>η</i> they are boosted with <i>B</i><sub>z</sub>(−<i>η</i>). This is why the steps of the dynamic view carry negative angles and rapidities. The rotation <i>R</i> = <i>R</i><sub>z</sub>(<i>α</i>) <i>R</i><sub>y</sub>(<i>β</i>) <i>R</i><sub>z</sub>(<i>γ</i>) of the page “Next step” is a rotation of vectors and therefore has the positive angles. The section “Euler rotations” on the page “Amplitude construction” explains the convention.</dd>
-          <dt>Angles</dt><dd>For a decay A → B + C, the first daughter B is the reference and C the spectator (the upper and the lower line of the vertex in the sketch of the topology). A particle is written 1<sub class="name">p</sub>, an intermediate state (12)<sub class="name">i</sub>, a vertex (12)<sub class="name">v</sub>, named after everything that is produced there. The angles <i>φ</i><sub>B</sub> and <i>ϑ</i><sub>B</sub> are the azimuth and polar angle of B, and <i>η</i> denotes a rapidity, all measured in the parent frame. A subscript such as 12 denotes the subsystem sum <i>p</i><sub>12</sub> = <i>p</i><sub>1</sub> + <i>p</i><sub>2</sub> in one common frame.</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-  <section class="page" id="page-amplitude" data-page="amplitude" hidden></section>
-  <section class="page" id="page-next" data-page="next" hidden></section>
-  <section class="page" id="page-faq" data-page="faq" hidden></section>
-</main>
+</details>
 </div>
 </body>
 </html>

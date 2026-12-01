@@ -60,7 +60,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The right-hand side changes with the momenta of $1_\\mathrm p$ and $2_\\mathrm p$, so $s_{12}$ varies from event to event and in general differs from the squared mass of the resonance that $(12)_\\mathrm i$ stands for. How far it is from the shell enters the propagator of the resonance ([[24]] and [[25]])."
+  "text": "The right-hand side changes with the momenta of $1_\\mathrm p$ and $2_\\mathrm p$, so $s_{12}$ varies from event to event and in general differs from the squared mass of the resonance that $(12)_\\mathrm i$ stands for. How far it is from the shell enters the propagator of the resonance ([[16]] and [[17]])."
  },
  {
   "type": "p",
@@ -118,7 +118,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Squares of sums of four-momenta, like $s=P^2$ and $s_{12}$ above, appear in every reaction. For a classic two-to-two particle interaction, for example the production process $A_\\mathrm p+B_\\mathrm p\\to0_\\mathrm p+C_\\mathrm p$ of Figure 3.4 in card [[3]], three such invariants can be built from the four momenta. They are called the Mandelstam variables [[Ref 1, 2]]"
+  "text": "Squares of sums of four-momenta, like $s=P^2$ and $s_{12}$ above, appear in every reaction. For a classic two-to-two particle interaction, for example the production process $A_\\mathrm p+B_\\mathrm p\\to0_\\mathrm p+X_\\mathrm p$ of Figure 3.4 in card [[3]], three such invariants can be built from the four momenta. They are called the Mandelstam variables [[Ref 1, 2]]"
  },
  {
   "type": "eq",
@@ -134,13 +134,13 @@ export default [
  },
  {
   "type": "p",
-  "text": "Each variable belongs to one way in which four-momentum can flow through a sketch (card [[3]]), drawn for the three cases in [[Figure 4.2]]. At every vertex four-momentum is conserved, so a line that connects two parts of the sketch carries a definite four-momentum and the three variables are the squares of these. This is called the channel of the reaction [[Ref 1]]. In the $s$-channel the two incoming particles react such that they form a (resonant) state with the four-momentum $p_A^\\mu+p_B^\\mu$, which then decays into the two outgoing particles. This is the situation of the pair above and $s$ can come close to the squared mass of a resonance. The $s$-channel is therefore the resonant one, see the cards [[24]] and [[25]]. In the centre-of-momentum frame $s=(E_A^{[R]}+E_B^{[R]})^2$ is the squared total energy of card [[2]]. In the $t$-channel the particles exchange the four-momentum $p_A^\\mu-p_0^\\mu$, which is carried by a virtual particle. In elastic scattering this four-momentum is space-like, $t\\le0$, so the exchanged particle is never on its mass shell and $t$ shows no resonance peak [[Ref 1, 2]]. The $u$-channel is the same with the two outgoing particles interchanged and is needed when they are identical."
+  "text": "Each variable belongs to one way in which four-momentum can flow through a sketch (card [[3]]), drawn for the three cases in [[Figure 4.2]]. At every vertex four-momentum is conserved, so a line that connects two parts of the sketch carries a definite four-momentum and the three variables are the squares of these. This is called the channel of the reaction [[Ref 1]]. In the $s$-channel the two incoming particles react such that they form a (resonant) state with the four-momentum $p_A^\\mu+p_B^\\mu$, which then decays into the two outgoing particles. This is the situation of the pair above and $s$ can come close to the squared mass of a resonance. The $s$-channel is therefore the resonant one, see the cards [[16]] and [[17]]. In the centre-of-momentum frame $s=(E_A^{[R]}+E_B^{[R]})^2$ is the squared total energy of card [[2]]. In the $t$-channel the particles exchange the four-momentum $p_A^\\mu-p_0^\\mu$, which is carried by a virtual particle. In elastic scattering this four-momentum is space-like, $t\\le0$, so the exchanged particle is never on its mass shell and $t$ shows no resonance peak [[Ref 1, 2]]. The $u$-channel is the same with the two outgoing particles interchanged and is needed when they are identical."
  },
  {
   "type": "fig",
   "id": "F4.2",
   "number": "4.2",
-  "caption": "The three channels of the reaction $A_\\mathrm p+B_\\mathrm p\\to0_\\mathrm p+C_\\mathrm p$ with the exchange of one line. Time runs from left to right. (a) In the $s$-channel $A_\\mathrm p$ and $B_\\mathrm p$ merge into one state of the four-momentum $p_A^\\mu+p_B^\\mu$, drawn as a double line because it can be a resonance. (b) In the $t$-channel $A_\\mathrm p$ turns into $0_\\mathrm p$ and passes the four-momentum $p_A^\\mu-p_0^\\mu$ to $B_\\mathrm p$ through a virtual particle. (c) The $u$-channel is the same with the two outgoing particles interchanged, so that their lines cross."
+  "caption": "The three channels of the reaction $A_\\mathrm p+B_\\mathrm p\\to0_\\mathrm p+X_\\mathrm p$ with the exchange of one line. Time runs from left to right. (a) In the $s$-channel $A_\\mathrm p$ and $B_\\mathrm p$ merge into one state of the four-momentum $p_A^\\mu+p_B^\\mu$, drawn as a double line because it can be a resonance. (b) In the $t$-channel $A_\\mathrm p$ turns into $0_\\mathrm p$ and passes the four-momentum $p_A^\\mu-p_0^\\mu$ to $B_\\mathrm p$ through a virtual particle. (c) The $u$-channel is the same with the two outgoing particles interchanged, so that their lines cross."
  },
  {
   "type": "p",
@@ -167,12 +167,12 @@ export default [
     "text": "Two on-shell particles taken together."
    },
    {
-    "n": 24,
-    "text": "The propagator of a particle that is off-shell."
+    "n": 16,
+    "text": "The propagator of a particle that is off-shell, from field theory."
    },
    {
-    "n": 25,
-    "text": "The same propagator from field theory."
+    "n": 17,
+    "text": "How the width of a resonance depends on the invariant mass."
    }
   ]
  },

@@ -18,7 +18,7 @@ function scrollToId(id) {
 }
 
 /** The link to a card: "n. Title". */
-export const cardLink = (n, ctx) => h('a', { class: 'faq-xref', href: `#faq-page-${n}`, title: 'Show this question',
+export const cardLink = (n, ctx) => h('a', { class: 'faq-xref', href: `#faq-${n}`, title: 'Open this question',
                                             onclick: e => { e.preventDefault(); ctx.open(n); }, text: `${n}. ${ctx.title(n)}` });
 
 /** The numbers of a reference, "3", "3, 5" or "1-10", as a list of numbers and ranges. */
@@ -41,8 +41,21 @@ export function referenceMark(spec, ctx) {
   return h('span', { class: 'faq-refs' }, out);
 }
 
-/** The nodes of a text with the markup above. */
+/** The nodes of a text with the markup above. A keyword with mathematics inside (**$S$-matrix**) is cut out first, because the rest of the text is cut at the dollar signs. */
 export function inline(text, ctx) {
+  const s = String(text), out = [];
+  let last = 0;
+  for (const m of s.matchAll(/(?<!\\)\*\*([^*]+)\*\*/g)) {
+    if (!/(?<!\\)\$/.test(m[1])) continue;                                  // a keyword without mathematics is read by plain()
+    out.push(...segments(s.slice(last, m.index), ctx), keywordNodes(segments(m[1], ctx), s[m.index-1], s[m.index+m[0].length]));
+    last = m.index+m[0].length;
+  }
+  out.push(...segments(s.slice(last), ctx));
+  return out;
+}
+
+/** The nodes of a text without a keyword that contains mathematics: mathematics between dollar signs, the rest with the markup of plain(). */
+function segments(text, ctx) {
   const parts = String(text).split(/(?<!\\)\$/), out = [];
   parts.forEach((part, i) => {
     const math = i % 2 === 1 && i < parts.length-(parts.length % 2 === 0 ? 1 : 0);
@@ -55,8 +68,13 @@ export function inline(text, ctx) {
 /** A bold text: a keyword (class faq-keyword, with the extra space of the style sheet unless a bracket or a punctuation mark is next to it) or the beginning of a list item (ends with . or :). */
 function keyword(words, before, after) {
   if (/[.:]$/.test(words)) return h('strong', {}, words);
+  return keywordNodes(words, before, after);
+}
+
+/** The keyword element for a text (or the nodes of a text) with the extra space before and behind it. */
+function keywordNodes(content, before, after) {
   const open = before === undefined || /[(\["“\u201E]/.test(before), close = after === undefined || /[)\],.;:!?"”]/.test(after);
-  return h('strong', { class: `faq-keyword${open ? ' no-before' : ''}${close ? ' no-after' : ''}` }, words);
+  return h('strong', { class: `faq-keyword${open ? ' no-before' : ''}${close ? ' no-after' : ''}` }, content);
 }
 
 function plain(text, ctx) {

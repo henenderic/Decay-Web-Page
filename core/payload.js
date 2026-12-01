@@ -1,13 +1,16 @@
 // The payload of the page (port of interactive_data.py): every physical quantity comes from the core, this module adds names, texts and the sampled animation.
-import { matvec, norm, dot, maxAbs } from './linalg.js';
+import { matvec, norm, dot, maxAbs, eye, matmul, ceye, cmatmul } from './linalg.js';
 import { InputError, computeFrames, leaves, parseTopology, treeName, rotationY, rotationZ, boostZ, MATRIX, sameTree } from './kinematics.js';
-import { computeAlignment } from './alignment.js';
+import { computeAlignment, spinor, lorentz } from './alignment.js';
 import { momentumScene, MAX_PLANE_PARTICLES } from './scene.js';
 
 const MINUS = '−';
-const PARENT_COLOR = '#394953';
-const FINAL_STATE_COLORS = ['#B46765', '#5B8A74', '#296E96', '#8773A7', '#AB893C', '#558F99'];
-const PAIR_COLORS = ['#D9803F', '#3F9C9F', '#B85C93', '#8B9A2E', '#6F73C4', '#A98B5B', '#C95D5D', '#4C8C5E', '#7A6AA8', '#9C7A2F'];
+// The colours of the momenta. They stand on white (the animation) and on a dark ground (the legend and the sketches in the dark mode), so they are clear colours of
+// middle lightness. The colours of the final states are those of Okabe and Ito, made for colour vision deficiency (in this order the first three are best apart);
+// a second cue (dashed lines, the names) is always there as well.
+const PARENT_COLOR = '#5B6B7B';
+const FINAL_STATE_COLORS = ['#D55E00', '#0072B2', '#009E73', '#C8629A', '#DE8F05', '#3FA7E0'];
+const PAIR_COLORS = ['#7B4FC9', '#1F9A8A', '#D1495B', '#4D8F2A', '#2F6FD0', '#C2368A', '#E07A1F', '#2A9DB5', '#8C6BB1', '#5E6AD2'];
 
 /** Python's round(): halves go to the even neighbour. */
 const pyRound = x => { const r = Math.round(x); return Math.abs(x % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r; };
@@ -22,10 +25,14 @@ export function displayTree(node) {
 }
 /** The root frame, the rest frame of the mother in the common root axes, is labelled R0; every other frame is named by its vertex. */
 export const isRootLabel = label => label.split('|')[0] === 'R0';
+const SUBSCRIPTS = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', '(': '₍', ')': '₎' };
 export function displayFrame(label) {
   const parts = label.split('|');
-  if (parts[0] === 'R0') parts[0] = 'R₀';
-  else if (parts[0] !== 'lab') parts[0] = displayTree(parseTopology(parts[0]));
+  if (parts[0] === 'R0') return 'R₀';                                    // the mother frame is the same for every chain: no topology, no chain in its label
+  if (parts[0] !== 'lab') {
+    const name = displayTree(parseTopology(parts[0]));                            // the rest frame of the decaying isobar (12) is named R with the isobar as subscript
+    parts[0] = 'R' + ([...name].every(c => c in SUBSCRIPTS) ? [...name].map(c => SUBSCRIPTS[c]).join('') : '_{' + name + '}');
+  }
   return parts.join('|');
 }
 /** Subscript for a momentum: outermost parentheses removed, inner grouping kept. */
@@ -43,9 +50,9 @@ const ZERO = prt('0');
 export function frameMarkup(label) {
   const parts = label.split('|');
   let head;
-  if (parts[0] === 'R0') head = 'R_0';
-  else if (parts[0] === 'lab') head = 'lab';
-  else head = escape(displayTree(parseTopology(parts[0])));
+  if (parts[0] === 'R0') return 'R_0';                                   // the mother frame is the same for every chain: no topology, no chain in its label
+  if (parts[0] === 'lab') head = 'lab';
+  else head = 'R_{' + escape(displayTree(parseTopology(parts[0]))) + '}';        // the rest frame of the decaying isobar (12) is R with the isobar as subscript
   return [head, ...parts.slice(1).map(p => '@{' + escape(p) + '}')].join('|');                  // the topology label is upright text
 }
 
@@ -58,18 +65,22 @@ function hlsToRgb(h, l, s) {
   return [v(h + 1 / 3), v(h), v(h - 1 / 3)];
 }
 
-/** The colour of every particle as RGB in 0..1: the final states take the palette in the order of their numbers, an intermediate state the mean of its final states. */
+/** The colour of every particle as RGB in 0..1: the final states take the palette in the order of their numbers, an intermediate state a colour of its own from the second
+ *  palette (the mean of the colours of its final states, as it was before, is a muddy grey). The intermediate states get their colours in the order in which they are asked for. */
 export function colorsFor(frames) {
+  const rgb = hex => [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16) / 255);
   const ids = leaves(frames.decay).slice().sort((a, b) => {
     const ka = [!isDigit(a), isDigit(a) ? Number(a) : a], kb = [!isDigit(b), isDigit(b) ? Number(b) : b];
     if (ka[0] !== kb[0]) return ka[0] ? 1 : -1;
     return ka[1] < kb[1] ? -1 : ka[1] > kb[1] ? 1 : 0;
   });
-  const colors = new Map(ids.map((key, i) => [key, i < FINAL_STATE_COLORS.length
-    ? [1, 3, 5].map(k => parseInt(FINAL_STATE_COLORS[i].slice(k, k + 2), 16) / 255) : hlsToRgb((i * 0.61803398875) % 1, 0.47, 0.30)]));
+  const colors = new Map(ids.map((key, i) => [key, i < FINAL_STATE_COLORS.length ? rgb(FINAL_STATE_COLORS[i]) : hlsToRgb((i * 0.61803398875) % 1, 0.47, 0.30)]));
+  const nodes = new Map();
   return tree => {
-    const members = leaves(tree).map(key => colors.get(key));
-    return [0, 1, 2].map(c => members.reduce((s, rgb) => s + rgb[c], 0) / members.length);
+    if (typeof tree === 'string') return colors.get(tree);
+    const key = leaves(tree).slice().sort().join(' ');
+    if (!nodes.has(key)) nodes.set(key, rgb(PAIR_COLORS[nodes.size % PAIR_COLORS.length]));
+    return nodes.get(key);
   };
 }
 
@@ -91,12 +102,12 @@ const ROOT_PARAMETERS = [
   // texts use $...$ for mathematics; the viewer sets them as such. The rotations come first, the boost last.
   ['Rz', 'φ_0', `azimuth of the laboratory flight direction of $${ZERO}$`,
     `Change to axes turned by $φ_0$ about the $z$ axis, where $φ_0$ is the azimuth of the laboratory momentum of the mother $${ZERO}$. `
-    + 'The coordinates transform with the inverse rotation $R_z(−φ_0)$; against the axes, all momenta of the event turn by $−φ_0$. '
-    + `Afterwards the momentum of $${ZERO}$ lies in the $xz$ plane; no energy changes.`],
+    + 'The coordinates transform with the inverse rotation $R_z(−φ_0)$. Against the axes, all momenta of the event turn by $−φ_0$. '
+    + `Afterwards the momentum of $${ZERO}$ lies in the $xz$ plane. No energy changes.`],
   ['Ry', 'ϑ_0', `polar angle of the laboratory flight direction of $${ZERO}$`,
     `Change to axes tilted by $ϑ_0$ about the $y$ axis, where $ϑ_0$ is the polar angle of the momentum of $${ZERO}$. `
-    + `The coordinates transform with $R_y(−ϑ_0)$; against the axes, all momenta turn by $−ϑ_0$. Afterwards the flight direction of $${ZERO}$ `
-    + 'coincides with the $+z$ axis, which becomes the $z$ axis of all root-based frames; the $x$ axis lies in the plane of this direction and the laboratory $z$ axis, the $y$ axis is perpendicular to it.'],
+    + `The coordinates transform with $R_y(−ϑ_0)$. Against the axes, all momenta turn by $−ϑ_0$. Afterwards the flight direction of $${ZERO}$ `
+    + 'coincides with the $+z$ axis, which becomes the $z$ axis of all root-based frames. The $x$ axis lies in the plane of this direction and the laboratory $z$ axis. The $y$ axis is perpendicular to it.'],
   ['Bz', 'η_0', `rapidity of $${ZERO}$ along the inherited $z$ axis`,
     `Change to the frame that moves along $z$ with the rapidity $η_0$ of the mother $${ZERO}$. The coordinates transform with the boost of rapidity $−η_0$. After this step $${ZERO}$ is at rest. `
     + 'The $z$ components and energies of all momenta change, the transverse components ($x$, $y$) are unchanged.'],
@@ -130,25 +141,25 @@ function describeStep(step, byLabel) {
       const node = child.node;
       text = `rapidity of $${target}$ in the parent frame`;
       symbol = sym('η', node);
-      detail = `Change to the frame that moves along $z$ with the rapidity $η$ of $${target}$ in the parent frame; the coordinates transform with the boost of rapidity $−η$. `
-        + `Afterwards $${target}$ is at rest: this is the rest frame of $${target}$. Energies and $z$ components of all momenta change; `
-        + 'the transverse components are unchanged.';
+      detail = `Change to the frame that moves along $z$ with the rapidity $η$ of $${target}$ in the parent frame. The coordinates transform with the boost of rapidity $−η$. `
+        + `Afterwards $${target}$ is at rest: this is the rest frame of $${target}$. Energies and $z$ components of all momenta change. `
+        + 'The transverse components are unchanged.';
     } else if (op.axis === 'Ry' && Math.abs(op.value + Math.PI) < 1e-13) {
       operations.push({ operator: op.axis, parameter: op.value, symbol: null, description: 'half-turn of the spectator transport, fixed by convention',
         detail: 'Half-turn of the axes about $y$ (the transformation $R_y(−π)$, fixed by the convention for the spectator transport). '
-          + `After the two previous rotations the reference daughter $${B}$ points along $+z$ and the spectator $${C}$ along $−z$; `
-          + `the half-turn makes $${C}$ point along $+z$, so the following boost along $z$ brings $${C}$ to rest.`,
+          + `After the two previous rotations the reference daughter $${B}$ points along $+z$ and the spectator $${C}$ along $−z$. `
+          + `The half-turn makes $${C}$ point along $+z$, so the following boost along $z$ brings $${C}$ to rest.`,
         factor_markup: AXIS_NAME[op.axis] + '(' + MINUS + 'π)' });
       continue;
     } else {
       const [name, node, t] = names[next++];
       text = t; symbol = sym(name, node);
       if (op.axis === 'Rz') {
-        detail = `Change to axes turned by $φ$ about the $z$ axis, where $φ$ is the azimuth of the reference daughter $${B}$ in the parent frame (decay $${A} → ${B} + ${C}$); `
-          + `the coordinates transform with $R_z(−φ)$. Afterwards $${B}$ lies in the $xz$ plane. The azimuth is not reset by later steps.`;
+        detail = `Change to axes turned by $φ$ about the $z$ axis, where $φ$ is the azimuth of the reference daughter $${B}$ in the parent frame (decay $${A} → ${B} + ${C}$). `
+          + `The coordinates transform with $R_z(−φ)$. Afterwards $${B}$ lies in the $xz$ plane. The azimuth is not reset by later steps.`;
       } else {
-        detail = `Change to axes tilted by $ϑ$ about the $y$ axis, where $ϑ$ is the polar angle of the reference daughter $${B}$ in the parent frame; `
-          + `the coordinates transform with $R_y(−ϑ)$. Afterwards $${B}$ points along $+z$ and the spectator $${C}$ along $−z$, because the parent is at rest.`;
+        detail = `Change to axes tilted by $ϑ$ about the $y$ axis, where $ϑ$ is the polar angle of the reference daughter $${B}$ in the parent frame. `
+          + `The coordinates transform with $R_y(−ϑ)$. Afterwards $${B}$ points along $+z$ and the spectator $${C}$ along $−z$, because the parent is at rest.`;
       }
     }
     operations.push({ operator: op.axis, parameter: op.value, symbol, description: text, detail, factor_markup: AXIS_NAME[op.axis] + '(' + MINUS + symbol + ')' });
@@ -196,7 +207,7 @@ function figureTexts(frame, frames, root, parentNode) {
   const role = frame.path[frame.path.length - 1].role;
   return ['Rest frame of ' + displayTree(frame.node), decay,
           `Reached from the parent frame by the ${role} transport of topology ${decLabel}. `
-          + 'The z axis inherits the momentum direction in the parent frame; the azimuth is not reset.',
+          + 'The z axis inherits the momentum direction in the parent frame. The azimuth is not reset.',
           `Rest frame of $${decaying}$`, decayM];
 }
 
@@ -260,6 +271,153 @@ function describeEdge(edge, topology) {
   Object.assign(edge, { label: `L_{${parent}←${child}}^{${T}}`, parent_markup: parent, child_markup: child, factors });
 }
 
+// ------------------------------------------------------------------ the product for W, shortened (port of interactive_data.py, see the comments there)
+// W = [path of i in I]^{-1} [path of i in K] is written as the product of the factors of the steps (rightmost factor acts first). Both paths start in the same root frame,
+// so steps that carry the same momentum are inverse to each other and cancel; the two daughters of a decay fly in opposite directions, which relates their angles.
+// The shortening uses only exact identities of the rotation group and its spin lift and is checked against the written product.
+const REDUCE_TOLERANCE = 1e-7;       // parameters that are equal, or a multiple of pi, within this tolerance are treated as such
+const REDUCE_CHECK = 1e-6;           // the shortened product must reproduce the written one within this residual
+
+function paramMarkup(items) {
+  return items.map(([key, coefficient], position) => {
+    const magnitude = Math.abs(coefficient) === 1 ? key : `${Math.abs(coefficient)}${key}`;
+    if (position === 0) return coefficient < 0 ? MINUS + magnitude : magnitude;
+    return coefficient < 0 ? ` ${MINUS} ${magnitude}` : ` + ${magnitude}`;
+  }).join('');
+}
+const termMarkup = term => `${AXIS_NAME[term.axis]}(${paramMarkup(term.items)})`;
+const makeTerm = (axis, value, symbol, sign) => ({ axis, value: sign * value, items: [[symbol, sign]] });
+
+/** The factors of W in the order of the written product: the inverse steps of the reference chain, then the steps of the chain of the decay topology. */
+function writtenTerms(entry) {
+  const terms = [];
+  for (const edge of entry.reference_edges.slice().reverse()) for (const f of edge.factors.slice().reverse()) terms.push(makeTerm(f.operator, f.value, f.symbol, -1));
+  for (const edge of entry.source_edges) for (const f of edge.factors) terms.push(makeTerm(f.operator, f.value, f.symbol, 1));
+  return terms;
+}
+
+function mergeTerms(a, b) {
+  const items = a.items.map(item => item.slice());
+  for (const [key, coefficient] of b.items) {
+    const found = items.find(item => item[0] === key);
+    if (found) found[1] += coefficient; else items.push([key, coefficient]);
+  }
+  return { axis: a.axis, value: a.value + b.value, items: items.filter(item => item[1] !== 0) };
+}
+
+/** The integer k with parameter = k pi within the tolerance, or null. */
+function multipleOfPi(term) {
+  const k = Math.floor(term.value / Math.PI + 0.5);
+  return Math.abs(term.value - k * Math.PI) < REDUCE_TOLERANCE ? k : null;
+}
+
+/** A term after a change: a rotation whose parameter is a multiple of pi gets that value; k = 0 vanishes and an even k is a full turn, which moves to the front. */
+function settleTerm(term, notes, turns) {
+  if (term.axis === 'Bz') return Math.abs(term.value) < REDUCE_TOLERANCE ? null : term;
+  const k = multipleOfPi(term);
+  if (k === null) return term;
+  if (term.items.some(([key]) => key !== 'π')) {
+    const before = termMarkup(term);
+    term = { axis: term.axis, value: k * Math.PI, items: k ? [['π', k]] : [] };
+    notes.push({ kind: 'value', term: before, into: k ? termMarkup(term) : '1' });
+  }
+  if (k === 0) return null;
+  if (k % 2 === 0) {
+    term = { axis: term.axis, value: k * Math.PI, items: [['π', k]] };
+    notes.push({ kind: 'turn', term: termMarkup(term) });
+    turns.push(term);
+    return null;
+  }
+  return term;
+}
+
+const isCancelling = (a, b) => a.axis === b.axis && Math.abs(a.value + b.value) < REDUCE_TOLERANCE;
+
+function cancelAdjacent(terms, notes) {
+  const stack = [];
+  for (const term of terms) {
+    if (stack.length && isCancelling(stack[stack.length - 1], term)) {
+      const first = stack.pop();
+      notes.push({ kind: 'cancel', first: termMarkup(first), second: termMarkup(term), across: [] });
+    } else stack.push(term);
+  }
+  return stack;
+}
+
+/** Merges rotations about the same axis, cancels boosts across rotations about z, and moves a half-turn about z through a rotation about y until nothing changes. */
+function reduceFurther(input, notes, turns) {
+  let terms = [];
+  for (const term of input) { const settled = settleTerm(term, notes, turns); if (settled !== null) terms.push(settled); }
+  for (let round = 0; round < 100; round++) {
+    let changed = false;
+    let i = 0;
+    while (i + 1 < terms.length) {
+      const a = terms[i], b = terms[i + 1];
+      if (isCancelling(a, b)) {
+        notes.push({ kind: 'cancel', first: termMarkup(a), second: termMarkup(b), across: [] });
+        terms.splice(i, 2);
+      } else if (a.axis === b.axis) {
+        const merged = mergeTerms(a, b);
+        notes.push({ kind: 'combine', terms: [termMarkup(a), termMarkup(b)], into: merged.items.length ? termMarkup(merged) : '1' });
+        const result = merged.items.length ? settleTerm(merged, notes, turns) : null;
+        terms.splice(i, 2, ...(result !== null ? [result] : []));
+      } else { i += 1; continue; }
+      changed = true;
+      i = Math.max(i - 1, 0);
+    }
+    i = 0;
+    while (i < terms.length) {
+      if (terms[i].axis === 'Bz') {
+        let j = i + 1;
+        while (j < terms.length && terms[j].axis === 'Rz') j += 1;
+        if (j < terms.length && terms[j].axis === 'Bz' && isCancelling(terms[i], terms[j])) {
+          notes.push({ kind: 'cancel', first: termMarkup(terms[i]), second: termMarkup(terms[j]), across: terms.slice(i + 1, j).map(termMarkup) });
+          terms.splice(j, 1);
+          terms.splice(i, 1);
+          changed = true;
+          continue;
+        }
+      }
+      i += 1;
+    }
+    for (let k = 1; k < terms.length - 1; k++) {
+      const a = terms[k - 1], z = terms[k], b = terms[k + 1];
+      const m = z.axis === 'Rz' ? multipleOfPi(z) : null;
+      if (a.axis === 'Ry' && b.axis === 'Ry' && m !== null && m % 2 !== 0) {
+        const flipped = { axis: 'Ry', value: -b.value, items: b.items.map(([key, coefficient]) => [key, -coefficient]) };
+        notes.push({ kind: 'conjugate', half_turn: termMarkup(z), over: termMarkup(b), into: termMarkup(flipped) });
+        terms.splice(k, 2, flipped, z);
+        changed = true;
+        break;
+      }
+    }
+    if (!changed) break;
+  }
+  return terms;
+}
+
+function productOf(terms) {
+  let matrix = eye(4), spin = ceye();
+  for (const term of terms) { matrix = matmul(matrix, lorentz(term.axis, term.value)); spin = cmatmul(spin, spinor(term.axis, term.value)); }
+  return [matrix, spin];
+}
+
+/** The shortened product for W of one particle: the steps of the shortening with their reasons, and the result as full turns and remaining factors. */
+function reduceW(entry) {
+  const written = writtenTerms(entry);
+  const steps = [], turns = [];
+  let notes = [];
+  let terms = cancelAdjacent(written.map(t => ({ ...t, items: t.items.map(i => i.slice()) })), notes);
+  if (notes.length) steps.push({ phase: 1, factors: terms.map(termMarkup), turns: [], notes });
+  notes = [];
+  terms = reduceFurther(terms, notes, turns);
+  if (notes.length) steps.push({ phase: 2, factors: terms.map(termMarkup), turns: turns.map(termMarkup), notes });
+  const [matrix, spin] = productOf([...turns, ...terms]), [matrix0, spin0] = productOf(written);
+  const difference = (A, B) => Math.max(...A.flat(Infinity).map((x, i) => Math.abs(x - B.flat(Infinity)[i])));
+  const verified = difference(matrix, matrix0) < REDUCE_CHECK && difference(spin, spin0) < REDUCE_CHECK;
+  return { steps, identity_in_space: terms.length === 0, lift_sign: terms.length === 0 ? (spin[0][0][0] > 0 ? 1 : -1) : null, verified };
+}
+
 function alignmentPayload(frames, color) {
   const data = computeAlignment(frames);
   if (data === null) return null;
@@ -273,9 +431,10 @@ function alignmentPayload(frames, color) {
     for (const item of entry.momenta) Object.assign(item, { index_markup: escape(item.particle), color: hexColor(color(item.particle)) });
     entry.operations.forEach((op, k) => { op.short_markup = AXIS_NAME[op.operator] + '(' + ['γ', 'β', 'α'][k] + ')'; });   // the Euler operations of W = R_z(α) R_y(β) R_z(γ), in the order of application
     for (const [key, topology] of [['source_edges', frames.decayLabel], ['reference_edges', frames.referenceLabel]]) for (const edge of entry[key]) describeEdge(edge, topology);
+    entry.reduction = reduceW(entry);
   }
   data.source_label = frames.decayLabel; data.target_label = frames.referenceLabel;
-  data.rule = 'W = [path of i in I]⁻¹ [path of i in K]; the rotation R = R_z(α) R_y(β) R_z(γ) has row = target axes of i|I, column = source axes of i|K; '
+  data.rule = 'W = [path of i in I]⁻¹ [path of i in K]. The rotation R = R_z(α) R_y(β) R_z(γ) has row = target axes of i|I, column = source axes of i|K. '
     + 'D^{j}_{λν}(W) = ε^{2j} e^{−iλα} d^{j}_{λν}(β) e^{−iνγ}.';
   return data;
 }

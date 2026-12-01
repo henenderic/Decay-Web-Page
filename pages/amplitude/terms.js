@@ -1,8 +1,8 @@
 // The terms of the amplitude of a decay chain, in one place: the amplitude row of the dynamic view builds them up step by step while the animation runs, and the page
 // "Amplitude construction" writes the complete product. Both take the markup from here, so that the amplitude on the page is the amplitude of the dynamic view.
 //
-//   vertex A -> B + C in the frame [v|K]:  sqrt((2 j_A+1)/(4 pi))  D^{j_A *}_{lambda_A, lambda_B - lambda_C}|^{[v|K]}(phi_B, theta_B, 0)  (-1)^{j_C - lambda_C}  h^{[v|K]}_{lambda_B lambda_C}(vertex)
-//   intermediate state R:                   sum over lambda_R, lineshape G_R(s_R)
+//   vertex A -> B + C in the frame [R_A|K]:  sqrt((2 j_A+1)/(4 pi))  D^{j_A *}_{lambda_A, lambda_B - lambda_C}|^{[R_A|K]}(phi_B, theta_B, 0)  (-1)^{j_C - lambda_C}  h^{[R_A|K]}_{lambda_B lambda_C}(vertex)
+//   intermediate state R:                   lineshape G_R(s_R); the sum over lambda_R stands in front of the whole product, in brackets (lambda_R first appears at the vertex that produces R)
 import { itl, vtc, named, up } from '../../app/common.js';
 import { toTex } from '../../render/tex.js';
 
@@ -23,21 +23,23 @@ export function vertexPiece(amp, v) {
   };
 }
 
-/** The markup of the sum over the helicity and of the lineshape of the intermediate state that decays at the vertex v. */
+/** The markup of the sum over the helicity and of the lineshape of the intermediate state that decays at the vertex v. The sum is not written next to the lineshape: it stands in front of
+ *  the whole product (see the amplitude row of the dynamic view and the final product of the page "Amplitude construction"). */
 export function linePiece(amp, v) {
   const r = v.A.index;
   return { r, sum: `Σ_{${amp.letter}_{${r}}}`, G: `G_{${r}}(s_{${r}})` };
 }
 
 /**
- * The head of the amplitude, ℳ^{(K)λ_0}_{λ_1 ... λ_n}(p_0; p_1, ..., p_n), with the frame label of every helicity and momentum.
+ * The head of the amplitude, ℳ^{(K)}_{λ_1 ... λ_n; λ_0}(p_1, ..., p_n; p_0), with the frame label of every helicity and momentum. All helicities stand below, the outgoing ones on the left and the
+ * incoming one on the right of the semicolon, and the momenta follow the same order.
  * labels: {root0, lam(leaf), momentumFrame(leaf)}; the labels are '[·]' for a frame that is not known yet.
  */
 export function headMarkup(amp, { root0, lam, momentumFrame }) {
   const letter = amp.letter, leaves = amp.leaves, mother = { name: '0', index: '0' };
   const lower = leaves.map(l => `${letter}_{${l.index}}^{${lam(l)}}`).join(' ');
-  const momenta = [mother, ...leaves].map(l => `~p_{${l.index}}^{${momentumFrame(l)}}`);
-  return `ℳ^{(${up(amp.topology_label)})}^{λ_{0}^{${root0}}}_{${lower}}(${momenta[0]}; ${momenta.slice(1).join(', ')})`;           // the label of the chain stands before all helicities
+  const momenta = [...leaves, mother].map(l => `~p_{${l.index}}^{${momentumFrame(l)}}`);
+  return `ℳ^{(${up(amp.topology_label)})}_{${lower}; λ_{0}^{${root0}}}(${momenta.slice(0, -1).join(', ')}; ${momenta.at(-1)})`;           // the label of the chain is the only superscript; outgoing left, incoming right
 }
 
 /** The frame labels once the whole chain has been reached: the helicity of a final state in the frame of its production, its momentum in the frame of the deepest vertex that contains it. */
@@ -55,5 +57,5 @@ export function completeLabels(amp) {
  *  of a single decay and in the chain, so both give the same formula. */
 export function vertexAmplitudeTex(amp, v) {
   const p = vertexPiece(amp, v), T = markup => toTex(markup, 0, true), F = markup => toTex(markup, 0, false);
-  return String.raw`\mathcal M_{\vtc{${v.display}}}=\sqrt{\frac{2\pi}{\rho_{${T(p.b)},${T(p.c)}}}}\;\sqrt{\frac{${T(`2j_{${p.a}}+1`)}}{4\pi}}\;${F(p.D)}\;${F(p.phase)}\;${F(p.h)}\,.`;
+  return String.raw`\mathcal M_{\vtc{${v.display}}}=\sqrt{\frac{4\pi}{\rho_{${T(p.b)},${T(p.c)}}}}\;\sqrt{\frac{${T(`2j_{${p.a}}+1`)}}{4\pi}}\;${F(p.D)}\;${F(p.phase)}\;${F(p.h)}\,.`;
 }

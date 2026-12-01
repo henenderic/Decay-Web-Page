@@ -1,4 +1,4 @@
-// FAQ page 5: How to Rotate Vectors and Coordinate Systems?
+// FAQ page 5: Rotating Vectors and Coordinate Systems
 // Written by llm/faq_map/build_faq_pages.py from the draft in FAQ Contents/; do not edit by hand.
 export default [
  {
@@ -213,7 +213,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The direction of $Z$ only fixes the plane perpendicular to it, not where $X$ and $Y$ point within this plane. The angle $\\gamma$ turns them about $Z$ and has to be chosen separately. This is the same problem as the zero of the longitude on Earth: The axis of the Earth fixes the latitudes, but not where the longitude zero lies, which needs to be decided by convention, the meridian of Greenwich. For this reason the missing azimuthal zero around a given direction is called the Greenwich- or meridian problem. In principle this could mean, such an angle can be chosen arbitrarily, which under certain circumstances is true to some extent, however, as we will see later, such a free choice is not suitable for descriptions including the particle production ([[21]] and [[22]])."
+  "text": "The direction of $Z$ only fixes the plane perpendicular to it, not where $X$ and $Y$ point within this plane. The angle $\\gamma$ turns them about $Z$ and has to be chosen separately. This is the same problem as the zero of the longitude on Earth: The axis of the Earth fixes the latitudes, but not where the longitude zero lies, which needs to be decided by convention, the meridian of Greenwich. For this reason the missing azimuthal zero around a given direction is called the Greenwich- or meridian problem. In principle this could mean, such an angle can be chosen arbitrarily, which is true to some extent. However, as we will see later, the polarisation of a produced particle is only known in the axes of the production, so a free choice of the angle is possible only if this polarisation is rotated along with it ([[24]])."
  },
  {
   "type": "h",
@@ -222,7 +222,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Which value is used is a convention. For a three-body final state, for example, the three Euler angles give the orientation of the final-state system: two fix the direction of one particle and the third one can be set as the azimuth of a second particle around the first [[Ref 3]]. For the angles of a single decay two conventions are common: $\\gamma=0$ (the helicity convention) and $\\gamma=-\\alpha$ (the minus-phi convention of Jacob and Wick). They are equivalent, but the extra rotation changes the azimuths in the daughter frames [[Ref 4]]. The amplitude of [[1]] uses $\\gamma=0$ for the angles of a decay. The conventions that two programs must agree on are collected in [[32]]. The letters $(\\alpha,\\beta,\\gamma)$ stand for a general rotation. The pair $(\\varphi,\\vartheta)$ is kept for the direction of a decay product."
+  "text": "Which value is used is a convention. For a three-body final state, for example, the three Euler angles give the orientation of the final-state system: two fix the direction of one particle and the third one can be set as the azimuth of a second particle around the first [[Ref 3]]. For the angles of a single decay two conventions are common: $\\gamma=0$ (the helicity convention) and $\\gamma=-\\alpha$ (the minus-phi convention of Jacob and Wick). They are equivalent, but the extra rotation changes the azimuths in the daughter frames [[Ref 4]]. The amplitude of [[1]] uses $\\gamma=0$ for the angles of a decay. The conventions that two programs must agree on are collected in [[26]]. The letters $(\\alpha,\\beta,\\gamma)$ stand for a general rotation. The pair $(\\varphi,\\vartheta)$ is kept for the direction of a decay product."
  },
  {
   "type": "h",
@@ -241,31 +241,23 @@ export default [
     "text": "How the rotations act on states and what the third angle does to them."
    },
    {
-    "n": 18,
+    "n": 20,
     "text": "The decay angles of a vertex."
    },
    {
-    "n": 20,
-    "text": "The axes of the production and of the decay."
-   },
-   {
     "n": 21,
-    "text": "How the density matrix behaves under rotations."
-   },
-   {
-    "n": 22,
-    "text": "What fixes the remaining angle."
-   },
-   {
-    "n": 27,
     "text": "The angles of every decay, read from the momenta."
    },
    {
-    "n": 29,
+    "n": 22,
     "text": "The rotation between the spin bases of two chains."
    },
    {
-    "n": 32,
+    "n": 24,
+    "text": "The axes of the production and of the decay, how the density matrix behaves under rotations and what fixes the remaining angle."
+   },
+   {
+    "n": 26,
     "text": "The choice of the third angle as one of the conventions."
    }
   ]
