@@ -16,7 +16,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The amplitude depends on the helicity $\\lambda_0$ of the mother particle (termed $0_\\mathrm p$ for generality in this guide), on the helicities $\\lambda_1,\\dots,\\lambda_n$ of the final-state particles $1_\\mathrm p,\\dots,n_\\mathrm p$ and on their momenta. We write it as the **matrix element** $\\mathcal M_{\\lambda_1\\dots\\lambda_n;\\lambda_0}$ of these helicities ([[12]]). All helicities stand below: those of the final-state particles on the left of the semicolon and that of the mother on its right, in the same order as the momenta. It is a sum over the selected decay chains [[Ref 1]]: over the topologies $\\mathrm K$ ([[14]]) and, for each topology, over the combinations $\\alpha$ of resonances in its intermediate states. Each chain has its own amplitude $\\mathcal M^{(\\mathrm K,\\alpha)}$."
+  "text": "The amplitude depends on the helicity $\\lambda_0$ of the mother particle (termed $0_\\mathrm p$ for generality in this guide), on the helicities $\\lambda_1,\\dots,\\lambda_n$ of the final-state particles $1_\\mathrm p,\\dots,n_\\mathrm p$ and on their momenta. We write it as the **matrix element** $\\mathcal M_{\\lambda_1\\dots\\lambda_n;\\lambda_0}$ of these helicities ([[12]]). All helicities stand below: those of the final-state particles on the left of the semicolon and that of the mother on its right, in the same order as the momenta. It is a sum over the selected decay chains [[Ref 1]]: over the topologies $\\mathrm K$ ([[21]]) and, for each topology, over the combinations $\\alpha$ of resonances in its intermediate states. Each chain has its own amplitude $\\mathcal M^{(\\mathrm K,\\alpha)}$."
  },
  {
   "type": "p",
@@ -28,7 +28,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Here $\\lambda_X$ is the helicity of particle $X$ and $(\\varphi_{a^{(v)}},\\vartheta_{a^{(v)}})$ is the direction of $a^{(v)}$ in the frame of this vertex, i.e. the rest-frame of the mother particle $A^{(v)}$. The functions $D$ are Wigner matrices ([[7]]), $h$ is the **helicity coupling** of the vertex the factor $\\sqrt{(2j_{A^{(v)}}+1)/4\\pi}$ normalises the angular part ([[20]]) and the factor $\\sqrt{4\\pi/\\rho_{a^{(v)},b^{(v)}}}$ contains the density $\\rho_{a^{(v)},b^{(v)}}$ of the two-body phase-space of the two products of the vertex ([[10]]). The phase $(-1)^{j_{b^{(v)}}-\\lambda_{b^{(v)}}}$ belongs to the spectator $b^{(v)}$ ([[20]]). The helicity formalism behind these factors goes back to Jacob and Wick [[Ref 2]], see also [[Ref 3, 4]]. The isobar model of cascade decays is described in [[Ref 5]]. $R$ runs over the intermediate states of $\\mathrm K$. $G^{\\alpha}_R(s_R)$ is the **propagator** or **lineshape** of the resonance that $\\alpha$ assigns to $R$, as a function of its invariant mass squared $s_R$ ([[16]]). It is the propagator without its factor $i$. In the Bethe–Salpeter convention of card [[13]] every intermediate state of a chain also carries a factor $-i$ ([[14]]), and the factor $i$ of the propagator cancels it, so Eq. (1.1) contains no further constant factor. The spins of the intermediate states, the couplings $h$ and the lineshapes belong to the chosen combination $\\alpha$ of resonances. The sum runs over the helicities $\\lambda_R$ of all intermediate states and encloses the whole product ([[14]], [[21]])."
+  "text": "Here $\\lambda_X$ is the helicity of particle $X$ and $(\\varphi_{a^{(v)}},\\vartheta_{a^{(v)}})$ is the direction of $a^{(v)}$ in the frame of this vertex, i.e. the rest-frame of the mother particle $A^{(v)}$. The functions $D$ are Wigner matrices ([[7]]), $h$ is the **helicity coupling** of the vertex the factor $\\sqrt{(2j_{A^{(v)}}+1)/4\\pi}$ normalises the angular part ([[20]]) and the factor $\\sqrt{4\\pi/\\rho_{a^{(v)},b^{(v)}}}$ contains the density $\\rho_{a^{(v)},b^{(v)}}$ of the two-body phase-space of the two products of the vertex ([[10]]). The phase $(-1)^{j_{b^{(v)}}-\\lambda_{b^{(v)}}}$ belongs to the spectator $b^{(v)}$ ([[20]]). The helicity formalism behind these factors goes back to Jacob and Wick [[Ref 2]], see also [[Ref 3, 4]]. The isobar model of cascade decays is described in [[Ref 5]]. $R$ runs over the intermediate states of $\\mathrm K$. $G^{\\alpha}_R(s_R)$ is the **propagator** or **lineshape** of the resonance that $\\alpha$ assigns to $R$, as a function of its invariant mass squared $s_R$ ([[16]]). It is the propagator without its factor $i$. In the Bethe–Salpeter convention of card [[13]] every intermediate state of a chain also carries a factor $-i$ ([[14]]), and the factor $i$ of the propagator cancels it, so Eq. (1.1) contains no further constant factor. The spins of the intermediate states, the couplings $h$ and the lineshapes belong to the chosen combination $\\alpha$ of resonances. The sum runs over the helicities $\\lambda_R$ of all intermediate states and encloses the whole product ([[19]], [[21]])."
  },
  {
   "type": "p",
@@ -57,7 +57,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The sum over the helicity $\\lambda_R$ of an intermediate state encloses the whole product, because this helicity appears twice: in the vertex that produces the intermediate state and in the vertex in which it decays, where it is not measurable. The sum has one term for every helicity state of the intermediate state: it comes from the structure of the pole of its propagator ([[14]])."
+  "text": "The sum over the helicity $\\lambda_R$ of an intermediate state encloses the whole product, because this helicity appears twice: in the vertex that produces the intermediate state and in the vertex in which it decays, where it is not measurable. The sum has one term for every helicity state of the intermediate state: it comes from the structure of the pole of its propagator ([[19]])."
  },
  {
   "type": "p",
@@ -84,12 +84,12 @@ export default [
    [
     "$\\sum_{\\mathrm K}\\sum_\\alpha$",
     "sum over decay chains: the topologies and, for each topology, the combinations of resonances",
-    "[[14]], [[23]]"
+    "[[14]], [[21]], [[23]]"
    ],
    [
     "$A_{\\mathrm p/\\mathrm i}^{(v)}$, $a_{\\mathrm p/\\mathrm i}^{(v)}$, $b_{\\mathrm p/\\mathrm i}^{(v)}$",
     "decaying, reference and spectator particle at the vertex $(v)$",
-    "[[14]]"
+    "[[21]]"
    ],
    [
     "$\\lambda$, $j$, $D^{j*}$",
@@ -129,7 +129,7 @@ export default [
    [
     "$\\sum_{\\lambda_R}$",
     "sum over the helicity of an intermediate state",
-    "[[14]], [[21]]"
+    "[[19]], [[21]]"
    ],
    [
     "$W$",
@@ -139,7 +139,7 @@ export default [
    [
     "$\\mathrm I$, $\\mathrm K$",
     "reference topology, chain",
-    "[[14]], [[22]], [[24]]"
+    "[[14]], [[21]], [[22]], [[24]]"
    ],
    [
     "$\\mathcal M^{(\\mathrm{n.r.})}$",
@@ -176,10 +176,10 @@ export default [
  {
   "type": "ul",
   "items": [
-   "**Rescattering.** Final-state interactions between the decay products of different steps are not part of a chain. Approaches such as the Khuri–Treiman equations include them [[Ref 6]]. They change the lineshapes of the intermediate states, so that these depend on the partial wave and on the mass of the mother [[Ref 1]]. The lineshapes are not fixed by the formalism and have to be modelled ([[14]], [[27]]).",
-   "**Identical particles.** Identical final-state particles need additional care and are not covered here ([[27]]).",
-   "**The polarisation of the mother.** The amplitude describes the decay of a mother with a given helicity. How the mother is produced and how its spin is distributed is explained in [[24]].",
-   "**The normalisation.** The amplitude is not yet an intensity. How it becomes one is explained in [[25]]."
+   "Final-state interactions between the decay products of different steps (rescattering) are not part of a chain. Approaches such as the Khuri–Treiman equations include them [[Ref 6]]. They change the lineshapes of the intermediate states, so that these depend on the partial wave and on the mass of the mother [[Ref 1]]. The lineshapes are not fixed by the formalism and have to be modelled ([[14]], [[27]]).",
+   "Identical final-state particles need additional care and are not covered here ([[27]]).",
+   "The amplitude describes the decay of a mother with a given helicity, so the polarisation of the mother is left out. How the mother is produced and how its spin is distributed is explained in [[24]].",
+   "The amplitude is not yet an intensity, so the normalisation is left out. How it becomes one is explained in [[25]]."
   ]
  },
  {
@@ -205,7 +205,7 @@ export default [
    },
    {
     "n": 14,
-    "text": "The effective vertices, the sum over the chains and the sums over the internal helicities."
+    "text": "How the amplitude of a chain follows from the equation of the decay, with the direct decay and the non-resonant background next to it."
    },
    {
     "n": 16,

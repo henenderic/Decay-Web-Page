@@ -94,7 +94,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Because the axes of a rest-frame depend on the path, a rest-frame is named $R$ with the particle that is at rest in it as the index and after the chain through which it is reached: $[R_A|\\mathrm K]$. Here $A$ denotes the name of the decaying isobar. The chain $\\mathrm K$ is a topology label with its resonances ([[3]] and [[14]]). In the examples in this work, they will be denoted using Roman numerals for the topologies. Let $\\mathrm I$ be the chain with the topology $((12)3)$ (the reference-topology) and $\\mathrm{II}$ is a different chain with the topology $(1(23))$. Then $[R_{(12)}|\\mathrm I]$ is the rest-frame of the resonance $(12)_\\mathrm i$ in the reference-chain $\\mathrm I$."
+  "text": "Because the axes of a rest-frame depend on the path, a rest-frame is named $R$ with the particle that is at rest in it as the index and after the chain through which it is reached: $[R_A|\\mathrm K]$. Here $A$ denotes the name of the decaying isobar. The chain $\\mathrm K$ is a topology label with its resonances ([[3]] and [[21]]). In the examples in this work, they will be denoted using Roman numerals for the topologies. Let $\\mathrm I$ be the chain with the topology $((12)3)$ (the reference-topology) and $\\mathrm{II}$ is a different chain with the topology $(1(23))$. Then $[R_{(12)}|\\mathrm I]$ is the rest-frame of the resonance $(12)_\\mathrm i$ in the reference-chain $\\mathrm I$."
  },
  {
   "type": "table",

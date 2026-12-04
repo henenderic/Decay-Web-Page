@@ -264,7 +264,7 @@ function figure132() {
     place((cL+dx+cut)/2-12, cy, String.raw`G`)]);
 }
 
-// ------------------------------------------------------------------ figures 14.1 to 14.14 (card 14, decay chains)
+// ------------------------------------------------------------------ figures 14.1 to 14.27 (card 14, decay chains)
 /** Words and KaTeX labels that lie over a drawing of width W and height H, placed by the coordinates of the drawing. `size` is the font size of the labels in pixels (the size of the page if left out). */
 function overlay(W, H, size = null) {
   const at = (x, y, extra = '') => `left:${(x/W*100).toFixed(2)}%;top:${(y/H*100).toFixed(2)}%${size ? `;font-size:${size}px` : ''}${extra}`;
@@ -282,7 +282,7 @@ const half = (r, dy) => Math.sqrt(r*r-dy*dy);
 /** The dashed cut through a diagram, in the colour of the highlights of the sketches. */
 const cutLine = (d, x, y0, y1) => svgEl('line', { x1: f(x), y1: f(y0), x2: f(x), y2: f(y1), stroke: ACCENT, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' }, d.svg);
 
-// The look of the blobs in the figures 14.1 to 14.14 (author, 30 November): a solid outline is complete (a full kernel, a completed kernel, a dressed propagator, a full amplitude), a dashed outline
+// The look of the blobs in the figures 14.1 to 14.14 (author, 30 November): a solid outline is complete (a full kernel, a dressed kernel, a dressed propagator, a full amplitude), a dashed outline
 // is bare and a dash-dot outline is the non-resonant background. A hatched blob is an amplitude, an empty one a kernel; a double line is an isobar.
 const GAP = 18;                                                                  // the distance of two neighbouring particle lines
 const OUTLINE = { full: null, bare: '5.5 3.5', nr: '9 3 1.6 3' };
@@ -333,7 +333,7 @@ function decay(d, { ox, cy, x1, blobs, offs = [-GAP, 0, GAP], names = ['1', '2',
   const gs = blobs.map(b => ({ cx: ox+b.x, cy: cy+(b.y ?? 0), rx: b.dots ? 10 : (b.rx ?? b.r), ry: b.dots ? 10 : (b.ry ?? b.r), dots: b.dots }));
   const left = (g, y) => g.dots ? g.cx-10 : edge(g, y, -1), right = (g, y) => g.dots ? g.cx+10 : edge(g, y, 1);
   if (mother) { wire(d, ox, left(gs[0], cy), cy); d.name(ox-6, cy+5, mother, 'p', 'end'); }
-  if (isoIn) { isoLine(d, ox, left(gs[0], cy), cy, isoIn.kind); if (isoIn.label) d.name(ox+6, cy+17, isoIn.label, 'i'); }
+  if (isoIn) { isoLine(d, ox, left(gs[0], cy), cy, isoIn.kind); if (isoIn.label) d.name(ox+6, cy+17, isoIn.label, isoIn.sub ?? 'i'); }
   offs.forEach((dy, k) => {
     const y = cy+dy; let start = ins ? ox : null, fade = '';
     if (ins) d.name(ox-6, y+5, ins[k], 'p', 'end');
@@ -349,7 +349,7 @@ function decay(d, { ox, cy, x1, blobs, offs = [-GAP, 0, GAP], names = ['1', '2',
     if (!b.iso) return;
     const j = b.to ?? blobs.findIndex((n, m) => m > i && n.covers), g = gs[i];
     isoLine(d, right(g, g.cy), j < 0 ? x1 : left(gs[j], g.cy), g.cy, b.isoKind ?? 'full');
-    if (j < 0 && b.isoName) d.name(x1+6, g.cy+5, b.isoName, 'i', 'start');
+    if (j < 0 && b.isoName) d.name(x1+6, g.cy+5, b.isoName, b.isoSub ?? 'i', 'start');
   });
   blobs.forEach((b, i) => { if (!b.dots) drawBlob(d, gs[i], b); });
   return gs;
@@ -485,10 +485,10 @@ function figure147() {
   return wrap(d, o);
 }
 
-/** Figure 14.8: the completed kernels of the two-potential formula (a bare kernel plus the non-resonant amplitude in front of the decay and behind the formation) and the amplitude of the pair as the non-resonant
- *  amplitude plus a resonance between two completed kernels. */
+/** Figure 14.8: the dressed kernels of the two-potential formula (a bare kernel plus the non-resonant amplitude in front of the decay and behind the formation) and the amplitude of the pair as the non-resonant
+ *  amplitude plus a resonance between two dressed kernels. */
 function figure148() {
-  const W = 640, H = 296, d = diagram(W, H, 'Top: the completed kernel for the decay of the isobar into a pair, a solid blob with a double line entering and two lines leaving, equals the bare kernel, a dashed blob, minus i times the bare kernel followed by the hatched dash-dot amplitude of the non-resonant background. Middle: the completed kernel for the formation, the same in the other direction. Bottom: the amplitude of the pair, a hatched blob, equals the hatched dash-dot amplitude of the non-resonant background minus i times two solid blobs joined by a double line', SKETCH);
+  const W = 640, H = 296, d = diagram(W, H, 'Top: the dressed kernel for the decay of the isobar into a pair, a solid blob with a double line entering and two lines leaving, equals the bare kernel, a dashed blob, minus i times the bare kernel followed by the hatched dash-dot amplitude of the non-resonant background. Middle: the dressed kernel for the formation, the same in the other direction. Bottom: the amplitude of the pair, a hatched blob, equals the hatched dash-dot amplitude of the non-resonant background minus i times two solid blobs joined by a double line', SKETCH);
   const o = overlay(W, H, 12), dec = (blobs, after, kind = 'full') => pairItem(blobs, after, { ins: null, isoIn: { kind } }), form = (blobs, after, x1 = null) => ({ ...pairItem(blobs, after, {}, x1), right: x1 ? 50 : 24 });
   { const cy = 46, under = tex => (ox, gs) => o.place(gs[0].cx, cy+34, tex);
     flow(d, o, cy, 14, [dec([{ x: 50 }], under(L.Kdec)), { op: '=', w: 36 }, dec([{ x: 50, kind: 'bare' }], under(L.KdecB), 'bare'), { op: '-i', w: 44 },
@@ -545,10 +545,10 @@ const Q = Object.fromEntries(Object.entries({
   T0: 'T_{0_@\\to i_@j_@k_@}', K0: 'K_{0_@\\to i_@j_@k_@}', T3: 'T_{i_@j_@k_@\\to i_@j_@k_@}', TijN: 'T^{\\mathrm{n.r.}}_{i_@j_@\\to i_@j_@}', Tij: 'T_{i_@j_@\\to i_@j_@}',
   Kform: 'K_{i_@j_@\\to(ij)_\\mathrm i}', Kdec: 'K_{(ij)_\\mathrm i\\to i_@j_@}', Kformkl: 'K_{k_@l_@\\to(kl)_\\mathrm i}', G: 'G_{(ij)_\\mathrm i}',
   T04: 'T_{0_@\\to i_@j_@k_@l_@}', K04: 'K_{0_@\\to i_@j_@k_@l_@}', Kij2: 'K^{(k_@l_@)}_{i_@j_@\\to i_@j_@}', Kijk1: 'K^{(l_@)}_{i_@j_@k_@\\to i_@j_@k_@}', K4: 'K_{i_@j_@k_@l_@\\to i_@j_@k_@l_@}',
-  Kij: 'K_{i_@j_@\\to i_@j_@}', Kkl: 'K_{k_@l_@\\to k_@l_@}', K0ij: 'K_{0_@\\to(ij)_\\mathrm ik_@l_@}', K0two: 'K_{0_@\\to(ij)_\\mathrm i(kl)_\\mathrm i}', K0three: 'K_{0_@\\to(i,j,k)_\\mathrm il_@}',
+  Kij: 'K_{i_@j_@\\to i_@j_@}', Kkl: 'K_{k_@l_@\\to k_@l_@}', K0ij: 'K_{0_@\\to(ij)_\\mathrm ik_@l_@}', K0two: 'K_{0_@\\to(ij)_\\mathrm i(kl)_\\mathrm i}', K0three: 'K_{0_@\\to(ijk)_\\mathrm il_@}',
   K3: 'K_{i_@j_@k_@\\to i_@j_@k_@}', K3N: 'K^{\\mathrm{n.r.}}_{i_@j_@k_@\\to i_@j_@k_@}', T3N: 'T^{\\mathrm{n.r.}}_{i_@j_@k_@\\to i_@j_@k_@}',
-  K3formB: 'K^{\\mathrm{bare}}_{i_@j_@k_@\\to(i,j,k)_\\mathrm i}', K3decB: 'K^{\\mathrm{bare}}_{(i,j,k)_\\mathrm i\\to i_@j_@k_@}', K3form: 'K_{i_@j_@k_@\\to(i,j,k)_\\mathrm i}',
-  G3: 'G_{(i,j,k)_\\mathrm i}', G3B: 'G^{\\mathrm{bare}}_{(i,j,k)_\\mathrm i}', T3dec: 'T_{(i,j,k)_\\mathrm i\\to i_@j_@k_@}',
+  K3formB: 'K^{\\mathrm{bare}}_{i_@j_@k_@\\to(ijk)_\\mathrm i}', K3decB: 'K^{\\mathrm{bare}}_{(ijk)_\\mathrm i\\to i_@j_@k_@}', K3form: 'K_{i_@j_@k_@\\to(ijk)_\\mathrm i}',
+  G3: 'G_{(ijk)_\\mathrm i}', G3B: 'G^{\\mathrm{bare}}_{(ijk)_\\mathrm i}', T3dec: 'T_{(ijk)_\\mathrm i\\to i_@j_@k_@}',
   Kij3: 'K^{(k_@)}_{i_@j_@\\to i_@j_@}', Kik3: 'K^{(j_@)}_{i_@k_@\\to i_@k_@}', Kjk3: 'K^{(i_@)}_{j_@k_@\\to j_@k_@}'
 }).map(([k, v]) => [k, lab(v)]));
 
@@ -569,25 +569,195 @@ function figure1411() {
   return wrap(d, o);
 }
 
-/** Figure 14.12: the chain with one resonance and the sum over the helicity of its double line: the same index at both ends of the line. */
+// ------------------------------------------------------------------ figures 14.12 to 14.15 (card 14, the foldout on several resonances in one pair)
+// The labels of the lines α, β and γ of the pair (12). The sketches are time ordered from left to right, so the operators of an equation stand in the opposite order: the left end of a line carries the second
+// index of a matrix element, the right end the first.
+const RES = {
+  KformBa: String.raw`K^{\mathrm{bare}}_{1_\mathrm p2_\mathrm p\to(12)_{\mathrm i\alpha}}`, KdecBa: String.raw`K^{\mathrm{bare}}_{(12)_{\mathrm i\alpha}\to1_\mathrm p2_\mathrm p}`, KdecBg: String.raw`K^{\mathrm{bare}}_{(12)_{\mathrm i\gamma}\to1_\mathrm p2_\mathrm p}`,
+  GBa: String.raw`G^{\mathrm{bare}}_{(12)_{\mathrm i\alpha}}`, Kforma: String.raw`K_{1_\mathrm p2_\mathrm p\to(12)_{\mathrm i\alpha}}`, Kformb: String.raw`K_{1_\mathrm p2_\mathrm p\to(12)_{\mathrm i\beta}}`,
+  Kdeca: String.raw`K_{(12)_{\mathrm i\alpha}\to1_\mathrm p2_\mathrm p}`, Gab: String.raw`(G_{(12)_\mathrm i})_{\alpha\beta}`, Ggb: String.raw`(G_{(12)_\mathrm i})_{\gamma\beta}`,
+  Sag: String.raw`(\Sigma_{(12)_\mathrm i})_{\alpha\gamma}`, K0b: String.raw`K_{0_\mathrm p\to(12)_{\mathrm i\beta}3_\mathrm p}`, Tchain: String.raw`T_{(12)_\mathrm i3_\mathrm p}`
+};
+
+/** Figure 14.12: the kernel of a pair with several lines (a sum over the lines, each a bare vertex, a bare line and a bare vertex), and the dressed kernels of one line (a bare kernel with the non-resonant
+ *  amplitude of the pair behind the decay and in front of the formation), as in figure 14.8 with the index of the line. */
 function figure1412() {
-  const W = 700, H = 100, d = diagram(W, H, 'The chain with one resonance, the direct kernel, a vertex that forms the isobar, a double line and a vertex at which it decays, with a sum over the helicity of the double line, written at both of its ends', SKETCH);
-  const o = overlay(W, H, 12), cy = 38, lam = String.raw`\lambda_{(12)_\mathrm i}`;
-  flow(d, o, cy, 14, [{ op: String.raw`(-i)^2\sum_{\lambda_{(12)_\mathrm i}}`, w: 200 }, decayItem([K0(), P12(107, { iso: true }), P12(209)], 256, (ox, gs) => {
-    const a = gs[1].cx+13, b = gs[2].cx-13, y = gs[1].cy; o.place((a+b)/2, y-14, Q.G); o.place(a+18, y+14, lam); o.place(b-18, y+14, lam); })]);
+  const W = 680, H = 296, d = diagram(W, H, 'Top: the kernel of a pair, a solid blob on two lines, equals the non-resonant kernel, a blob with a dash-dot outline, minus i times the sum over the lines alpha of two blobs with a dashed outline joined by a dashed double line. Middle: the dressed kernel for the decay of the isobar alpha into the pair equals the bare kernel minus i times the bare kernel followed by the hatched dash-dot non-resonant amplitude of the pair. Bottom: the dressed kernel for the formation, the same in the other direction', SKETCH);
+  const o = overlay(W, H, 12), lineOf = { label: '(12)', sub: 'iα' };
+  const dec = (blobs, after, kind = 'full') => pairItem(blobs, after, { ins: null, isoIn: { kind, ...lineOf } }), form = (blobs, after, x1 = null) => ({ ...pairItem(blobs, after, {}, x1), right: x1 ? 50 : 24 });
+  { const cy = 46, under = tex => (ox, gs) => o.place(gs[0].cx, cy+34, tex);
+    flow(d, o, cy, 14, [pairItem([{ x: 36 }], under(L.K12)), { op: '=', w: 36 }, pairItem([{ x: 36, kind: 'nr' }], under(L.K12N)), { op: String.raw`-i\sum_\alpha`, w: 84 },
+      pairItem([{ x: 36, kind: 'bare', iso: true, isoKind: 'bare' }, { x: 36+118, kind: 'bare' }], (ox, gs) => {
+        o.place(gs[0].cx, cy+34, RES.KformBa); o.place(gs[1].cx, cy+34, RES.KdecBa); o.place((gs[0].cx+gs[1].cx)/2, cy-24, RES.GBa); })]); }
+  { const cy = 146, under = tex => (ox, gs) => o.place(gs[0].cx, cy+34, tex);
+    flow(d, o, cy, 14, [dec([{ x: 70 }], under(RES.Kdeca)), { op: '=', w: 36 }, dec([{ x: 70, kind: 'bare' }], under(RES.KdecBa), 'bare'), { op: '-i', w: 44 },
+      dec([{ x: 70, kind: 'bare' }, { x: 114, hatched: true, kind: 'nr' }], (ox, gs) => { o.place(gs[0].cx, cy-32, RES.KdecBa); o.place(gs[1].cx, cy+34, L.T12N); }, 'bare')]); }
+  { const cy = 242, under = tex => (ox, gs) => o.place(gs[0].cx, cy+34, tex), iso = (o2 = {}) => ({ iso: true, isoName: '(12)', isoSub: 'iα', ...o2 });
+    flow(d, o, cy, 14, [form([{ x: 36, ...iso() }], under(RES.Kforma), 89), { op: '=', w: 36 }, form([{ x: 36, ...iso({ kind: 'bare', isoKind: 'bare' }) }], under(RES.KformBa), 89), { op: '-i', w: 44 },
+      form([{ x: 36, hatched: true, kind: 'nr' }, { x: 80, ...iso({ kind: 'bare', isoKind: 'bare' }) }], (ox, gs) => { o.place(gs[0].cx, cy+34, L.T12N); o.place(gs[1].cx, cy-32, RES.KformBa); }, 133)]); }
   return wrap(d, o);
 }
 
-/** Figure 14.13: the kernels of a decay into four particles: the direct decay, a pair with two bachelors, a triple with one bachelor and all four lines. */
+/** Figure 14.13: the dressed propagator as a matrix in the lines (the line β becomes the line α through the loop of the pair, the line γ is summed), the loop, and the amplitude of the pair with the sum over two lines. */
 function figure1413() {
+  const W = 750, H = 330, d = diagram(W, H, 'Top: the dressed propagator with the indices alpha and beta, a solid double line, equals delta alpha beta times the bare propagator of the line alpha, a dashed double line, minus i times the sum over gamma of a solid double line gamma beta, a loop and a dashed double line alpha. The loop is a dashed blob, the bare vertex of the line gamma, and a solid blob, the dressed vertex of the line alpha, joined by two lines, the self-energy. Middle: the self-energy equals minus i times the loop. Bottom: the amplitude of the pair, a hatched blob, equals the non-resonant amplitude minus i times the sum over alpha and beta of the dressed vertex of the line beta, a solid double line, and the dressed vertex of the line alpha', SKETCH);
+  const o = overlay(W, H, 12);
+  { const cy = 44;
+    flow(d, o, cy, 14, [{ x1: 70, custom: ox => { isoLine(d, ox, ox+70, cy); o.place(ox+35, cy-20, RES.Gab); } }, { op: '=', w: 36 }, { op: String.raw`\delta_{\alpha\beta}`, w: 40 },
+      { x1: 70, custom: ox => { isoLine(d, ox, ox+70, cy, 'bare'); o.place(ox+35, cy-20, RES.GBa); } }, { op: String.raw`-i\sum_\gamma`, w: 80 },
+      pairItem([{ x: 100, kind: 'bare' }, { x: 204, iso: true, isoKind: 'bare' }], (ox, gs) => {
+        o.place(ox+42, cy-20, RES.Ggb); o.place(gs[1].cx+17+35, cy-20, RES.GBa); o.place(gs[0].cx, cy+32, RES.KdecBg); o.place(gs[1].cx, cy+32, RES.Kforma);
+        brace(d, o, gs[0].cx-17, gs[1].cx+17, cy+56, ''); o.place((gs[0].cx+gs[1].cx)/2, cy+72, RES.Sag);
+      }, { ins: null, isoIn: { kind: 'full' }, names: null }, 291)]); }
+  { const cy = 178;
+    flow(d, o, cy, 14, [{ op: `${RES.Sag}=-i`, w: 200 }, { x1: 171, custom: ox => {                       // the loop alone: two lines between a bare and a dressed vertex
+      const g0 = { cx: ox+40, cy, rx: 17, ry: 17 }, g1 = { cx: ox+154, cy, rx: 17, ry: 17 };
+      [-10, 10].forEach(dy => wire(d, edge(g0, cy+dy, 1), edge(g1, cy+dy, -1), cy+dy));
+      drawBlob(d, g0, { kind: 'bare' }); drawBlob(d, g1);
+      o.place(g0.cx, cy-34, RES.KdecBg); o.place(g1.cx, cy-34, RES.Kforma); } }]); }
+  { const cy = 272, under = tex => (ox, gs) => o.place(gs[0].cx, cy+34, tex);
+    flow(d, o, cy, 14, [{ ...pairItem([{ x: 36, hatched: true }], under(L.T12)), right: 24 }, { op: '=', w: 36 }, pairItem([{ x: 36, hatched: true, kind: 'nr' }], under(L.T12N)), { op: String.raw`-i\sum_{\alpha\beta}`, w: 100 },
+      { ...pairItem([{ x: 36, iso: true }, { x: 36+120 }], (ox, gs) => { o.place(gs[0].cx, cy+34, RES.Kformb); o.place(gs[1].cx, cy+34, RES.Kdeca); o.place((gs[0].cx+gs[1].cx)/2, cy-24, RES.Gab); }) }]); }
+  return wrap(d, o);
+}
+
+/** The static version of figure 14.14 (a fixed choice of the quantities, for a print or an export; the page shows the interactive figure 14.14 below): how the poles of the toy model of two resonances that couple to the same pair move when the off-diagonal element of the self-energy grows (foldout of card 14): the inverse bare propagators are s-m_alpha^2
+ *  and the self-energy is the constant matrix (w11 w12; w12 w22) with w22 = 4 w11, and w12 grows from 0 to its largest value sqrt(w11 w22), where the couplings of the two resonances to the pair are in the same proportion. The distance of the two resonances is fixed,
+ *  m_2^2-m_1^2 = 3 w11. The poles are computed here from s = (m1^2+m2^2-i(w11+w22))/2 +- sqrt((m1^2-m2^2-i(w11-w22))^2-4 w12^2)/2 in units of w11 and followed from step to step (a pole is the root nearest
+ *  to its previous place). Violet crosses with a dashed ring: the bare poles on the real axis; open circles: the poles without the off-diagonal elements, m_alpha^2 - i w_alphaalpha; lines: the paths of the poles of
+ *  the full matrix, drawn in short pieces from light blue to dark blue with the size of w12 and explained by a colour bar. The axes carry no values. */
+function figure1414Static() {
+  const W = 520, H = 282, d = diagram(W, H, 'The complex plane of the invariant mass squared of the pair, with the real axis to the right and the imaginary axis upwards, for two resonances with the same quantum numbers that couple to the same pair, the second resonance with a stronger coupling than the first. Two violet crosses with dashed rings on the real axis are the bare poles, and two open circles below the axis are the poles without the off-diagonal elements of the self-energy, one close to the axis and one far from it. From each circle a short curve leads away, the path of the pole of the full matrix while the off-diagonal element grows from zero to its largest value, drawn from light blue to dark blue with the size of the element. The pole of the weaker resonance moves toward the real axis and the pole of the stronger resonance moves away from it, and both move toward each other in the real direction', SKETCH);
+  const o = overlay(W, H, 12), u = 28, y0 = 44, cx = 260, w11 = 1, w22 = 4, dist = 3;                // u pixels for the unit w11; dist = (m_2^2-m_1^2)/w11
+  const csqrt = (x, y) => { const r = Math.hypot(x, y), re = Math.sqrt((r+x)/2), im = Math.sqrt(Math.max(0, (r-x)/2)); return [re, y < 0 ? -im : im]; };
+  const roots = w12 => {                                                                            // the poles measured from the middle of the two lines
+    const xr = -dist, xi = -(w11-w22), [sr, si] = csqrt(xr*xr-xi*xi-4*w12*w12, 2*xr*xi);               // (m_1^2-m_2^2-i(w11-w22))^2-4 w12^2
+    return [-1, 1].map(sg => [sg*sr/2, -(w11+w22)/2+sg*si/2]);
+  };
+  const path = (() => {                                                                             // the poles for w12 from 0 to sqrt(w11 w22), followed by continuity
+    const out = [[[-dist/2, -w11]], [[dist/2, -w22]]], n = 60, dd = (p, q) => Math.hypot(p[0]-q[0], p[1]-q[1]);
+    for (let k = 1; k <= n; k++) {
+      const r = roots(k/n*Math.sqrt(w11*w22)), first = dd(r[0], out[0][k-1])+dd(r[1], out[1][k-1]) <= dd(r[1], out[0][k-1])+dd(r[0], out[1][k-1]);
+      out[0].push(first ? r[0] : r[1]); out[1].push(first ? r[1] : r[0]);
+    }
+    return out;
+  })();
+  const ring = (x, y) => svgEl('circle', { cx: f(x), cy: f(y), r: 8, fill: 'none', stroke: BARE, 'stroke-width': 1.5, 'stroke-dasharray': OUTLINE.bare }, d.svg);
+  const cross = (x, y, color) => { for (const sgn of [1, -1]) svgEl('line', { x1: f(x-5), y1: f(y-5*sgn), x2: f(x+5), y2: f(y+5*sgn), stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, d.svg); };
+  const open = (x, y) => svgEl('circle', { cx: f(x), cy: f(y), r: 5.5, fill: '#fff', stroke: INK, 'stroke-width': 1.6 }, d.svg);
+  d.line({ x: cx-170, y: y0 }, { x: cx+170, y: y0 }, 'always'); d.line({ x: cx, y: y0+158 }, { x: cx, y: y0-34 }, 'always');
+  o.tex(cx+168, y0-16, String.raw`\mathrm{Re}\,s_{12}`, 'right'); o.tex(cx+8, y0-30, String.raw`\mathrm{Im}\,s_{12}`, 'left');
+  [-1, 1].forEach(sg => { ring(cx+sg*dist/2*u, y0); cross(cx+sg*dist/2*u, y0, BARE); });
+  const ramp = [[158, 202, 225], [66, 146, 198], [8, 48, 107]];                                      // light blue to dark blue, a sequential scale whose lightness falls steadily (safe for colour-blind viewers)
+  const colourAt = t => { const x = t*(ramp.length-1), k = Math.min(ramp.length-2, Math.floor(x)), a = ramp[k], b = ramp[k+1]; return `rgb(${a.map((v, i) => Math.round(v+(b[i]-v)*(x-k))).join(',')})`; };
+  path.forEach(pts => pts.slice(1).forEach((q, k) => svgEl('line', { x1: f(cx+pts[k][0]*u), y1: f(y0-pts[k][1]*u), x2: f(cx+q[0]*u), y2: f(y0-q[1]*u), stroke: colourAt((k+.5)/(pts.length-1)), 'stroke-width': 3, 'stroke-linecap': 'round' }, d.svg)));
+  path.forEach(pts => open(cx+pts[0][0]*u, y0-pts[0][1]*u));
+  const ly = 232; ring(24, ly); cross(24, ly, BARE); o.word(40, ly, 'bare poles', 'left'); open(150, ly); o.word(164, ly, 'without the off-diagonal elements', 'left');
+  const defs = d.svg.querySelector('defs'), gid = `ramp${Math.random().toString(36).slice(2, 7)}`, grad = svgEl('linearGradient', { id: gid, x1: 0, y1: 0, x2: 1, y2: 0 }, defs);       // the colour bar of the legend
+  [0, .5, 1].forEach(t => svgEl('stop', { offset: t, 'stop-color': colourAt(t) }, grad));
+  svgEl('rect', { x: 112, y: 252, width: 170, height: 9, rx: 2, fill: `url(#${gid})` }, d.svg);
+  o.word(24, 257, 'full matrix', 'left'); o.tex(112, 272, String.raw`w_{12}=0`, 'left'); o.tex(282, 272, String.raw`w_{12}=2w_{11}`, 'right');
+  return wrap(d, o);
+}
+
+/** Figure 14.14 (interactive): the poles of the toy model of two resonances that couple to the same pair, with a slider for each quantity (foldout of card 14). The inverse bare propagators are s-m_alpha^2 and the
+ *  self-energy is the constant symmetric matrix (w11 w12; w12 w22); the sliders set the distance m_2^2-m_1^2, w11, w22 and w12, whose range runs from 0 to its largest value sqrt(w11 w22). The poles are computed here from
+ *  s = (m1^2+m2^2-i(w11+w22))/2 +- sqrt((m1^2-m2^2-i(w11-w22))^2-4 w12^2)/2 in units of w11 and followed from step to step along w12 (a pole is the root nearest to its previous place).
+ *  Violet crosses with a dashed ring: the bare poles on the real axis; open circles: the poles without the off-diagonal element, m_alpha^2 - i w_alphaalpha; dots: the poles of the full matrix; curves: their paths for w12
+ *  from 0 to its largest value, from light blue to dark blue with the size of w12 and bright up to the current value. No values are shown. */
+function figure1414() {
+  const W = 520, H = 336, d = diagram(W, H, 'The complex plane of the invariant mass squared of the pair, with the real axis to the right and the imaginary axis upwards, for two resonances with the same quantum numbers that couple to the same pair. Two violet crosses with dashed rings on the real axis are the bare poles. Two open circles below the axis are the poles without the off-diagonal element of the self-energy. Two dots are the poles of the full matrix, and a curve from each circle to its end shows the path of the dot while the off-diagonal element grows from zero to its largest value, from light blue to dark blue. Four sliders below the drawing set the distance of the two resonances, the two diagonal elements and the off-diagonal element', SKETCH);
+  const o = overlay(W, H, 12), u = 22, y0 = 36, cx = 260, N = 60;                                    // u pixels for the unit of the figure
+  const state = { dist: 3, w11: 1, w22: 4, t: 1 }, DEFAULT = { ...state };                           // dist = (m_2^2-m_1^2), w11, w22 in the unit of the figure; t = w12 as a fraction of sqrt(w11 w22)
+  const csqrt = (x, y) => { const r = Math.hypot(x, y), re = Math.sqrt((r+x)/2), im = Math.sqrt(Math.max(0, (r-x)/2)); return [re, y < 0 ? -im : im]; };
+  const roots = (dist, w11, w22, w12) => {                                                             // the two poles measured from the middle of the bare poles
+    const xr = -dist, xi = -(w11-w22), [sr, si] = csqrt(xr*xr-xi*xi-4*w12*w12, 2*xr*xi);               // (m_1^2-m_2^2-i(w11-w22))^2-4 w12^2
+    return [-1, 1].map(sg => [sg*sr/2, -(w11+w22)/2+sg*si/2]);
+  };
+  const nearest = (r, p) => (Math.hypot(r[0][0]-p[0][0], r[0][1]-p[0][1])+Math.hypot(r[1][0]-p[1][0], r[1][1]-p[1][1]) <= Math.hypot(r[1][0]-p[0][0], r[1][1]-p[0][1])+Math.hypot(r[0][0]-p[1][0], r[0][1]-p[1][1])) ? r : [r[1], r[0]];
+  const pathOf = (dist, w11, w22) => {                                                                // the poles for w12 = k/N sqrt(w11 w22), followed by continuity: [pole][k] = [re, im]
+    const top = Math.sqrt(w11*w22), out = [[[-dist/2, -w11]], [[dist/2, -w22]]];
+    for (let k = 1; k <= N; k++) { const r = nearest(roots(dist, w11, w22, k/N*top), [out[0][k-1], out[1][k-1]]); out[0].push(r[0]); out[1].push(r[1]); }
+    return out;
+  };
+  const ramp = [[158, 202, 225], [66, 146, 198], [8, 48, 107]];                                      // light blue to dark blue, a sequential scale whose lightness falls steadily (safe for colour-blind viewers)
+  const colourAt = t => { const x = t*(ramp.length-1), k = Math.min(ramp.length-2, Math.floor(x)), a = ramp[k], b = ramp[k+1]; return `rgb(${a.map((v, i) => Math.round(v+(b[i]-v)*(x-k))).join(',')})`; };
+  const set = (el, attrs) => { for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, typeof v === 'number' ? f(v) : v); };
+  d.line({ x: cx-170, y: y0 }, { x: cx+170, y: y0 }, 'always'); d.line({ x: cx, y: y0+172 }, { x: cx, y: y0-34 }, 'always');
+  o.tex(cx+168, y0-16, String.raw`\mathrm{Re}\,s_{12}`, 'right'); o.tex(cx+8, y0-30, String.raw`\mathrm{Im}\,s_{12}`, 'left');
+  const mark = (stroke, width) => svgEl('line', { stroke, 'stroke-width': width, 'stroke-linecap': 'round' }, d.svg);
+  const crossAt = (els, x, y, r = 5) => { set(els[0], { x1: x-r, y1: y-r, x2: x+r, y2: y+r }); set(els[1], { x1: x-r, y1: y+r, x2: x+r, y2: y-r }); };
+  const rings = [0, 1].map(() => svgEl('circle', { r: 8, fill: 'none', stroke: BARE, 'stroke-width': 1.5, 'stroke-dasharray': OUTLINE.bare }, d.svg));
+  const bareX = [0, 1].map(() => [mark(BARE, 2.2), mark(BARE, 2.2)]);
+  const seg = [0, 1].map(() => Array.from({ length: N }, (_, k) => svgEl('line', { stroke: colourAt((k+.5)/N), 'stroke-width': 3, 'stroke-linecap': 'round' }, d.svg)));
+  const circles = [0, 1].map(() => svgEl('circle', { r: 5.5, fill: '#fff', stroke: INK, 'stroke-width': 1.6 }, d.svg));
+  const dots = [0, 1].map(() => svgEl('circle', { r: 4.6, fill: INK, stroke: '#fff', 'stroke-width': 1.4 }, d.svg));
+  const draw = () => {
+    const { dist, w11, w22, t } = state, top = Math.sqrt(w11*w22), path = pathOf(dist, w11, w22), kNow = Math.round(t*N);
+    const px = re => cx+re*u, py = im => y0-im*u, now = nearest(roots(dist, w11, w22, t*top), [path[0][kNow], path[1][kNow]]);
+    [-1, 1].forEach((sg, i) => { set(rings[i], { cx: cx+sg*dist/2*u, cy: y0 }); crossAt(bareX[i], cx+sg*dist/2*u, y0); });
+    set(circles[0], { cx: px(-dist/2), cy: py(-w11) }); set(circles[1], { cx: px(dist/2), cy: py(-w22) });
+    path.forEach((p, i) => seg[i].forEach((ln, k) => set(ln, { x1: px(p[k][0]), y1: py(p[k][1]), x2: px(p[k+1][0]), y2: py(p[k+1][1]), opacity: k < kNow ? 1 : .22 })));
+    now.forEach(([re, im], i) => set(dots[i], { cx: px(re), cy: py(im) }));
+  };
+  const ly = [232, 252, 272], by = 314;                                                              // the legend: one item to a row, so that nothing overlaps when the figure is narrow
+  svgEl('circle', { cx: 24, cy: ly[0], r: 8, fill: 'none', stroke: BARE, 'stroke-width': 1.5, 'stroke-dasharray': OUTLINE.bare }, d.svg); crossAt([mark(BARE, 2.2), mark(BARE, 2.2)], 24, ly[0]);
+  o.word(40, ly[0], 'bare poles', 'left');
+  svgEl('circle', { cx: 24, cy: ly[1], r: 5.5, fill: '#fff', stroke: INK, 'stroke-width': 1.6 }, d.svg); o.word(40, ly[1], 'without the off-diagonal element', 'left');
+  svgEl('circle', { cx: 24, cy: ly[2], r: 4.6, fill: INK, stroke: '#fff', 'stroke-width': 1.4 }, d.svg); o.word(40, ly[2], 'full matrix', 'left');
+  const defs = d.svg.querySelector('defs'), gid = `ramp${Math.random().toString(36).slice(2, 7)}`, grad = svgEl('linearGradient', { id: gid, x1: 0, y1: 0, x2: 1, y2: 0 }, defs);
+  [0, .5, 1].forEach(t => svgEl('stop', { offset: t, 'stop-color': colourAt(t) }, grad));
+  o.word(24, by-22, 'path of the dot', 'left');
+  svgEl('rect', { x: 130, y: by-4.5, width: 170, height: 9, rx: 2, fill: `url(#${gid})` }, d.svg);
+  o.tex(122, by, String.raw`w_{12}=0`, 'right'); o.tex(308, by, String.raw`w_{12}=\sqrt{w_{11}w_{22}}`, 'left');
+  if (!document.getElementById('faq-poles-style')) document.head.append(h('style', { id: 'faq-poles-style', text:
+    '.faq-poles-controls{display:grid;grid-template-columns:6.5em 1fr;gap:9px 14px;align-items:center;margin:6px auto 0}' +
+    '.faq-poles-controls input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:#d5dde1;outline-offset:4px}' +
+    '.faq-poles-controls input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#33434B;border:2px solid #fff;box-shadow:0 0 0 1px #33434B}' +
+    '.faq-poles-controls input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#33434B;border:2px solid #fff;box-shadow:0 0 0 1px #33434B}' +
+    '.faq-poles-controls button{grid-column:1/-1;justify-self:end;font-size:.9em;padding:2px 12px}' }));
+  const controls = h('div', { class: 'faq-poles-controls' }), inputs = {};
+  const slider = (key, tex, label, min, max, step, background = null) => {
+    const input = h('input', { type: 'range', min, max, step, 'aria-label': label, ...(background ? { style: `background:${background}` } : {}) });
+    input.value = state[key]; input.addEventListener('input', () => { state[key] = +input.value; draw(); }); inputs[key] = input;
+    controls.append(h('span', {}, texNode(tex)), input);
+  };
+  slider('dist', String.raw`m_2^2-m_1^2`, 'distance of the two resonances', 0, 8, .05);
+  slider('w11', 'w_{11}', 'diagonal element of the first resonance', .2, 2, .05);
+  slider('w22', 'w_{22}', 'diagonal element of the second resonance', .2, 5, .05);
+  slider('t', 'w_{12}', 'off-diagonal element, from zero to its largest value', 0, 1, .005, `linear-gradient(to right, ${colourAt(0)}, ${colourAt(.5)}, ${colourAt(1)})`);
+  controls.append(h('button', { type: 'button', text: 'reset', onclick: () => { Object.assign(state, DEFAULT); for (const k in inputs) inputs[k].value = state[k]; draw(); } }));
+  draw();
+  return h('div', { style: 'width:100%;max-width:560px' }, [wrap(d, o), controls]);                   // the body of a figure is a flex row: without the width the figure shrinks to its content
+}
+
+/** Figure 14.15: the chain of a pair with several lines: the effective production kernel of the line β, the dressed propagator (α, β) and the vertex at which the line α decays, summed over both lines;
+ *  the particle 3 runs through. */
+function figure1415() {
+  const W = 640, H = 104, d = diagram(W, H, 'The amplitude of the chain with a hatched blob, the mother entering and three lines leaving, equals minus i times the sum over alpha and beta of a blob with the mother entering and an isobar and the particle 3 leaving, the effective production kernel of the line beta, followed by a solid double line, the dressed propagator, and a blob at which the isobar alpha decays into the particles 1 and 2, while the particle 3 runs through', SKETCH);
+  const o = overlay(W, H, 12), cy = 44;
+  flow(d, o, cy, 14, [decayItem([K0({ hatched: true })], 114, ox => o.place(ox+54, cy+42, RES.Tchain)), { op: '=', w: 36 }, { op: String.raw`-i\sum_{\alpha\beta}`, w: 100 },
+    { x1: 235, right: 50, custom: ox => {
+      const g0 = { cx: ox+54, cy, rx: 24, ry: 24 }, yi = cy-12, y3 = cy+14, g1 = { cx: ox+170, cy: yi, rx: 13, ry: 13 }, x1 = ox+235;
+      wire(d, ox, edge(g0, cy, -1), cy); d.name(ox-6, cy+5, '0', 'p', 'end');
+      isoLine(d, edge(g0, yi, 1), g1.cx-13, yi);
+      [[yi-9, '1'], [yi+9, '2']].forEach(([y, nm]) => { wire(d, edge(g1, y, 1), x1, y); d.name(x1+6, y+5, nm, 'p', 'start'); });
+      wire(d, edge(g0, y3, 1), x1, y3); d.name(x1+6, y3+5, '3', 'p', 'start');
+      drawBlob(d, g0); drawBlob(d, g1);
+      o.place(g0.cx, cy+42, RES.K0b); o.place((edge(g0, yi, 1)+g1.cx-13)/2, yi-16, RES.Gab); o.place(g1.cx, cy+34, RES.Kdeca); } }]);
+  return wrap(d, o);
+}
+
+/** Figure 14.16: the kernels of a decay into four particles: the direct decay, a pair with two bachelors, a triple with one bachelor and all four lines. */
+function figure1416() {
   const W = 800, H = 130, d = diagram(W, H, 'The kernels of a decay into four particles as empty blobs: the kernel of the direct decay with the mother entering and four lines leaving, the kernel of a pair with two lines running past, the kernel of three lines with one line running past and the kernel of all four lines', SKETCH);
   const o = overlay(W, H, 12), cy = 56, lab = tex => (ox, gs) => o.place(gs[0].cx, cy+52, tex);
   flow(d, o, cy, 14, [item4([B4.K(65)], 130, lab(Q.K04), { right: 40 }), item4([B4.pair(0, 65)], 130, lab(Q.Kij2), { in: true, right: 40 }), item4([B4.triple(65)], 130, lab(Q.Kijk1), { in: true, right: 40 }), item4([B4.K(65)], 130, lab(Q.K4), { in: true })]);
   return wrap(d, o);
 }
 
-/** Figure 14.14: two pairs without a common line give the same diagram in either order (top); the equation adds the product of the two kernels once for every pair of pairs (bottom). */
-function figure1414() {
+/** Figure 14.17: two pairs without a common line give the same diagram in either order (top); the equation adds the product of the two kernels once for every pair of pairs (bottom). */
+function figure1417() {
   const W = 740, H = 262, d = diagram(W, H, 'Top: the kernel of the direct decay followed by the kernel of the pair i j and then the kernel of the pair k l equals the kernel of the direct decay followed by the kernel of the pair k l and then the kernel of the pair i j, each with a factor minus i squared. Bottom: plus a hatched earlier part followed by both kernels side by side, added once for every pair of pairs', SKETCH);
   const o = overlay(W, H, 12);
   { const cy = 62;
@@ -599,8 +769,8 @@ function figure1414() {
   return wrap(d, o);
 }
 
-/** Figure 14.15: the terms of a pair with two bachelors: the amplitude of the pair equals its non-resonant background plus the chain with one resonance. */
-function figure1415() {
+/** Figure 14.18: the terms of a pair with two bachelors: the amplitude of the pair equals its non-resonant background plus the chain with one resonance. */
+function figure1418() {
   const W = 740, H = 262, d = diagram(W, H, 'Top: minus i times the direct kernel followed by the hatched amplitude of the pair i j, two lines running past, equals minus i times the direct kernel followed by the hatched non-resonant amplitude. Bottom: plus minus i squared times the direct kernel, the vertex that forms the isobar, a double line and the vertex at which it decays', SKETCH);
   const o = overlay(W, H, 12), p0 = (o2 = {}) => B4.pair(0, 125, o2), up = tex => (ox, gs) => o.place(gs[1].cx, gs[1].cy-13-12, tex);
   { const cy = 60;
@@ -624,8 +794,8 @@ function outBlob(d, ox, cy, { r, bx, x1, outs, kind = 'full', hatched = false, m
   return g;
 }
 
-/** Figure 14.16: the effective production kernels of one pair and of two pairs: the direct kernel followed by the vertices that form the isobars, drawn as a single blob with the isobars leaving it. */
-function figure1416() {
+/** Figure 14.19: the effective production kernels of one pair and of two pairs: the direct kernel followed by the vertices that form the isobars, drawn as a single blob with the isobars leaving it. */
+function figure1419() {
   const W = 700, H = 232, d = diagram(W, H, 'Top: a blob with the mother entering and an isobar and two particles leaving, the effective production kernel, equals minus i times the direct kernel followed by the vertex that forms the isobar. Bottom: a blob with two isobars leaving equals minus i squared times the direct kernel followed by two vertices that form the isobars', SKETCH);
   const o = overlay(W, H, 12), out = (cy, outs, tex) => ({ x1: 130, right: 50, custom: ox => { outBlob(d, ox, cy, { r: 34, bx: 62, x1: 130, outs }); o.place(ox+62, cy+52, tex); } });
   { const cy = 56;
@@ -637,8 +807,8 @@ function figure1416() {
   return wrap(d, o);
 }
 
-/** Figure 14.18: the kernel of three lines as the non-resonant background plus a resonance (a bare vertex, a bare line, a bare vertex), and the amplitude of the non-resonant kernel alone. */
-function figure1418() {
+/** Figure 14.21: the kernel of three lines as the non-resonant background plus a resonance (a bare vertex, a bare line, a bare vertex), and the amplitude of the non-resonant kernel alone. */
+function figure1421() {
   const W = 700, H = 214, d = diagram(W, H, 'Top: the kernel of three lines, a solid blob, equals a blob with a coloured dash-dot outline for the non-resonant background, minus i times two blobs with a dashed outline joined by a dashed double line for the resonance of the three-body isobar. Bottom: the hatched non-resonant amplitude of the three lines equals the non-resonant kernel minus i times the non-resonant kernel followed by the non-resonant amplitude', SKETCH);
   const o = overlay(W, H, 12), c3 = (x, o2 = {}) => ({ x, r: 24, covers: [0, 1, 2], ...o2 }), u = (cy, tex) => (ox, gs) => o.place(gs[0].cx, cy+44, tex);
   { const cy = 56;
@@ -650,44 +820,44 @@ function figure1418() {
   return wrap(d, o);
 }
 
-/** Figure 14.17: the equation of the decay of a three-body isobar, with the isobar as mother: the same sketches as figure 14.2, with a double line entering. */
-const figure1417 = () => termsFigure('The equation for the decay amplitude of the three-body isobar as sketches: the hatched amplitude with a double line entering equals the bare direct kernel plus, for each of the three pair kernels and for the non-resonant kernel of the three lines, a hatched earlier part followed by that kernel, with a factor minus i', {
+/** Figure 14.20: the equation of the decay of a three-body isobar, with the isobar as mother: the same sketches as figure 14.2, with a double line entering. */
+const figure1420 = () => termsFigure('The equation for the decay amplitude of the three-body isobar as sketches: the hatched amplitude with a double line entering equals the bare direct kernel plus, for each of the three pair kernels and for the non-resonant kernel of the three lines, a hatched earlier part followed by that kernel, with a factor minus i', {
   first: { x: 54, r: 24, hatched: true }, last: (k, x) => ({ ...STAGES[k](x), ...(k === '123' ? { kind: 'nr' } : {}) }), labels: { 12: Q.Kij3, 13: Q.Kik3, 23: Q.Kjk3, 123: Q.K3N },
-  names: N3, inLine: { isoIn: { kind: 'full', label: '(i,j,k)' }, mother: null }, head: { tex: Q.T3dec }, direct: { tex: Q.K3decB, kind: 'bare' } });
+  names: N3, inLine: { isoIn: { kind: 'full', label: '(ijk)' }, mother: null }, head: { tex: Q.T3dec }, direct: { tex: Q.K3decB, kind: 'bare' } });
 
-/** Figure 14.19: the dressed propagator of the three-body isobar: the loop is the decay amplitude of the isobar followed by the bare vertex that forms it. */
-function figure1419() {
+/** Figure 14.22: the dressed propagator of the three-body isobar: the loop is the decay amplitude of the isobar followed by the bare vertex that forms it. */
+function figure1422() {
   const W = 700, H = 150, d = diagram(W, H, 'A solid double line, the dressed propagator of the three-body isobar, equals a dashed double line, the bare propagator, minus i times a dashed double line followed by a loop and a solid double line. The loop is the hatched decay amplitude of the isobar, three lines, and a dashed blob that forms the isobar again, the self-energy', SKETCH);
   const o = overlay(W, H, 12), cy = 58, c3 = (x, o2 = {}) => ({ x, r: 24, covers: [0, 1, 2], ...o2 });
   flow(d, o, cy, 14, [{ custom: ox => { isoLine(d, ox, ox+78, cy); o.place(ox+39, cy-20, Q.G3); }, x1: 78 }, { op: '=', w: 36 }, { custom: ox => { isoLine(d, ox, ox+78, cy, 'bare'); o.place(ox+39, cy-20, Q.G3B); }, x1: 78 }, { op: '-i', w: 44 },
     decayItem([c3(60, { hatched: true }), c3(60+24+64+24, { kind: 'bare', iso: true })], 60+24+64+24+24+70, (ox, gs) => {
-      o.place(gs[0].cx, cy-40, Q.T3dec); o.place(gs[1].cx, cy-40, Q.K3formB); brace(d, o, gs[0].cx-24, gs[1].cx+24, cy+34, ''); o.place((gs[0].cx+gs[1].cx)/2, cy+52, String.raw`\Sigma_{(i,j,k)_\mathrm i}`);
+      o.place(gs[0].cx, cy-40, Q.T3dec); o.place(gs[1].cx, cy-40, Q.K3formB); brace(d, o, gs[0].cx-24, gs[1].cx+24, cy+34, ''); o.place((gs[0].cx+gs[1].cx)/2, cy+52, String.raw`\Sigma_{(ijk)_\mathrm i}`);
     }, { mother: null, isoIn: { kind: 'bare' }, names: null })]);
   return wrap(d, o);
 }
 
-/** Figure 14.20: the completed formation kernel of the three-body isobar (a bare kernel with the non-resonant amplitude of the three lines in front of it) and the effective production kernel of the isobar. */
-function figure1420() {
-  const W = 780, H = 238, d = diagram(W, H, 'Top: the completed kernel that forms the three-body isobar, a solid blob with three lines entering and a double line leaving, equals the bare kernel, a dashed blob, minus i times the hatched non-resonant amplitude of the three lines followed by the bare kernel. Bottom: a blob with the mother entering and an isobar and one particle leaving, the effective production kernel, equals minus i times the direct kernel followed by the completed kernel that forms the isobar', SKETCH);
-  const o = overlay(W, H, 12), c3 = (x, o2 = {}) => ({ x, r: 24, covers: [0, 1, 2], ...o2 }), iso = (o2 = {}) => ({ iso: true, isoName: '(i,j,k)', ...o2 });
+/** Figure 14.23: the dressed formation kernel of the three-body isobar (a bare kernel with the non-resonant amplitude of the three lines in front of it) and the effective production kernel of the isobar. */
+function figure1423() {
+  const W = 780, H = 238, d = diagram(W, H, 'Top: the dressed kernel that forms the three-body isobar, a solid blob with three lines entering and a double line leaving, equals the bare kernel, a dashed blob, minus i times the hatched non-resonant amplitude of the three lines followed by the bare kernel. Bottom: a blob with the mother entering and an isobar and one particle leaving, the effective production kernel, equals minus i times the direct kernel followed by the dressed kernel that forms the isobar', SKETCH);
+  const o = overlay(W, H, 12), c3 = (x, o2 = {}) => ({ x, r: 24, covers: [0, 1, 2], ...o2 }), iso = (o2 = {}) => ({ iso: true, isoName: '(ijk)', ...o2 });
   { const cy = 56, u = tex => (ox, gs) => o.place(gs[0].cx, cy+44, tex);
     flow(d, o, cy, 14, [item3([c3(40, iso())], 104, u(Q.K3form), { in: true, right: 60 }), { op: '=', w: 36 }, item3([c3(40, iso({ kind: 'bare', isoKind: 'bare' }))], 104, u(Q.K3formB), { in: true, right: 60 }), { op: '-i', w: 44 },
       item3([c3(40, { kind: 'nr', hatched: true }), c3(138, iso({ kind: 'bare', isoKind: 'bare' }))], 202, (ox, gs) => { o.place(gs[0].cx, cy+44, Q.T3N); o.place(gs[1].cx, cy+44, Q.K3formB); }, { in: true, right: 60 })]); }
   { const cy = 162;
-    flow(d, o, cy, 14, [{ x1: 130, right: 60, custom: ox => { outBlob(d, ox, cy, { r: 34, bx: 62, x1: 130, outs: [{ y: -9, iso: '(i,j,k)' }, { y: 27, name: 'l' }] }); o.place(ox+62, cy+52, Q.K0three); } },
-      { op: '=', w: 36 }, { op: '-i', w: 44 }, item4([B4.K(), B4.triple(136, { iso: true, isoName: '(i,j,k)' })], 210, (ox, gs) => o.place(gs[1].cx, gs[1].cy-24-12, Q.K3form), { right: 60 })]); }
+    flow(d, o, cy, 14, [{ x1: 130, right: 60, custom: ox => { outBlob(d, ox, cy, { r: 34, bx: 62, x1: 130, outs: [{ y: -9, iso: '(ijk)' }, { y: 27, name: 'l' }] }); o.place(ox+62, cy+52, Q.K0three); } },
+      { op: '=', w: 36 }, { op: '-i', w: 44 }, item4([B4.K(), B4.triple(136, { iso: true, isoName: '(ijk)' })], 210, (ox, gs) => o.place(gs[1].cx, gs[1].cy-24-12, Q.K3form), { right: 60 })]); }
   return wrap(d, o);
 }
 
-/** Figure 14.21: the decay amplitude of the three-body isobar (a hatched blob with a double line entering): the direct decay, the decays through a pair, the non-resonant background and the rest. */
-function figure1421() {
+/** Figure 14.24: the decay amplitude of the three-body isobar (a hatched blob with a double line entering): the direct decay, the decays through a pair, the non-resonant background and the rest. */
+function figure1424() {
   const W = 720, H = 424, d = diagram(W, H, 'The decay amplitude of the three-body isobar, a hatched blob with a double line entering and three lines leaving, equals the bare direct kernel; plus minus i squared times the direct kernel, the vertex that forms a pair isobar, a double line and the vertex at which it decays; plus minus i times the direct kernel followed by the non-resonant amplitude of a pair; plus minus i times the direct kernel followed by the non-resonant amplitude of the three lines; and rescattering', SKETCH);
-  const o = overlay(W, H, 12), x3 = (blobs, x1, after) => decayItem(blobs, x1, after, { mother: null, isoIn: { kind: 'full', label: '(i,j,k)' }, names: N3 }), bare = { x: 60, r: 24, kind: 'bare', covers: [0, 1, 2] };
+  const o = overlay(W, H, 12), x3 = (blobs, x1, after, label = '(ijk)') => decayItem(blobs, x1, after, { mother: null, isoIn: { kind: 'full', label }, names: N3 }), bare = { x: 60, r: 24, kind: 'bare', covers: [0, 1, 2] };
   { const cy = 52;
     flow(d, o, cy, 14, [x3([{ x: 60, r: 24, hatched: true, covers: [0, 1, 2] }], 120, ox => o.place(ox+60, cy+40, Q.T3dec)), { op: '=', w: 36 }, x3([bare], 120, ox => o.place(ox+60, cy+40, Q.K3decB))]); }
   { const cy = 150;
     flow(d, o, cy, 14, [{ op: String.raw`(-i)^2\sum_{(ij)k}`, w: 150 }, x3([bare, P12(113, { iso: true }), P12(199)], 246, (ox, gs) => {
-      o.place(gs[1].cx, gs[1].cy-13-12, Q.Kform); o.place(gs[2].cx, gs[2].cy-13-12, Q.Kdec); o.place((gs[1].cx+gs[2].cx)/2, gs[1].cy-14, Q.G); })]); }
+      o.place(gs[1].cx, gs[1].cy-13-12, Q.Kform); o.place(gs[2].cx, gs[2].cy-13-12, Q.Kdec); o.place((gs[1].cx+gs[2].cx)/2, gs[1].cy-14, Q.G); }, '((ij)k)')]); }
   { const cy = 250;
     flow(d, o, cy, 14, [{ op: String.raw`-i\sum_{(ij)k}`, w: 130 }, x3([bare, P12(113, { hatched: true, kind: 'nr' })], 160, (ox, gs) => o.place(gs[1].cx, gs[1].cy-13-12, Q.TijN))]); }
   { const cy = 352;
@@ -695,9 +865,9 @@ function figure1421() {
   return wrap(d, o);
 }
 
-/** Figure 14.22: the amplitude of the decay into four particles in first approximation: the direct decay, the single resonant chains (a pair, a three-body isobar that decays directly) and the double resonant chains
+/** Figure 14.25: the amplitude of the decay into four particles in first approximation: the direct decay, the single resonant chains (a pair, a three-body isobar that decays directly) and the double resonant chains
  *  (two pairs, a three-body isobar that decays through a pair). The effective production kernels are drawn out as the vertices that form the isobars. */
-function figure1422() {
+function figure1425() {
   const W = 780, H = 626, d = diagram(W, H, 'The amplitude of the decay into four particles in first approximation as a sum of sketches: the direct kernel; the single resonant chains with a pair isobar and with a three-body isobar that decays directly; and the double resonant chains with two pair isobars and with a three-body isobar that decays through a pair isobar. The remaining terms are the non-resonant background and rescattering', SKETCH);
   const o = overlay(W, H, 12), cys = [56, 180, 306, 430, 556], up = (g, tex) => o.place(g.cx, g.cy-g.ry-12, tex);
   flow(d, o, cys[0], 14, [item4([B4.K(62, { hatched: true })], 132, ox => o.place(ox+62, cys[0]+52, Q.T04)), { op: '=', w: 36 }, item4([B4.K()], 132, ox => o.place(ox+62, cys[0]+52, Q.K04))]);
@@ -712,9 +882,9 @@ function figure1422() {
 /** A vertex: a small dot where a line splits (figures 14.3 to 14.5). */
 const dotAt = (d, x, y) => svgEl('circle', { cx: f(x), cy: f(y), r: 3.6, fill: GUIDE }, d.svg);
 
-/** Figure 14.23: the four kinds of first decay of the mother in a decay into four particles (rows): into the four particles, into a pair isobar and two particles, into a three-body isobar and one
+/** Figure 14.26: the four kinds of first decay of the mother in a decay into four particles (rows): into the four particles, into a pair isobar and two particles, into a three-body isobar and one
  *  particle (the decay of the isobar is a hatched area, a complete amplitude of its own) and into two pair isobars. An empty circle is the kernel of the first decay. */
-function figure1423() {
+function figure1426() {
   const W = 620, H = 470, d = diagram(W, H, 'The four kinds of first decay of the mother in a decay into four particles: into the four particles directly, into a pair isobar and two particles, into a three-body isobar and one particle, where the decay of the isobar is a hatched area, and into two pair isobars; time runs from left to right', SKETCH);
   const o = overlay(W, H), rows = [60, 175, 292, 408], cx = 120, rc = 34, end = 330, tx = 392;
   const mother = cy => { d.line({ x: 14, y: cy }, { x: cx-rc, y: cy }); d.name(50, cy-9, '0', 'p'); emptyBlob(d, { x: cx, y: cy }, rc); };
@@ -736,7 +906,7 @@ function figure1423() {
     d.blob(b, rb, false);
     [['1', -18], ['2', 0], ['3', 18]].forEach(([nm, dy]) => { const y = cy-18+dy; d.line({ x: b.x+half(rb, dy), y }, { x: end, y }); d.name(end+6, y+5, nm, 'p', 'start'); });
     out(cy, 30, '4', cx+half(rc, 30));
-    o.word(tx, cy-13, 'three-body isobar and one particle', 'left'); o.tex(tx, cy+13, String.raw`K_{0_\mathrm p\to(i,j,k)_\mathrm il_\mathrm p}`); }
+    o.word(tx, cy-13, 'three-body isobar and one particle', 'left'); o.tex(tx, cy+13, String.raw`K_{0_\mathrm p\to(ijk)_\mathrm il_\mathrm p}`); }
   // (d) two pair isobars
   { const cy = rows[3]; mother(cy);
     [[-24, '1', '2', '(12)'], [24, '3', '4', '(34)']].forEach(([dy, a, b, isobar]) => {
@@ -747,8 +917,8 @@ function figure1423() {
   return h('div', { class: 'faq-canvas wide', style: 'position:relative' }, [d.svg, ...o.labels]);
 }
 
-/** Figure 14.24: the three topologies of a decay into three particles, one for each pair that forms the isobar, and the two shapes of the binary topologies of a decay into four particles. */
-function figure1424() {
+/** Not used by card 14 since 3 December 2026 (topologies moved to the cards 21 and 22, planning in FAQ Contents/Part V/Material_Topologien_Karten_21_22.md), kept as a template for the sketches of topologies. Figure 14.27: the three topologies of a decay into three particles, one for each pair that forms the isobar, and the two shapes of the binary topologies of a decay into four particles. */
+function figure1427() {
   const T_13_2 = pair(pair(leaf(1), leaf(3)), leaf(2)), T_23_1 = pair(pair(leaf(2), leaf(3)), leaf(1));
   const T_nested = pair(pair(pair(leaf(1), leaf(2)), leaf(3)), leaf(4)), T_pairs = pair(pair(leaf(1), leaf(2)), pair(leaf(3), leaf(4)));
   const item = (topology, tex, width = 300) => h('div', { class: 'faq-pair-item' }, [sketchCanvas(topology, { labels: 'names', width, labelPx: 14, room: { left: .1, right: .1, top: .15, bottom: .15 } }).root, h('div', { class: 'faq-pair-name' }, [texNode(tex)])]);
@@ -775,4 +945,4 @@ const figure22 = () => h('img', { class: 'faq-picture', src: fileUrl('img/produc
 /** Figure 2.3: a schematic Dalitz plot. */
 const figure23 = () => h('div', { class: 'faq-svg' }, [buildDalitzPlot()]);
 
-export const FIGURES = { 'F2.1': figure21, 'F2.2': figure22, 'F2.3': figure23, 'F3.1': figure31, 'F3.2': figure32, 'F3.3': figure33, 'F3.4': figure34, 'F3.5': figure35, 'F4.1': figure41, 'F4.2': figure42, 'F5.1': figure51, 'F5.2': figure52, 'F6.1': figure61, 'F7.1': figure71, 'F9.1': figure91, 'F9.2': figure92, 'F11.1': figure111, 'F12.1': figure121, 'F13.1': figure131, 'F13.2': figure132, 'F14.1': figure141, 'F14.2': figure142, 'F14.3': figure143, 'F14.4': figure144, 'F14.5': figure145, 'F14.6': figure146, 'F14.7': figure147, 'F14.8': figure148, 'F14.9': figure149, 'F14.10': figure1410, 'F14.11': figure1411, 'F14.12': figure1412, 'F14.13': figure1413, 'F14.14': figure1414, 'F14.15': figure1415, 'F14.16': figure1416, 'F14.17': figure1418, 'F14.18': figure1417, 'F14.19': figure1419, 'F14.20': figure1420, 'F14.21': figure1421, 'F14.22': figure1422, 'F14.23': figure1423, 'F14.24': figure1424, 'F24.1': figure241, 'F24.2': figure242 };
+export const FIGURES = { 'F2.1': figure21, 'F2.2': figure22, 'F2.3': figure23, 'F3.1': figure31, 'F3.2': figure32, 'F3.3': figure33, 'F3.4': figure34, 'F3.5': figure35, 'F4.1': figure41, 'F4.2': figure42, 'F5.1': figure51, 'F5.2': figure52, 'F6.1': figure61, 'F7.1': figure71, 'F9.1': figure91, 'F9.2': figure92, 'F11.1': figure111, 'F12.1': figure121, 'F13.1': figure131, 'F13.2': figure132, 'F14.1': figure141, 'F14.2': figure142, 'F14.3': figure143, 'F14.4': figure144, 'F14.5': figure145, 'F14.6': figure146, 'F14.7': figure147, 'F14.8': figure148, 'F14.9': figure149, 'F14.10': figure1410, 'F14.11': figure1411, 'F14.12': figure1412, 'F14.13': figure1413, 'F14.14': figure1414, 'F14.15': figure1415, 'F14.16': figure1416, 'F14.17': figure1417, 'F14.18': figure1418, 'F14.19': figure1419, 'F14.20': figure1420, 'F14.21': figure1421, 'F14.22': figure1422, 'F14.23': figure1423, 'F14.24': figure1424, 'F14.25': figure1425, 'F14.26': figure1426, 'F14.27': figure1427, 'F24.1': figure241, 'F24.2': figure242 };

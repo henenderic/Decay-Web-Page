@@ -371,7 +371,7 @@ export default [
    },
    {
     "n": 14,
-    "text": "The pair as an isobar and the sums over its internal helicities."
+    "text": "The pair as an isobar, a resonance in the kernel of the pair with its vertices and its propagator."
    },
    {
     "n": 16,

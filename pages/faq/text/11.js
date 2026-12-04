@@ -190,7 +190,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The three decays take place in the rest-frames $[R_0]$, $[R_{((12)3)}|\\mathrm I]$ and $[R_{(12)}|\\mathrm I]$ of card [[6]] (the chain $\\mathrm I$ with the topology $(((12)3)4)$). Each of the three two-body phase-spaces has its own angles, so there are $3\\cdot2+2=8=3\\cdot4-4$ variables and five without the orientation. The tree of the decays, with the subsystems as its nodes, is the topology of card [[14]]."
+  "text": "The three decays take place in the rest-frames $[R_0]$, $[R_{((12)3)}|\\mathrm I]$ and $[R_{(12)}|\\mathrm I]$ of card [[6]] (the chain $\\mathrm I$ with the topology $(((12)3)4)$). Each of the three two-body phase-spaces has its own angles, so there are $3\\cdot2+2=8=3\\cdot4-4$ variables and five without the orientation. The tree of the decays, with the subsystems as its nodes, is the topology of card [[21]]."
  },
  {
   "type": "fig",
@@ -216,7 +216,7 @@ export default [
    },
    {
     "n": 14,
-    "text": "The tree of the decays and its subsystems."
+    "text": "The chains of resonances as trees of subsystems of the final-state particles."
    },
    {
     "n": 19,
