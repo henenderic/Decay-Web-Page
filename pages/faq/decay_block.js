@@ -52,10 +52,10 @@ export function buildDecayBlock(payload, ctx) {
   const inner = vertices.filter(v => !v.root);
   const name = side => side.leaf ? raw`\prt{${side.name}}` : raw`\itl{${side.display}}`;
   const vertexName = v => raw`\vtc{${v.display}}`;
-  const step = (title, ...content) => h('li', {}, [h('strong', { text: title }), ' ', ...content.flat()]);
+  const step = (...content) => h('li', { class: 'faq-decay-step' }, content.flat());
 
   // 1. read the decay
-  const read = step('Read the decay.', 'The selected decay has ', box(texNode(String(n))), ' final-state particles. Its topology is ', kLabel(), ' (written ', box(texNode(raw`\text{${payload.topologies.decay.display}}`)), ')',
+  const read = step('The selected decay has ', box(texNode(String(n))), ' final-state particles. Its topology is ', kLabel(), ' (written ', box(texNode(raw`\text{${payload.topologies.decay.display}}`)), ')',
                     aligned ? [' and it is also the reference topology.']
                             : [' and the reference topology is ', iLabel(), ' (written ', box(texNode(raw`\text{${payload.topologies.reference.display}}`)), ').']);
 
@@ -64,14 +64,14 @@ export function buildDecayBlock(payload, ctx) {
   const table = h('table', { class: 'faq-table faq-decay-table' }, [
     h('thead', {}, [h('tr', {}, head.map(text => h('th', {}, mtex(text))))]),
     h('tbody', {}, vertices.map(v => h('tr', {}, [texNode(vertexName(v)), texNode(v.root ? raw`\prt{0}` : raw`\itl{${v.display}}`), texNode(name(v.B)), texNode(name(v.C)), tagNode(v.frame_markup)].map(cell => h('td', {}, cell)))))]);
-  const list = step('List the vertices.', 'The chain ', kLabel(), ' has ', box(texNode(String(vertices.length))), ' ', vertices.length === 1 ? 'vertex:' : 'vertices:', h('div', { class: 'faq-table-wrap' }, [table]));
+  const list = step('The chain ', kLabel(), ' has ', box(texNode(String(vertices.length))), ' ', vertices.length === 1 ? 'vertex:' : 'vertices:', h('div', { class: 'faq-table-wrap' }, [table]));
 
   // 3. the vertex factors
-  const factors = step('Insert the vertex factors.', 'For each vertex the factor of Eq. (1.1) is written with its own names, spins, angles and frame.',
+  const factors = step('For each vertex the factor of Eq. (1.1) is written with its own names, spins, angles and frame.',
     vertices.map(v => h('div', { class: 'faq-decay-item' }, [h('p', { class: 'selection-lead' }, ['For the vertex ', box(texNode(vertexName(v))), ' it reads']), formula(vertexFactor(amp, v))])));
 
   // 4. the intermediate states
-  const states = step('Insert the intermediate states.',
+  const states = step(
     inner.length ? ['The chain has ', box(texNode(String(inner.length))), inner.length === 1 ? ' intermediate state, which gives' : ' intermediate states, each of which gives', ' a propagator and a sum over its helicity:',
                     h('ul', { class: 'faq-decay-states' }, inner.map(v => { const line = linePiece(amp, v);
                       return h('li', {}, [box(texNode(raw`\itl{${v.display}}`)), ': the propagator ', box(texNode(F(line.G))), ' and the sum ', box(texNode(F(line.sum))), '.']); })),
@@ -81,12 +81,12 @@ export function buildDecayBlock(payload, ctx) {
     texNode(raw`\alpha`), '. Other combinations give further chains of the same topology.');
 
   // 5. put it together
-  const together = step('Put it together.', 'The amplitude of the chain ', kLabel(), ' is', formula(chainAmplitude(amp)));
+  const together = step('The amplitude of the chain ', kLabel(), ' is', formula(chainAmplitude(amp)));
 
   // 6. align
   const align = aligned
-    ? step('Align.', 'Because the chain ', kLabel(), ' is the reference topology, no alignment is needed. The Wigner rotation is the identity.')
-    : step('Align.', 'Because the chain ', kLabel(), ' is not the reference topology ', iLabel(), ', its amplitude enters the full amplitude with the alignment factor of every final-state particle (', cardLink(23, ctx), '):',
+    ? step('Because the chain ', kLabel(), ' is the reference topology, no alignment is needed. The Wigner rotation is the identity.')
+    : step('Because the chain ', kLabel(), ' is not the reference topology ', iLabel(), ', its amplitude enters the full amplitude with the alignment factor of every final-state particle (', cardLink(23, ctx), '):',
            formula(alignmentFormula(amp, K, I)));
   return [h('ol', { class: 'faq-decay-steps' }, [read, list, factors, states, together, align])];
 }

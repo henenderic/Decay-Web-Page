@@ -95,7 +95,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "The order inside a bracket matters: the first entry always gives the **reference particle** and is drawn on the upper line, the second one is always the **spectator** and drawn on the lower line ([[14]])."
+  "text": "The order inside a bracket matters: the first entry always gives the **reference particle** and is drawn on the upper line, the second one is always the **spectator** and drawn on the lower line ([[21]])."
  },
  {
   "type": "p",
@@ -178,7 +178,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Do not confuse a bachelor with the spectator of a vertex. The spectator is the second product of a decay on the lower line and takes part in the decay ([[14]]). Mikhasenko et al. [[Ref 1]] use the word bachelor for the third particle next to an isobar, which other works call a spectator. Here the spectator is always the second product of a decay."
+  "text": "Do not confuse a bachelor with the spectator of a vertex. The spectator is the second product of a decay on the lower line and takes part in the decay ([[21]]). Mikhasenko et al. [[Ref 1]] use the word bachelor for the third particle next to an isobar, which other works call a spectator. Here the spectator is always the second product of a decay."
  },
  {
   "type": "h",
@@ -197,7 +197,7 @@ export default [
  },
  {
   "type": "p",
-  "text": "Such a tree is called the **topology** of the decay. The same final state can be reached through different topologies. Each topology is one sketch with one expression. Changing the order of the two entries in a bracket is not just a different drawing: it changes the conventions of the amplitude, because it changes which particle is the reference and which is the spectator. Which topologies exist and how many there are is explained in [[14]]."
+  "text": "Such a tree is called the **topology** of the decay. The same final state can be reached through different topologies. Each topology is one sketch with one expression. Changing the order of the two entries in a bracket is not just a different drawing: it changes the conventions of the amplitude, because it changes which particle is the reference and which is the spectator. Which topologies exist and how many there are is explained in [[21]]."
  },
  {
   "type": "h",
@@ -259,7 +259,7 @@ export default [
    },
    {
     "n": 14,
-    "text": "How a decay is sorted into chains, rescattering and non-resonant background, and which sketches exist for a final state."
+    "text": "The terms of the equation drawn as sketches for three and four particles, from the kernels to the chains with resonances."
    },
    {
     "n": 19,
